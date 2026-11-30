@@ -32,5 +32,6 @@
   "figures:sales.controls[1].body",
   "figures:sales.faq[3].a",
   "figures:demo.form.contact.phonePlaceholder",
-  "figures:demo.form.errors.phoneInvalid"
+  "figures:demo.form.errors.phoneInvalid",
+  "markdown.llms.optionalTitle"
 ]

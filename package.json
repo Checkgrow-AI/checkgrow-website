@@ -11,6 +11,7 @@
     "i18n:mockups": "node scripts/i18n/mockups.mjs",
     "i18n:layout": "node scripts/i18n/layout.mjs http://127.0.0.1:8030",
     "i18n:flow": "node scripts/i18n/flow.mjs http://127.0.0.1:8030",
+    "i18n:seo": "node scripts/i18n/seo.mjs http://127.0.0.1:8030",
     "test:team-orbit": "node --test tests/teamOrbit.test.mjs",
     "calendar:auth": "node --env-file=.env.local scripts/google-calendar-auth.mjs",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"

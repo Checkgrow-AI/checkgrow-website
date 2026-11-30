@@ -59,7 +59,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 /* Usercentrics banner language: English keeps today's exact tag (the CMP
    picks its default); other languages force theirs. Each language must be
    enabled in the Usercentrics admin, or the banner falls back. */
-const CMP_LANGUAGE: Partial<Record<Locale, string>> = { "pt-BR": "pt", de: "de", fr: "fr" };
+const CMP_LANGUAGE: Partial<Record<Locale, string>> = { "pt-BR": "pt", de: "de", fr: "fr", hr: "hr" };
 
 export function SiteBodyStartScripts({ lang }: { lang: Locale }) {
   return (

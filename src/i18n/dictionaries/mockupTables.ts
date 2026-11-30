@@ -7,9 +7,10 @@ import { mockupTexts } from "../mockupTexts.generated";
 import { mockups as ptBR } from "./pt-BR/mockups";
 import { mockups as de } from "./de/mockups";
 import { mockups as fr } from "./fr/mockups";
+import { mockups as hr } from "./hr/mockups";
 
 /* src/i18n/dictionaries/<lang>/mockups.ts */
-const tables: Partial<Record<Locale, MockupTable>> = { "pt-BR": ptBR, de, fr };
+const tables: Partial<Record<Locale, MockupTable>> = { "pt-BR": ptBR, de, fr, hr };
 
 export function getMockupTable(lang: Locale, group: "features" | "sales"): MockupTable | null {
   const table = tables[lang];

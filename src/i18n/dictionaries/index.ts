@@ -6,6 +6,7 @@ import { en } from "./en";
 import { ptBR } from "./pt-BR";
 import { de } from "./de";
 import { fr } from "./fr";
+import { hr } from "./hr";
 import type { Localized } from "../types";
 
 export type Dictionary = Localized<typeof en>;
@@ -15,6 +16,7 @@ const dictionaries: Record<Locale, Dictionary> = {
   "pt-BR": ptBR,
   de,
   fr,
+  hr,
 };
 
 export const getDictionary = (locale: Locale): Dictionary => dictionaries[locale];

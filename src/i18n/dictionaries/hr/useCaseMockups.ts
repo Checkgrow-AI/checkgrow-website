@@ -1,0 +1,301 @@
+import type { Localized } from "../../types";
+import type { useCaseMockups as source } from "../en/useCaseMockups";
+
+/* Produktni prikazi na stranicama slučajeva upotrebe, onako kako bi ih
+   prikazala hrvatska aplikacija. Brojke zadržavaju vrijednost, mijenja se
+   samo format (docs/i18n-glossary.md). */
+export const useCaseMockups: Localized<typeof source> = {
+  percent: "{n} %",
+
+  moCampaigns: {
+    eyebrow: "Kampanje",
+    title: "Brifovi kampanja uz pomoć UI-ja",
+    create: "+ Izradi kampanju",
+    filters: ["Sve · 6", "Aktivne · 4", "Pauzirane · 2", "Ovaj kvartal"],
+    columns: ["Kampanja", "Kanali", "Kreative", "Budžet", "Status"],
+    rows: [
+      { name: "Q4 lansiranje Enterprise", period: "1. 10. – 31. 12.", budget: "24.000 €" },
+      { name: "Webinar Growth Brain", period: "6. 10. – 30. 10.", budget: "6.500 €" },
+      { name: "Partnerski program za agencije", period: "15. 9. – 15. 11.", budget: "8.000 €" },
+      { name: "Retargeting · probni korisnici", period: "Pauzirano 2. 10.", budget: "3.000 €" },
+    ],
+    spent: "{n} % potrošeno",
+    active: "Aktivna",
+    paused: "Pauzirana",
+    live: "UŽIVO · Q4 lansiranje Enterprise",
+    stats: [
+      { label: "Potrošnja", value: "9,8 tis. €" },
+      { label: "Leadovi", value: "212" },
+      { label: "CPA", value: "46 €" },
+    ],
+    underTarget: "12 € ispod cilja",
+  },
+
+  moCreatives: {
+    eyebrow: "Kampanja · Kreative",
+    title: "Q4 lansiranje Enterprise",
+    language: "Hrvatski",
+    generate: "Generiraj vizuale",
+    newCreative: "Nova kreativa",
+    channels: "Kanali",
+    channelNames: ["Google Ads", "Meta", "LinkedIn"],
+    count: "24 kreative",
+    stage: "Svijest",
+    stageHint: "Dosegnite nove kupce",
+    tiles: [
+      { title: "Vaš mozak rasta na jednom mjestu", status: "Odobreno" },
+      { title: "Planirajte, pokrenite, izvijestite. Zajedno.", status: "Odobreno" },
+      { title: "Od pet alata jedan", status: "Sadržaj" },
+      { title: "Besplatan onboarding ovaj mjesec", status: "Dizajn" },
+    ],
+    format: "Feed · 4:5",
+    copies: "3 teksta",
+    next: "Akcija",
+    nextHint: "6 kreativa · Razgovarajte s nama",
+    open: "Otvori fazu →",
+  },
+
+  moCalendar: {
+    eyebrow: "Kalendar",
+    title: "Listopad 2026.",
+    region: "Hrvatska",
+    views: ["Mjesec", "Tjedan", "Popis"],
+    legend: ["Kampanje 3", "Ciljevi 1", "Influenceri 0", "Društvene mreže 6", "Zadaci 3", "Prigode 1"],
+    days: ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"],
+    bars: ["Q4 lansiranje Enterprise", "Webinar Growth Brain", "Partnerski program za agencije"],
+    items: ["Reel najava", "Pregled kreativa", "Karusel · 4 ponude", "Pozivnica za webinar", "Ažuriraj ICP-ove", "Priča korisnika", "Izvješće za upravu", "Objava lansiranja"],
+  },
+
+  moIntegrations: {
+    eyebrow: "Integracije",
+    title: "Povežite svoje alate",
+    connectedCount: "5 povezano",
+    intro: "Povežite alate koje već koristite. Vaši oglasi i dalje se prikazuju ondje gdje jesu, a Checkgrow čita njihove rezultate.",
+    tiles: [
+      { name: "Google Analytics", detail: "GA4 · checkgrow.com" },
+      { name: "Meta Ads", detail: "2 oglasna računa" },
+      { name: "Google Ads", detail: "1 račun · 6 kampanja" },
+      { name: "Instagram", detail: "@checkgrow · 12,4 tis." },
+      { name: "LinkedIn", detail: "Prospekcija, objave i stranice" },
+      { name: "Notion", detail: "Radni prostor i baze podataka" },
+    ],
+    connected: "✓ Povezano",
+    connect: "Poveži",
+    also: "TAKOĐER",
+    alsoItems: ["n8n", "Webhookovi", "Checkgrow MCP"],
+    soon: "USKORO",
+    soonItems: ["Slack", "TikTok", "Supabase"],
+  },
+
+  moHome: {
+    brand: "Checkgrow",
+    groups: [
+      { label: "Operacije", items: ["Grow", "Zadaci", "Kalendar"] },
+      { label: "Marketing", items: ["Kampanje", "Creative Studio", "Društvene mreže", "Sadržaj", "Web stranica"] },
+      { label: "Prodaja", items: ["Ciljevi", "Prospekcija", "Leadovi"] },
+      { label: "Istraživanje i izvještaji", items: ["Konkurenti", "Uvidi"] },
+    ],
+    eyebrow: "UI asistent · Grow",
+    hello: "Pozdrav, Ana.",
+    intro: { before: "Da bi ", name: "Checkgrow", after: " rastao, započnite razgovor ili isprobajte značajke u nastavku:" },
+    placeholder: "Pitajte Grow bilo što o svojoj tvrtki…",
+    language: "Hrvatski",
+    model: "GPT-5.6 Luna",
+    actions: ["Izradite kampanje i upravljajte njima", "Uvidi iz vaših podataka", "Proučite konkurente", "Ažurirajte znanje", "Istražite Graf znanja"],
+    knowledge: "Znanje",
+    knowledgeValue: "77 %",
+    funnel: "Lijevak · zadnjih 30 dana",
+    funnelStats: [
+      { value: "21,9 tis.", label: "TOFU" },
+      { value: "971", label: "MOFU" },
+      { value: "178", label: "BOFU" },
+    ],
+    activeCampaigns: "Aktivne kampanje",
+    activeValue: "4",
+  },
+
+  kcCompleteness: {
+    eyebrow: "Centar znanja",
+    title: "Znanje o vašoj tvrtki",
+    summary: "77 % · razina Stručnjak. Sve što Checkgrow piše polazi odavde.",
+    upload: "Prenesi znanje",
+    sections: ["Profil tvrtke", "Brend", "Proizvodi", "Kupovne persone", "Profili idealnog kupca", "Slučajevi upotrebe"],
+    hint: "Dodajte 2 slučaja upotrebe",
+    drafting: "Izrađujemo nacrt iz vaših datoteka",
+    ready: "3 odjeljka čekaju vaš pregled",
+  },
+
+  kcBrand: {
+    eyebrow: "Centar znanja · Brend",
+    title: "Ton komunikacije",
+    edit: "Uredi uz Grow",
+    tones: ["Jasno", "Samouvjereno", "Toplo, nikad ležerno", "Dokazi umjesto hypea"],
+    say: "GOVORIMO",
+    sayItems: ["„Jedno mjesto za vaš marketing“", "„Vaši podaci, povezani“", "„Odobrite, pa objavite“"],
+    avoid: "IZBJEGAVAMO",
+    avoidItems: ["„Revolucionarno“, „game-changer“", "Obećanja koja ne možemo izmjeriti", "Žargon bez razloga"],
+    messageLabel: "PORUKA BRENDA",
+    message: "Mozak rasta za scale-upove i velike tvrtke: znanje, kampanje, sadržaj i prodaja u jednom krugu.",
+    used: "Koristi se u svakom nacrtu",
+    usedIn: "Kampanje · Sadržaj · Kreative",
+  },
+
+  kcPersona: {
+    eyebrow: "Kupovna persona",
+    name: "Maya, voditeljica marketinga vođena podacima",
+    role: "Head of Growth · B2B SaaS, 50–200 zaposlenih · Berlin",
+    primary: "Primarna",
+    blocks: [
+      { title: "CILJEVI", items: ["Dokazati što marketing donosi", "Pokretati kampanje bez agencije"] },
+      { title: "BOLNE TOČKE", items: ["Pet alata, pet verzija istine", "Tjedna izvješća sastavljena iz izvoza"] },
+      { title: "PRIGOVORI", items: ["Još jedan alat za učenje", "Hoće li UI zvučati kao mi?"] },
+      { title: "GDJE TRAŽI", items: ["LinkedIn, stručne zajednice", "Webinari i studije slučaja"] },
+    ],
+    usedBy: "KORISTE JE",
+    usage: ["3 kampanje", "12 objava", "Sales Brain"],
+  },
+
+  kcGraph: {
+    title: "Graf znanja",
+  },
+
+  kcDraft: {
+    status: "Nacrt · čeka odobrenje",
+    channel: "Objava na LinkedInu",
+    author: "Checkgrow",
+    meta: "Promovirano · 1. nacrt",
+    post: [
+      "Pet alata, pet verzija istine. Zvuči poznato?",
+      "Većina timova svaki tjedan iznova slaže isto izvješće iz izvoza. Napravili smo Checkgrow kako bi plan i rezultati napokon bili na jednom mjestu: kampanje, kreative, kalendar i podaci uživo iz GA4, Mete i Google Adsa.",
+      "Ovaj mjesec onboarding je besplatan. 👇",
+    ],
+    edit: "Uredi uz Grow",
+    request: "Skrati tekst i spomeni besplatan onboarding u prvom retku.",
+    reply: "Gotovo. Kraće za 38 riječi, ponuda u prvom retku, isti ton komunikacije iz vašeg Brenda.",
+    changes: ["+ ponuda na početku", "− 38 riječi"],
+    note: "Spremljena verzija mijenja se tek kad odobrite.",
+    discard: "Odbaci",
+    approve: "Odobri promjene",
+  },
+
+  inFunnel: {
+    eyebrow: "Uvidi",
+    title: "Izvještaj o lijevku",
+    range: "Zadnjih 30 dana",
+    setup: "Postavi lijevak",
+    rates: ["4,6 % →", "21,4 % →"],
+    events: "događaja",
+    topEvents: "GLAVNI DOGAĐAJI",
+    topSources: "NAJJAČI IZVORI",
+    stages: [
+      {
+        name: "TOFU",
+        label: "Doseg",
+        total: "48.210",
+        events: [
+          { name: "Prikaz stranice", value: "24.880" },
+          { name: "Početak sesije", value: "14.302" },
+          { name: "Prvi posjet", value: "9.028" },
+        ],
+        sources: [
+          { name: "Plaćeno · Google", value: "16.940" },
+          { name: "Organski · Google", value: "11.210" },
+        ],
+      },
+      {
+        name: "MOFU",
+        label: "Angažman",
+        total: "2.214",
+        events: [
+          { name: "Prikaz stranice za demo", value: "1.120" },
+          { name: "Prikaz cijena", value: "702" },
+          { name: "Početak obrasca", value: "392" },
+        ],
+        sources: [
+          { name: "Plaćeno · LinkedIn", value: "804" },
+          { name: "Organski · Google", value: "611" },
+        ],
+      },
+      {
+        name: "BOFU",
+        label: "Konverzija",
+        total: "474",
+        events: [
+          { name: "Dogovoren demo", value: "262" },
+          { name: "Poslan obrazac", value: "212" },
+        ],
+        sources: [
+          { name: "Plaćeno · Google", value: "188" },
+          { name: "Izravno", value: "97" },
+        ],
+      },
+    ],
+  },
+
+  inAdReport: {
+    eyebrow: "Uvidi · Oglašavanje",
+    title: "Pametno izvješće",
+    channelNames: ["Meta", "Google Ads"],
+    range: "Zadnjih 30 dana",
+    kpis: [
+      { label: "Potrošnja", value: "18.240 €", change: "+6 % prema prethodnom" },
+      { label: "CTR", value: "1,42 %", change: "+0,31 p. b." },
+      { label: "Trošak po kliku", value: "0,61 €", change: "−14 %" },
+      { label: "Trošak po rezultatu", value: "38,40 €", change: "−18 %" },
+    ],
+    results: "Rezultati",
+    spend: "Potrošnja",
+    daily: "Dnevno",
+    summaryLead: "Što se promijenilo: ",
+    summary: "trošak po rezultatu pao je 18 % jer je budžet prebačen na Meta remarketing, koji sada donosi 41 % rezultata uz 29 % potrošnje. Google pretraživanje je stabilno; preispitati treba skup za široku prospekciju.",
+  },
+
+  inWinning: {
+    eyebrow: "Uvidi · Oglašavanje",
+    title: "🏆 Pobjednički oglasi",
+    refresh: "Osvježi analizu",
+    intro: "Najviše pripisanih konverzija u razdoblju, objašnjeno u odnosu na sve ostale oglase koji su ostvarili rezultate.",
+    winners: [
+      { name: "Od pet alata jedan", campaign: "Q4 lansiranje Enterprise · Meta · Remarketing", spend: "2.140 €", conversions: "58", costPerResult: "36,90 €", ctr: "1,86 %" },
+      { name: "Vaš mozak rasta", campaign: "Q4 lansiranje Enterprise · Google · Pretraživanje", spend: "1.980 €", conversions: "31", costPerResult: "63,87 €", ctr: "4,10 %" },
+    ],
+    rank: "🏆 Pobjednik br. {rank}",
+    cells: { spend: "Potrošnja", conversions: "Konverzije", costPerResult: "Trošak po rezultatu", ctr: "CTR" },
+    share: "{share} % konverzija",
+    measured: "Izmjereni rezultat",
+    measuredDetail: " · br. {rank} po pripisanim konverzijama: {conversions} rezultata uz {costPerResult} po rezultatu. Poredak po obujmu, ne ocjena isplativosti.",
+    open: "Otvori kreativu",
+    generate: "Generiraj sličan",
+    shareOfSpend: "Udio u potrošnji",
+    shareOfResults: "Udio u rezultatima",
+  },
+
+  inUtm: {
+    eyebrow: "Uvidi",
+    title: "UTM izvještaji",
+    range: "15. 9. – 14. 10.",
+    compare: "Usporedi",
+    total: "14.000",
+    change: "+23 % sesija",
+    columns: ["Izvor", "Medij", "Kampanja", "Sesije"],
+    sessions: ["6.912", "3.204", "2.766", "1.118"],
+  },
+
+  inLive: {
+    eyebrow: "Uvidi · Oglašavanje",
+    title: "Izvješće za upravu za Q4",
+    range: "Zadnjih 30 dana",
+    live: "🌐 Izvješće uživo",
+    kpis: [
+      { label: "Potrošnja", value: "18.240 €" },
+      { label: "Rezultati", value: "475" },
+      { label: "Trošak po rezultatu", value: "38,40 €" },
+      { label: "ROAS", value: "3,4×" },
+    ],
+    publicLink: "Javna poveznica",
+    copy: "Kopiraj",
+    note: "Izvješće uživo: otvara se s vašim trenutačnim rasponom datuma. Gledatelji mogu promijeniti raspon.",
+    badges: ["Uvijek ažurno", "Bez prijave"],
+    disable: "Onemogući javnu poveznicu",
+  },
+};

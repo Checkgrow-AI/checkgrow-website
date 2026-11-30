@@ -1,7 +1,7 @@
 /* Layout QA for translations: longer German, French or Portuguese copy
    must not break the UI.
 
-     node scripts/i18n/layout.mjs <baseUrl> [--locales=pt-br,de,fr] [--paths=/a,/b] [--widths=390,768,1440] [--shots=dir] [--out=file.json]
+     node scripts/i18n/layout.mjs <baseUrl> [--locales=pt-br,de,fr,hr] [--paths=/a,/b] [--widths=390,768,1440] [--shots=dir] [--out=file.json]
 
    For every page of the sitemap, in English and each language, at each
    width, it scrolls the whole page (so scroll reveals render) and finds:
@@ -28,7 +28,7 @@ if (!base) {
   console.error("usage: layout.mjs <baseUrl> [--locales=pt-br,de,fr] [--paths=/a,/b] [--widths=390,768,1440] [--shots=dir] [--out=file.json]");
   process.exit(1);
 }
-const locales = (arg("locales") ?? "pt-br,de,fr").split(",").filter(Boolean);
+const locales = (arg("locales") ?? "pt-br,de,fr,hr").split(",").filter(Boolean);
 const widths = (arg("widths") ?? "390,768,1440").split(",").map(Number);
 const shots = arg("shots");
 if (shots) mkdirSync(shots, { recursive: true });
@@ -37,7 +37,7 @@ async function sitemapPaths() {
   const xml = await (await fetch(`${base}/sitemap.xml`)).text();
   const all = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   /* English paths only; every language mirrors them */
-  return [...new Set(all.filter((p) => !/^\/(pt-br|de|fr)(\/|$)/.test(p)))];
+  return [...new Set(all.filter((p) => !/^\/(pt-br|de|fr|hr)(\/|$)/.test(p)))];
 }
 const paths = arg("paths") ? arg("paths").split(",") : [...(await sitemapPaths()), "/demo-confirmation"];
 const withPrefix = (prefix, path) => (prefix ? (path === "/" ? `/${prefix}` : `/${prefix}${path}`) : path);

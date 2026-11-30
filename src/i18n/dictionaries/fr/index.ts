@@ -14,6 +14,7 @@ import { testimonials } from "./testimonials";
 import { stories } from "./stories";
 import { tutorials } from "./tutorials";
 import { news } from "./news";
+import { markdown } from "./markdown";
 
 export const fr = {
   common,
@@ -30,4 +31,5 @@ export const fr = {
   stories,
   tutorials,
   news,
+  markdown,
 } as const;

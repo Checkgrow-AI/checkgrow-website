@@ -85,7 +85,7 @@ record.cookiesAfterLanding = (await ctx.cookies()).filter((c) => c.name.startsWi
 /* 2b. language switch through the header selector (client-side) */
 if (switchTo !== undefined) {
   const marker = await page.evaluate(() => { window.__flowMarker = Math.random(); return window.__flowMarker; });
-  const tag = { "": "en", "/pt-br": "pt-BR", "/de": "de", "/fr": "fr" }[switchTo];
+  const tag = { "": "en", "/pt-br": "pt-BR", "/de": "de", "/fr": "fr", "/hr": "hr" }[switchTo];
   await page.locator('header button[aria-controls]:visible').first().click();
   await page.locator(`header a[hreflang="${tag}"]:visible`).first().click();
   await page.waitForURL((u) => u.pathname === `${switchTo}/pricing`, { timeout: 10000 }).catch(() => fail(`selector did not switch to ${switchTo} (at ${page.url()})`));
@@ -172,8 +172,8 @@ if (switchTo !== undefined) {
   checks["switch keeps the query string (UTMs)"] = !!record.switch?.querySame;
   checks["switch is a client navigation"] = !!record.switch?.softNavigation;
   checks["switch keeps the attribution"] = !!record.switch?.attrSame;
-  checks["switch changes <html lang>"] = record.switch?.htmlLang === ({ "": "en", "/pt-br": "pt-BR", "/de": "de", "/fr": "fr" }[switchTo]);
-  checks["lead language follows the switch"] = lead.language === ({ "": "en", "/pt-br": "pt-BR", "/de": "de", "/fr": "fr" }[switchTo]);
+  checks["switch changes <html lang>"] = record.switch?.htmlLang === ({ "": "en", "/pt-br": "pt-BR", "/de": "de", "/fr": "fr", "/hr": "hr" }[switchTo]);
+  checks["lead language follows the switch"] = lead.language === ({ "": "en", "/pt-br": "pt-BR", "/de": "de", "/fr": "fr", "/hr": "hr" }[switchTo]);
 }
 record.checks = checks;
 if (out) writeFileSync(out, JSON.stringify(record, null, 1));

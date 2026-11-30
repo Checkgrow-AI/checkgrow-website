@@ -2,7 +2,7 @@
 
 The reference for every translation of checkgrow.com (see `docs/i18n.md`).
 When the app (`checkgrow-insight-hub/src/locales`) names a feature, German
-follows it. The app's Portuguese is European, so Brazilian Portuguese follows
+and Croatian follow it. The app's Portuguese is European, so Brazilian Portuguese follows
 this file, not the app.
 
 ## Voice
@@ -17,6 +17,7 @@ go-to-market, CMO, CAC) rather than forcing a translation nobody uses.
 | pt-BR | você (never tu, never o senhor) | sentence case | Brazilian vocabulary: equipe (not equipa), tela, celular, site, cadastro, contato |
 | de | Sie (formal), consistently | sentence case; nouns capitalised | English terms hyphenate in compounds: Go-to-Market-Strategie, Sales-Team, KI-gestützt |
 | fr | vous, consistently | sentence case | French typography is mandatory (below) |
+| hr | formal vi (lower case), consistently | sentence case | Zagreb standard Croatian (ijekavian); the app's Croatian feature names; tvrtka, korisnik, web stranica |
 
 ## Names that never translate
 
@@ -27,38 +28,38 @@ names of other companies, Creative Studio, Insights, Sales Brain.
 
 ## Feature and concept names
 
-| English | pt-BR | de | fr |
-|---|---|---|---|
-| Knowledge Center | Centro de conhecimento | Wissenszentrum | Centre de connaissances |
-| company brain | cérebro da empresa | Firmen-Brain | cerveau de l'entreprise |
-| Competitors | Concorrentes | Wettbewerber | Concurrents |
-| Campaigns | Campanhas | Kampagnen | Campagnes |
-| Creative Studio | Creative Studio | Creative Studio | Creative Studio |
-| Content | Conteúdo | Inhalte | Contenus |
-| Social Media | Redes sociais | Social Media | Réseaux sociaux |
-| Website (feature) | Site | Website | Site web |
-| Calendar | Calendário | Kalender | Calendrier |
-| Insights | Insights | Insights | Insights |
-| Integrations | Integrações | Integrationen | Intégrations |
-| Sales Brain | Sales Brain | Sales Brain | Sales Brain |
-| Lists | Listas | Listen | Listes |
-| Outreach | Prospecção | Outreach | Prospection |
-| Leads | Leads | Leads | Leads |
-| Use cases | Casos de uso | Anwendungsfälle | Cas d'usage |
-| buyer personas | personas | Buyer Personas | personas |
-| ideal customer profile (ICP) | perfil de cliente ideal (ICP) | ideales Kundenprofil (ICP) | profil client idéal (ICP) |
-| brand voice | tom de voz da marca | Markenstimme | ton de la marque |
-| go-to-market | go-to-market | Go-to-Market | go-to-market |
-| growth marketing | growth marketing | Growth-Marketing | growth marketing |
-| AI | IA | KI | IA |
-| AI-native | nativo em IA | KI-nativ | nativement IA |
-| agency | agência | Agentur | agence |
-| success story | caso de sucesso | Erfolgsgeschichte | témoignage client |
-| Book a demo | Agendar uma demo | Demo buchen | Réserver une démo |
-| Talk to our team | Fale com nosso time | Mit uns sprechen (button), mit unserem Team sprechen (prose) | Parler à notre équipe |
-| Contact sales | Falar com vendas | Vertrieb kontaktieren | Contacter les ventes |
-| Pricing | Preços | Preise | Tarifs |
-| Real stories | Histórias reais | Echte Geschichten | Histoires vraies |
+| English | pt-BR | de | fr | hr |
+|---|---|---|---|---|
+| Knowledge Center | Centro de conhecimento | Wissenszentrum | Centre de connaissances | Centar znanja |
+| company brain | cérebro da empresa | Firmen-Brain | cerveau de l'entreprise | mozak tvrtke |
+| Competitors | Concorrentes | Wettbewerber | Concurrents | Konkurenti |
+| Campaigns | Campanhas | Kampagnen | Campagnes | Kampanje |
+| Creative Studio | Creative Studio | Creative Studio | Creative Studio | Creative Studio |
+| Content | Conteúdo | Inhalte | Contenus | Sadržaj |
+| Social Media | Redes sociais | Social Media | Réseaux sociaux | Društvene mreže |
+| Website (feature) | Site | Website | Site web | Web stranica |
+| Calendar | Calendário | Kalender | Calendrier | Kalendar |
+| Insights | Insights | Insights | Insights | Uvidi |
+| Integrations | Integrações | Integrationen | Intégrations | Integracije |
+| Sales Brain | Sales Brain | Sales Brain | Sales Brain | Sales Brain |
+| Lists | Listas | Listen | Listes | Liste |
+| Outreach | Prospecção | Outreach | Prospection | Prospekcija |
+| Leads | Leads | Leads | Leads | Leadovi (UI: Potencijalni kupci) |
+| Use cases | Casos de uso | Anwendungsfälle | Cas d'usage | Slučajevi upotrebe |
+| buyer personas | personas | Buyer Personas | personas | kupovne persone |
+| ideal customer profile (ICP) | perfil de cliente ideal (ICP) | ideales Kundenprofil (ICP) | profil client idéal (ICP) | profil idealnog kupca (ICP) |
+| brand voice | tom de voz da marca | Markenstimme | ton de la marque | glas brenda |
+| go-to-market | go-to-market | Go-to-Market | go-to-market | go-to-market |
+| growth marketing | growth marketing | Growth-Marketing | growth marketing | growth marketing |
+| AI | IA | KI | IA | UI (umjetna inteligencija) |
+| AI-native | nativo em IA | KI-nativ | nativement IA | izvorno temeljen na UI-ju |
+| agency | agência | Agentur | agence | agencija |
+| success story | caso de sucesso | Erfolgsgeschichte | témoignage client | priča o uspjehu |
+| Book a demo | Agendar uma demo | Demo buchen | Réserver une démo | Razgovarajte s nama |
+| Talk to our team | Fale com nosso time | Mit uns sprechen (button), mit unserem Team sprechen (prose) | Parler à notre équipe | Razgovarajte s našim timom |
+| Contact sales | Falar com vendas | Vertrieb kontaktieren | Contacter les ventes | Kontaktirajte prodaju |
+| Pricing | Preços | Preise | Tarifs | Cijene |
+| Real stories | Histórias reais | Echte Geschichten | Histoires vraies | Stvarne priče |
 
 ## Numbers, money and dates
 
@@ -71,6 +72,7 @@ Prices are billed in euros; the currency selector only changes the display.
 | pt-BR | 307.650 · 3,45% | € 499 · US$ 27.000 | 23 de novembro de 2026 |
 | de | 307.650 · 3,45 % | 499 € · 27.000 US$ | 23. November 2026 |
 | fr | 307 650 · 3,45 % | 499 € · 27 000 $ US | 23 novembre 2026 |
+| hr | 307.650 · 3,45 % | 499 € · 27.000 USD | 23. studenoga 2026. |
 
 In French, thousands and the space before % use the narrow no-break space
 (U+202F); in German the space before % and € is a no-break space (U+00A0).
@@ -84,6 +86,7 @@ In French, thousands and the space before % use the narrow no-break space
   spaces; never "Sie" lowercase when it means you.
 - **fr:** « guillemets » with U+202F inside; U+202F before ; : ! ? and »;
   apostrophe ’ (typographic) in prose; no capitals after a colon.
+- **hr:** „navodnici“ (low-high) as in Croatian print; no space before punctuation; dates with the genitive month and a final full stop (23. studenoga 2026.); the euro sign after the amount with a space.
 - No straight double quotes in prose in any translation (`pnpm i18n:check`).
 
 ## Length

@@ -2,7 +2,7 @@
    language (+ x-default), og:locale and its alternates. Every page builds
    its metadata through pageMetadata(), so no page can drift on SEO. */
 import type { Metadata } from "next";
-import { languageAlternates, localeFromSegment, localeInfo, localePath, locales, type Locale } from "./config";
+import { languageAlternates, localeFromSegment, localeInfo, localePath, locales, markdownUrl, type Locale } from "./config";
 
 /* the language of a [lang] route segment; the proxy only lets real ones in */
 export function langOf(segment: string): Locale {
@@ -16,7 +16,8 @@ type PageMeta = {
   description: string;
   /* extra Metadata merged over the defaults (openGraph and twitter are merged) */
   extra?: Metadata;
-  /* also offer the page as markdown (English only: lib/markdown.ts) */
+  /* the page has a markdown version (lib/markdown.ts), in every language;
+     the value is informational, the URL is derived from path and language */
   markdown?: string;
 };
 
@@ -29,7 +30,7 @@ export function pageMetadata(lang: Locale, { path, title, description, extra = {
     alternates: {
       canonical: url,
       languages: languageAlternates(path),
-      ...(markdown && lang === "en" ? { types: { "text/markdown": markdown } } : {}),
+      ...(markdown ? { types: { "text/markdown": markdownUrl(lang, path) } } : {}),
       ...alternates,
     },
     openGraph: {

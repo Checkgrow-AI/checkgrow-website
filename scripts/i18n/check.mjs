@@ -25,6 +25,9 @@
       guillemets; no straight quotes in prose).
    7. Mockup text: every text node in the generated product mockups has a
       translation in every language.
+   8. SEO: every page under app/[lang] builds its metadata with
+      pageMetadata() (self canonical, hreflang for every language and
+      x-default, og:locale, markdown alternate).
 
    Shape (every key, list length, numbers) is enforced by tsc through the
    Localized<> type, so it is not repeated here. */
@@ -188,6 +191,23 @@ for (const abs of walk(SRC)) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 8. every page is set up for SEO in every language                   */
+
+/* A page under app/[lang] serves every language, so it must build its
+   metadata with pageMetadata() (self canonical, hreflang for every
+   language + x-default, og:locale, the markdown alternate). */
+for (const abs of walk(join(SRC, "app/[lang]"))) {
+  const file = rel(abs);
+  if (!/\/(page|layout)\.tsx$/.test(file)) continue;
+  const text = readFileSync(abs, "utf8");
+  if (file.endsWith("/layout.tsx") && !/generateMetadata|export const metadata/.test(text)) continue; // section layouts carry no metadata
+  /* the homepage inherits its metadata from app/[lang]/layout.tsx, checked above */
+  if (file === "src/app/[lang]/page.tsx" && /pageMetadata\(/.test(readFileSync(join(SRC, "app/[lang]/layout.tsx"), "utf8"))) continue;
+  if (!/export (async )?function generateMetadata/.test(text)) err("seo", file, "no generateMetadata: every page needs language-aware metadata");
+  else if (!/pageMetadata\(/.test(text)) err("seo", file, "generateMetadata does not use pageMetadata() (canonical, hreflang, og:locale, markdown alternate)");
+}
+
+/* ------------------------------------------------------------------ */
 /* 4-6. dictionaries                                                   */
 
 /* load the TypeScript dictionaries without a build step: transpile each
@@ -218,7 +238,7 @@ function loadTs(abs) {
 }
 
 const DICT = join(SRC, "i18n/dictionaries");
-const LOCALES = { "pt-BR": "pt-BR", de: "de", fr: "fr" };
+const LOCALES = { "pt-BR": "pt-BR", de: "de", fr: "fr", hr: "hr" };
 const en = loadTs(join(DICT, "en/index.ts")).en;
 const indexText = readFileSync(join(DICT, "index.ts"), "utf8");
 

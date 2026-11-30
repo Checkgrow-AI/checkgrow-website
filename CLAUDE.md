@@ -10,11 +10,12 @@ Checkgrow marketing website (waitlist launch page). Built and maintained under `
 - **Primary conversion:** Join the waitlist (form posts to `/api/waitlist`, stored in `.data/waitlist.jsonl` locally — swap for a real store before production).
 - **Feature stories:** the homepage "In practice" section and `/features` play three-step animated feature screens from `src/lib/features.ts` (copy in `src/i18n/dictionaries/<lang>/features.ts`) + generated `src/lib/featureScreens.ts` (see `docs/features.md`). `public/mockups/dashboard.svg` remains only for `HeroV1`.
 
-## Translations (en, pt-BR, de, fr)
+## Translations (en, pt-BR, de, fr, hr)
 
-The site ships in four languages; English is the source. Full rules: `docs/i18n.md`; terminology and typography: `docs/i18n-glossary.md`.
+The site ships in five languages; English is the source. Full rules: `docs/i18n.md`; terminology and typography: `docs/i18n-glossary.md`.
 
-- Never write visible text in a component: every string (text, alt, aria, placeholder, metadata, validation) goes in `src/i18n/dictionaries/en/<namespace>.ts` and, in the same change, in `pt-BR/`, `de/` and `fr/`. A change that updates English only cannot ship: `pnpm build` runs `pnpm i18n:check` first and fails, so the Easy Panel build fails too.
+- Never write visible text in a component: every string (text, alt, aria, placeholder, metadata, validation) goes in `src/i18n/dictionaries/en/<namespace>.ts` and, in the same change, in `pt-BR/`, `de/`, `fr/` and `hr/`. A change that updates English only cannot ship: `pnpm build` runs `pnpm i18n:check` first and fails, so the Easy Panel build fails too.
+- Every new page or piece of content ships in all five languages in the same change, never one language first, and is indexable in each: `generateMetadata` with `pageMetadata()` (canonical, hreflang, og:locale, markdown alternate), an entry in `src/app/sitemap.ts`, and its markdown/llms.txt version from the same dictionaries. Run `pnpm i18n:seo` against the built site before shipping.
 - Page links use `LocalLink` / `localePath()`, never `next/link` or a raw `/path`.
 - No new cookies or storage for language; never redirect by browser language; the language selector keeps the query string (UTMs).
 - After regenerating a product mockup run `pnpm i18n:mockups` and translate the new texts in `src/i18n/dictionaries/<lang>/mockups.ts`.

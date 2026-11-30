@@ -11,7 +11,9 @@ import { getDictionary } from "@/i18n/dictionaries";
 
 type Page = { path: string; lastModified?: Date; changeFrequency: "weekly" | "monthly"; priority: number };
 
-const absolute = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
+/* the same absolute form the pages use in canonical and hreflang (the
+   English homepage is the bare origin), so the sitemap and the pages agree */
+const absolute = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const en = getDictionary("en");

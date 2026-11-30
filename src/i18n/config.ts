@@ -2,7 +2,7 @@
    unprefixed URLs, so existing links, ad landings and UTMs never change;
    every other language lives under its prefix. See docs/i18n.md. */
 
-export const locales = ["en", "pt-BR", "de", "fr"] as const;
+export const locales = ["en", "pt-BR", "de", "fr", "hr"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -27,6 +27,8 @@ export const localeInfo: Record<Locale, LocaleInfo> = {
   de: { prefix: "de", tag: "de", og: "de_DE", name: "Deutsch", short: "DE" },
   // i18n-allow: language name in its own language
   fr: { prefix: "fr", tag: "fr", og: "fr_FR", name: "Français", short: "FR" },
+  // i18n-allow: language name in its own language
+  hr: { prefix: "hr", tag: "hr", og: "hr_HR", name: "Hrvatski", short: "HR" },
 };
 
 /* the [lang] route segment uses the prefix, with "en" internally for English */
@@ -72,4 +74,13 @@ export function languageAlternates(path: string): Record<string, string> {
   for (const l of locales) out[localeInfo[l].tag] = localePath(l, path);
   out["x-default"] = localePath(defaultLocale, path);
   return out;
+}
+
+/* the markdown version of a page (AI assistants, lib/markdown.ts):
+   /index.md and /pricing.md in English, /de/index.md and /de/pricing.md
+   in a translation */
+export function markdownUrl(locale: Locale, path: string): string {
+  const prefix = localeInfo[locale].prefix;
+  const page = path === "/" ? "/index" : path;
+  return prefix ? `/${prefix}${page}.md` : `${page}.md`;
 }

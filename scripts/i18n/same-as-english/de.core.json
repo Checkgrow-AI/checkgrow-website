@@ -183,5 +183,8 @@
   "mockups:Web",
   "mockups:Website",
   "figures:demo.form.contact.phonePlaceholder",
-  "figures:demo.form.errors.phoneInvalid"
+  "figures:demo.form.errors.phoneInvalid",
+  "markdown.tutorial.videosTitle",
+  "markdown.llms.optionalTitle",
+  "markdown.llms.sitemap"
 ]

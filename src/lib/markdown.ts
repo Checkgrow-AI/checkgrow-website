@@ -1,12 +1,13 @@
-/* Markdown versions of the key pages, for AI assistants and answer engines.
-   Every page is also served as markdown at its own URL plus ".md"
-   (/features.md, /use-cases/marketing-operations.md, /index.md for the
-   homepage), and to any request that sends Accept: text/markdown (see the
-   proxy in src/proxy.ts). /llms.txt is the short map of these pages and
-   /llms-full.txt is all of them in one file.
+/* Markdown versions of the key pages, for AI assistants and answer engines
+   (GEO), in every language. Every page is served as markdown at its URL
+   plus ".md" (/features.md, /de/features.md, /index.md and /de/index.md
+   for the homepages) and to any request that sends Accept: text/markdown
+   (src/proxy.ts). /llms.txt is the short map and /llms-full.txt all pages
+   in one file; each language has its own (/de/llms.txt, /de/llms-full.txt).
 
-   Everything is built from the same data the pages render, so the markdown
-   cannot drift from the site. */
+   Everything is built from the same dictionaries the pages render, so the
+   markdown cannot drift from the site; the connecting text is the
+   `markdown` namespace. */
 
 import { featuresOf } from "./features";
 import { localizeUseCases, pathToUseCase } from "./useCases";
@@ -14,7 +15,7 @@ import { publishedStories, type StoryBlock } from "./successStories";
 import { videoDuration } from "./tutorials";
 import { buildNewsPosts, findNewsPost, newsPath, SECURITY_SLUG, type NewsFilter, type SecuritySection } from "./news";
 import type { Testimonial } from "./testimonials";
-import { ANNUAL_DISCOUNT, buildPlans, comparisonRowsOf } from "./pricing";
+import { ANNUAL_DISCOUNT, buildPlans, comparisonRowsOf, comparisonTotal, lowestMonthly } from "./pricing";
 import { differentiators as differentiatorsOf } from "./differentiators";
 import { problemTools as problemToolsOf } from "./problemCards";
 import { shiftBenefits as shiftBenefitsOf } from "./shiftStory";
@@ -22,402 +23,373 @@ import { SITE_URL } from "./seo";
 import { homeFaqItems, pricingQuestions } from "./faq";
 import { salesTeamImage } from "./sales";
 import { integrations } from "@/components/sections/Integrations";
-import { en } from "@/i18n/dictionaries/en";
-
-/* the markdown surface is English: every dataset is built from the English
-   dictionary with the same builders the pages use */
-const features = featuresOf(en.features);
-const useCases = localizeUseCases(en.useCases.items);
-const successStories = publishedStories(en.stories.items);
-const tutorials = en.tutorials.items;
-const newsPosts = buildNewsPosts({ news: en.news, stories: en.stories, tutorials: en.tutorials });
-const securityRelease = findNewsPost(newsPosts, SECURITY_SLUG)!;
-const securitySections: readonly SecuritySection[] = en.news.security.sections;
-const categoryLabel = (id: NewsFilter) => en.news.categoryLabels[id];
-const plans = buildPlans(en.pricing);
-const growthTeam = en.pricing.growthTeam;
-const comparisonRows = comparisonRowsOf(en.pricing.comparison.rows);
-const pricingDescription: string = en.pricing.meta.description;
-const pricingFaqItems = pricingQuestions(en.faq);
-const differentiators = differentiatorsOf(en.home.difference.items);
-const testimonials: readonly Testimonial[] = en.testimonials.items;
-const problemTools = problemToolsOf(en.home.problem.tools);
-const shiftBenefits = shiftBenefitsOf(en.home.shift.benefits);
-const faqItems = homeFaqItems(en.faq);
-const faqCategories = en.faq.categories;
-const { hero: salesHero, modules: salesModules, pillars: salesPillars, controls: salesControls, faq: salesFaq } = en.sales;
-const salesCompany = { ...en.sales.team, image: { ...salesTeamImage, alt: en.sales.team.imageAlt } };
+import { localeInfo, localePath, locales, markdownUrl, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { fmt } from "@/i18n/format";
 
 export type MarkdownPage = {
-  /* the HTML page this mirrors, e.g. "/features" ("/" for the homepage) */
+  /* the HTML page this mirrors, without a language prefix, e.g. "/features" ("/" for the homepage) */
   path: string;
   title: string;
   description: string;
   body: () => string;
 };
 
-const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
-/* the markdown URL of a page: /index.md for the homepage, else path + .md */
-export const markdownPath = (path: string) => (path === "/" ? "/index.md" : `${path}.md`);
-/* link labels drop a headline's closing full stop */
-const label = (text: string) => text.replace(/\.$/, "");
-const mdLink = (text: string, path: string) => `[${label(text)}](${url(markdownPath(path))})`;
+export type MarkdownSite = {
+  lang: Locale;
+  pages: MarkdownPage[];
+  getPage: (path: string) => MarkdownPage | undefined;
+  render: (page: MarkdownPage) => string;
+  llmsTxt: () => string;
+  llmsFull: () => string;
+};
 
-const longDate = (iso: string) =>
-  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
-const euro = (value: number) =>
-  `€${new Intl.NumberFormat("en-GB", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 }).format(value)}`;
+const CONTACT_EMAIL = "bruno@checkgrow.com";
+const TRUSTPILOT_URL = "https://www.trustpilot.com/review/checkgrow.com";
+
 const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join("\n");
 const join = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join("\n\n");
 const faq = (items: readonly { q: string; a: string }[]) => items.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n");
+/* link labels drop a headline's closing full stop */
+const label = (text: string) => text.replace(/\.$/, "");
 
-const BOOK_DEMO = `${SITE_URL}/book-a-demo`;
+function build(lang: Locale): MarkdownSite {
+  const d = getDictionary(lang);
+  const m = d.markdown;
+  const tag = lang === "en" ? "en-GB" : localeInfo[lang].tag;
 
-const contact = () =>
-  join(
-    "## Contact",
-    list([
-      `Talk to us (all plans): ${BOOK_DEMO}`,
-      "Email: bruno@checkgrow.com",
-      `Trustpilot reviews: https://www.trustpilot.com/review/checkgrow.com`,
-    ]),
-  );
+  /* the HTML page in this language; the English homepage keeps its bare origin */
+  const url = (path: string) => {
+    const p = localePath(lang, path);
+    return `${SITE_URL}${p === "/" ? "" : p}`;
+  };
+  const mdLink = (text: string, path: string) => `[${label(text)}](${SITE_URL}${markdownUrl(lang, path)})`;
+  const longDate = (iso: string) =>
+    new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+  const euro = (value: number) =>
+    lang === "en"
+      ? `€${new Intl.NumberFormat("en-GB", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 }).format(value)}`
+      : new Intl.NumberFormat(tag, { style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 }).format(value);
+  const talkToUsUrl = url("/book-a-demo");
 
-/* ---------- Pricing ---------- */
+  /* every dataset, built the way the pages build it */
+  const features = featuresOf(d.features);
+  const useCases = localizeUseCases(d.useCases.items);
+  const successStories = publishedStories(d.stories.items);
+  const tutorials = d.tutorials.items;
+  const newsPosts = buildNewsPosts({ news: d.news, stories: d.stories, tutorials: d.tutorials });
+  const securityRelease = findNewsPost(newsPosts, SECURITY_SLUG)!;
+  const securitySections: readonly SecuritySection[] = d.news.security.sections;
+  const categoryLabel = (id: NewsFilter) => d.news.categoryLabels[id];
+  const plans = buildPlans(d.pricing);
+  const growthTeam = d.pricing.growthTeam;
+  const comparisonRows = comparisonRowsOf(d.pricing.comparison.rows);
+  const differentiators = differentiatorsOf(d.home.difference.items);
+  const testimonials: readonly Testimonial[] = d.testimonials.items;
+  const problemTools = problemToolsOf(d.home.problem.tools);
+  const shiftBenefits = shiftBenefitsOf(d.home.shift.benefits);
+  const { hero: salesHero, modules: salesModules, pillars: salesPillars, controls: salesControls, faq: salesFaq } = d.sales;
+  const salesCompany = { ...d.sales.team, image: { ...salesTeamImage, alt: d.sales.team.imageAlt } };
 
-function pricingBody() {
-  const plan = (p: (typeof plans)[number]) =>
+  const contact = () =>
     join(
-      `### ${p.name}: ${p.monthly === null ? "custom pricing" : `${euro(p.monthly)} per month`}`,
-      `${p.audience}. ${p.description}`,
-      p.monthly !== null && `Billed annually: ${euro(p.monthly * (1 - ANNUAL_DISCOUNT))} per month (${euro(p.monthly * 12 * (1 - ANNUAL_DISCOUNT))} a year).`,
-      list(p.specs.map((s) => `${s.label}: ${s.value}${s.note ? ` (${s.note})` : ""}`)),
-      `Service: ${p.service.title}.${p.service.body ? ` ${p.service.body}` : ""}${p.service.team ? ` Roles: ${growthTeam.map((m) => m.role).join(", ")}.` : ""}`,
-      `${p.inheritance}:\n\n${list(p.includes)}`,
-      `Get started: ${p.cta.label} (${p.cta.href.startsWith("/") ? url(p.cta.href) : p.cta.href}). ${p.ctaNote}.`,
+      `## ${m.contact.title}`,
+      list([fmt(m.contact.talkToUs, { url: talkToUsUrl }), fmt(m.contact.email, { email: CONTACT_EMAIL }), fmt(m.contact.trustpilot, { url: TRUSTPILOT_URL })]),
     );
-  return join(
-    "Four plans, from one brand to a growth team and a platform built around your organisation. Prices exclude VAT; annual billing saves 10%. Growth Credits can be topped up anytime on any plan.",
-    "## Plans",
-    ...plans.map(plan),
-    "## What Checkgrow replaces",
-    "A typical growth stack spans eleven subscriptions, about €1,199 per month before seats and overages. Third-party tools are category examples at typical list prices.",
-    [
-      "| Category | Typical tools | Typical price | In Checkgrow |",
-      "| --- | --- | --- | --- |",
-      ...comparisonRows.map((r) => `| ${r.cat} | ${r.tools} | ${euro(r.monthly)}/mo | ${r.cg}: ${r.cgNote} |`),
-    ].join("\n"),
-    "## Pricing questions",
-    faq(pricingFaqItems),
-  );
-}
 
-/* ---------- Homepage ---------- */
+  /* ---------- Pricing ---------- */
 
-function homeBody() {
-  return join(
-    "The go-to-market engine that learns your product, buyers, market and channels. Growth shouldn't depend on who's in the room. Checkgrow keeps everything your company knows in one growth operating system: learning, improving, and working for every team. It turns knowledge into customers and recognition.",
-    "Positioning: AI Native Growth Marketing. Built for CMOs, enterprise marketing teams, marketing and sales operations, growth and analytics teams, and founders. Works across OpenAI, Google Gemini, Anthropic Claude and Perplexity, with no model lock-in. Rated 4.4 (Excellent) on Trustpilot from 12 reviews.",
-    "## The problem: every marketing tool starts from zero",
-    "Five tools means explaining your business five times, then again for every new campaign, hire and AI prompt. Nothing carries forward. Nothing remembers what actually worked. You shouldn't need a data analyst to read your own funnel.",
-    problemTools.map((t) => `- **${t.name}** (${t.state}): ${t.bullets.join("; ")}.`).join("\n"),
-    "## What changes with Checkgrow",
-    shiftBenefits.map((b) => `- **${b.title}** ${b.description} ${b.label}: ${b.stat} ${b.body}`).join("\n"),
-    "## Why Checkgrow: not another AI tool",
-    differentiators.map((d) => `### ${d.label}\n\n**${d.title}** ${d.body}`).join("\n\n"),
-    "## Features in practice",
-    features.map((f) => `- **${f.name}: ${f.title}** ${f.scenario}`).join("\n"),
-    `Every feature, step by step: ${mdLink("Features", "/features")}`,
-    "## What customers say",
-    testimonials
-      .map((t) => `> ${t.quote}\n>\n> ${t.person}, ${t.attribution ?? `${t.role}, ${t.company}`}${t.metrics?.length ? ` (${t.metrics.join(", ")})` : ""}`)
-      .join("\n\n"),
-    `Customer case studies: ${mdLink("Success stories", "/news")}`,
-    "## Use cases",
-    useCases.map((u) => `- ${mdLink(u.title, pathToUseCase(u.slug))}: ${u.description}`).join("\n"),
-    "## Integrations",
-    list(integrations.map((i) => `${i.name}: ${en.home.integrations.roles[i.id]}`)),
-    "## Who it's for",
-    list([
-      "Founders and CMOs: set direction once. Define the brand, the offer and the target buyer a single time; everything produced downstream stays on message.",
-      "Marketing and sales ops: execute at real speed. Specialist agents produce content, ads, outreach and creative that already know your product, audience and tone.",
-      "Growth and analytics: close the loop. See what converted and why, with fixes ranked and routed into the next campaign as tracked work.",
-      "Enterprises: custom AI systems that drive growth, including self-hosted and custom-developed setups that fit your stack, security requirements and data sovereignty.",
-    ]),
-    "## Pricing",
-    plans.map((p) => `- **${p.name}** (${p.monthly === null ? "custom" : `${euro(p.monthly)}/month`}): ${p.description}`).join("\n"),
-    `Full plan details: ${mdLink("Pricing", "/pricing")}`,
-    "## FAQ",
-    faq(faqItems),
-    `Every question, by topic: ${mdLink("FAQ", "/faq")}`,
-    contact(),
-  );
-}
-
-/* ---------- Sales ---------- */
-
-function salesBody() {
-  return join(
-    salesHero.intro,
-    `Talk to us: ${BOOK_DEMO}`,
-    "## Three modules, one Sales Brain",
-    ...salesModules.map((m, i) =>
+  function pricingBody() {
+    const plan = (p: (typeof plans)[number]) =>
       join(
-        `### ${i + 1}. ${m.name}: ${m.title}`,
-        m.intro,
-        m.functions.map((f, j) => `${i * 3 + j + 1}. **${f.title}.** ${f.body}`).join("\n"),
-      ),
-    ),
-    "## Why Checkgrow Sales",
-    "Most tools send messages. Checkgrow builds your sales brain: every conversation becomes company knowledge, a proprietary dataset of what your buyers respond to, owned by you and compounding with every rep.",
-    salesPillars.map((p) => `- **${p.title}:** ${p.body}`).join("\n"),
-    "## Built for enterprise go-to-market",
-    salesControls.map((c) => `- **${c.title}:** ${c.body}`).join("\n"),
-    `## ${salesCompany.title}`,
-    ...salesCompany.body,
-    "## FAQ",
-    faq(salesFaq),
-    contact(),
-  );
-}
-
-/* ---------- FAQ ---------- */
-
-function faqBody() {
-  return join(
-    "Everything teams ask about Checkgrow: the platform, the company brain, integrations and AI models, sales outreach, pricing and security.",
-    ...faqCategories.map((c) => join(`## ${c.title}`, c.intro, faq(c.items))),
-    contact(),
-  );
-}
-
-/* ---------- Features ---------- */
-
-function featuresBody() {
-  return join(
-    "Every Checkgrow feature in three steps. All features read from one Knowledge Centre, so each one already knows your brand, products and buyers.",
-    features
-      .map((f) =>
-        join(
-          `## ${f.name}: ${f.title}`,
-          f.scenario,
-          f.body,
-          list(f.points),
-          f.steps.map((s, i) => `${i + 1}. **${s.label}.** ${s.caption}`).join("\n"),
-        ),
-      )
-      .join("\n\n"),
-    contact(),
-  );
-}
-
-/* ---------- Use cases ---------- */
-
-function useCasesBody() {
-  return join(
-    "The jobs marketing teams bring to Checkgrow, end to end: the problem, four steps inside the platform, the outcome and an honest FAQ that also says what Checkgrow does not do.",
-    useCases.map((u) => `- ${mdLink(u.title, pathToUseCase(u.slug))} (${u.feature}) ${u.description}`).join("\n"),
-  );
-}
-
-function caseBody(u: (typeof useCases)[number]) {
-  const proof = u.proof.filter((p) => successStories.some((s) => s.slug === p.slug));
-  const related = u.related.map((slug) => useCases.find((r) => r.slug === slug)).filter((r) => r !== undefined);
-  return join(
-    `Use case: ${u.feature}. Updated ${longDate(u.updatedAt)}.`,
-    u.lede,
-    "## In short",
-    list(u.inShort),
-    `Built for: ${u.builtFor.join(", ")}. ${u.worksWithLabel}: ${u.worksWith.map((w) => w.name).join(", ")}.`,
-    `## The problem: ${u.problem.title}`,
-    u.problem.body,
-    `> ${u.problem.quote.text}\n>\n> ${u.problem.quote.author}`,
-    "## How it works in Checkgrow",
-    u.steps.map((s, i) => `### ${i + 1}. ${s.title}\n\n${s.body}`).join("\n\n"),
-    `### ${u.see.title}\n\n${u.see.body}`,
-    "## The outcome",
-    u.outcomes.map((o) => `- **${o.title}:** ${o.body}`).join("\n"),
-    `> ${u.testimonial.text}\n>\n> ${u.testimonial.author}`,
-    proof.length > 0 && join("## Proof from customers", proof.map((p) => `- ${mdLink(p.company, newsPath(p.slug))}: ${p.line}`).join("\n")),
-    "## FAQ",
-    faq(u.faq),
-    related.length > 0 && join("## Related use cases", related.map((r) => `- ${mdLink(r.title, pathToUseCase(r.slug))}`).join("\n")),
-    contact(),
-  );
-}
-
-/* ---------- News ---------- */
-
-function newsBody() {
-  return join(
-    "Success stories, practical tutorials and security releases from Checkgrow.",
-    newsPosts.map((p) => `- ${mdLink(p.title, newsPath(p.slug))} (${categoryLabel(p.category)}, ${longDate(p.publishedAt)}) ${p.description}`).join("\n"),
-  );
-}
-
-function storyBlock(block: StoryBlock): string {
-  switch (block.type) {
-    case "p":
-      return block.text;
-    case "callout":
-      return `> ${block.text}\n>\n> ${block.cite}`;
-    case "stats":
-      return list(block.items.map((s) => `**${s.value}** ${s.label}`));
-    case "figure":
-      return join(
-        `![${block.image.alt}](${url(block.image.src)})`,
-        block.variant === "card" && list(block.stats.map((s) => `**${s.value}** ${s.label}`)),
-        `*${block.caption}*`,
+        `### ${p.name}: ${p.monthly === null ? m.pricing.customPricing : fmt(m.pricing.perMonth, { amount: euro(p.monthly) })}`,
+        `${p.audience}. ${p.description}`,
+        p.monthly !== null && fmt(m.pricing.billedAnnually, { monthly: euro(p.monthly * (1 - ANNUAL_DISCOUNT)), yearly: euro(p.monthly * 12 * (1 - ANNUAL_DISCOUNT)) }),
+        list(p.specs.map((s) => `${s.label}: ${s.value}${s.note ? ` (${s.note})` : ""}`)),
+        `${fmt(m.pricing.service, { title: p.service.title })}${p.service.body ? ` ${p.service.body}` : ""}${p.service.team ? ` ${fmt(m.pricing.roles, { roles: growthTeam.map((g) => g.role).join(", ") })}` : ""}`,
+        `${p.inheritance}:\n\n${list(p.includes)}`,
+        fmt(m.pricing.getStarted, { cta: p.cta.label, url: p.cta.href.startsWith("/") ? url(p.cta.href) : p.cta.href, note: p.ctaNote }),
       );
-    case "gallery":
-      return join(...block.images.map((image) => `![${image.alt}](${url(image.src)})`), `*${block.caption}*`);
+    return join(
+      m.pricing.intro,
+      `## ${m.pricing.plansTitle}`,
+      ...plans.map(plan),
+      `## ${m.pricing.replacesTitle}`,
+      fmt(m.pricing.replacesIntro, { total: euro(comparisonTotal) }),
+      [
+        `| ${m.pricing.table.categoryHeading} | ${m.pricing.table.tools} | ${m.pricing.table.price} | ${m.pricing.table.inCheckgrow} |`,
+        "| --- | --- | --- | --- |",
+        ...comparisonRows.map((r) => `| ${r.cat} | ${r.tools} | ${fmt(m.pricing.table.perMonth, { amount: euro(r.monthly) })} | ${r.cg}: ${r.cgNote} |`),
+      ].join("\n"),
+      `## ${m.pricing.questionsTitle}`,
+      faq(pricingQuestions(d.faq)),
+    );
   }
-}
 
-function storyBody(s: (typeof successStories)[number]) {
-  return join(
-    `Success story · ${s.kicker} · Published ${longDate(s.publishedAt)}`,
-    list(s.heroStats.map((stat) => `**${stat.value}** ${stat.label}`)),
-    !!s.takeaways?.length && join("## Key takeaways", list(s.takeaways)),
-    `## About ${s.company}`,
-    s.about.summary,
-    list(s.about.facts.map((f) => `${f.label}: ${f.value}`)),
-    `Checkgrow features used: ${s.features.join(", ")}.`,
-    s.lead,
-    ...s.sections.map((section) => join(`## ${section.label}: ${section.title}`, ...section.blocks.map(storyBlock))),
-    s.statement && `> ${s.statement.text}\n>\n> ${s.statement.cite}`,
-    s.faq.length > 0 && join("## FAQ", faq(s.faq)),
-    s.footnote && `*${s.footnote}*`,
-    contact(),
-  );
-}
+  /* ---------- Homepage ---------- */
 
-function tutorialBody(t: (typeof tutorials)[number]) {
-  return join(
-    `Tutorial · ${t.category} · Published ${longDate(t.publishedAt)}`,
-    t.introduction,
-    `**Before you start:** ${t.prerequisites}`,
-    "## Videos",
-    list(t.videos.map((v) => `[${v.title}](${url(v.src)}) (${videoDuration(v.durationSeconds)}): ${v.description}`)),
-    "## Step by step",
-    t.steps.map((s, i) => `### ${i + 1}. ${s.title}\n\n${s.body}`).join("\n\n"),
-    "## Takeaway",
-    t.takeaway,
-    contact(),
-  );
-}
+  function homeBody() {
+    const h = m.home;
+    return join(
+      h.intro,
+      h.positioning,
+      `## ${h.problemTitle}`,
+      h.problemBody,
+      problemTools.map((t) => `- **${t.name}** (${t.state}): ${t.bullets.join("; ")}.`).join("\n"),
+      `## ${h.shiftTitle}`,
+      shiftBenefits.map((b) => `- **${b.title}** ${b.description} ${b.label}: ${b.stat} ${b.body}`).join("\n"),
+      `## ${h.whyTitle}`,
+      differentiators.map((x) => `### ${x.label}\n\n**${x.title}** ${x.body}`).join("\n\n"),
+      `## ${h.featuresTitle}`,
+      features.map((f) => `- **${f.name}: ${f.title}** ${f.scenario}`).join("\n"),
+      fmt(h.everyFeature, { link: mdLink(h.featuresLink, "/features") }),
+      `## ${h.customersTitle}`,
+      testimonials
+        .map((t) => `> ${t.quote}\n>\n> ${t.person}, ${t.attribution ?? `${t.role}, ${t.company}`}${t.metrics?.length ? ` (${t.metrics.join(", ")})` : ""}`)
+        .join("\n\n"),
+      fmt(h.caseStudies, { link: mdLink(h.successStoriesLink, "/news") }),
+      `## ${h.useCasesTitle}`,
+      useCases.map((u) => `- ${mdLink(u.title, pathToUseCase(u.slug))}: ${u.description}`).join("\n"),
+      `## ${h.integrationsTitle}`,
+      list(integrations.map((i) => `${i.name}: ${d.home.integrations.roles[i.id]}`)),
+      `## ${h.whoTitle}`,
+      list(h.who),
+      `## ${h.pricingTitle}`,
+      plans.map((p) => `- **${p.name}** (${p.monthly === null ? h.custom : fmt(h.perMonth, { amount: euro(p.monthly) })}): ${p.description}`).join("\n"),
+      fmt(h.fullPlans, { link: mdLink(h.pricingLink, "/pricing") }),
+      `## ${h.faqTitle}`,
+      faq(homeFaqItems(d.faq)),
+      fmt(h.everyQuestion, { link: mdLink(h.faqLink, "/faq") }),
+      contact(),
+    );
+  }
 
-function securityBody() {
-  return join(
-    `Security release · Published ${longDate(securityRelease.publishedAt)}`,
-    ...securitySections.map((section) =>
-      join(
-        `## ${section.title}`,
-        section.introduction,
-        list(section.changes.map((c) => `**${c.label}.** ${c.detail}`)),
-        section.table &&
-          join(
-            `*${section.table.caption}*`,
-            [`| ${section.table.columns.join(" | ")} |`, "| --- | --- |", ...section.table.rows.map((r) => `| ${r.join(" | ")} |`)].join("\n"),
-          ),
-        section.note && `*${section.note}*`,
+  /* ---------- Sales ---------- */
+
+  function salesBody() {
+    return join(
+      salesHero.intro,
+      fmt(m.sales.talkToUs, { url: talkToUsUrl }),
+      `## ${m.sales.modulesTitle}`,
+      ...salesModules.map((mod, i) =>
+        join(
+          `### ${i + 1}. ${mod.name}: ${mod.title}`,
+          mod.intro,
+          mod.functions.map((f, j) => `${i * 3 + j + 1}. **${f.title}.** ${f.body}`).join("\n"),
+        ),
       ),
-    ),
-    "*Based on internal review and release evidence; not an independent penetration-test attestation or compliance certification.*",
-  );
+      `## ${m.sales.whyTitle}`,
+      m.sales.whyBody,
+      salesPillars.map((p) => `- **${p.title}:** ${p.body}`).join("\n"),
+      `## ${m.sales.enterpriseTitle}`,
+      salesControls.map((c) => `- **${c.title}:** ${c.body}`).join("\n"),
+      `## ${salesCompany.title}`,
+      ...salesCompany.body,
+      `## ${m.sales.faqTitle}`,
+      faq(salesFaq),
+      contact(),
+    );
+  }
+
+  /* ---------- FAQ, features, use cases ---------- */
+
+  function faqBody() {
+    return join(m.faq.intro, ...d.faq.categories.map((c) => join(`## ${c.title}`, c.intro, faq(c.items))), contact());
+  }
+
+  function featuresBody() {
+    return join(
+      m.features.intro,
+      features
+        .map((f) =>
+          join(
+            `## ${f.name}: ${f.title}`,
+            f.scenario,
+            f.body,
+            list(f.points),
+            f.steps.map((s, i) => `${i + 1}. **${s.label}.** ${s.caption}`).join("\n"),
+          ),
+        )
+        .join("\n\n"),
+      contact(),
+    );
+  }
+
+  function useCasesBody() {
+    return join(m.useCases.intro, useCases.map((u) => `- ${mdLink(u.title, pathToUseCase(u.slug))} (${u.feature}) ${u.description}`).join("\n"));
+  }
+
+  function caseBody(u: (typeof useCases)[number]) {
+    const c = m.useCase;
+    const proof = u.proof.filter((p) => successStories.some((s) => s.slug === p.slug));
+    const related = u.related.map((slug) => useCases.find((r) => r.slug === slug)).filter((r) => r !== undefined);
+    return join(
+      fmt(c.meta, { feature: u.feature, date: longDate(u.updatedAt) }),
+      u.lede,
+      `## ${c.inShortTitle}`,
+      list(u.inShort),
+      fmt(c.builtFor, { audiences: u.builtFor.join(", "), worksWithLabel: u.worksWithLabel, tools: u.worksWith.map((w) => w.name).join(", ") }),
+      `## ${fmt(c.problemTitle, { title: u.problem.title })}`,
+      u.problem.body,
+      `> ${u.problem.quote.text}\n>\n> ${u.problem.quote.author}`,
+      `## ${c.howTitle}`,
+      u.steps.map((s, i) => `### ${i + 1}. ${s.title}\n\n${s.body}`).join("\n\n"),
+      `### ${u.see.title}\n\n${u.see.body}`,
+      `## ${c.outcomeTitle}`,
+      u.outcomes.map((o) => `- **${o.title}:** ${o.body}`).join("\n"),
+      `> ${u.testimonial.text}\n>\n> ${u.testimonial.author}`,
+      proof.length > 0 && join(`## ${c.proofTitle}`, proof.map((p) => `- ${mdLink(p.company, newsPath(p.slug))}: ${p.line}`).join("\n")),
+      `## ${c.faqTitle}`,
+      faq(u.faq),
+      related.length > 0 && join(`## ${c.relatedTitle}`, related.map((r) => `- ${mdLink(r.title, pathToUseCase(r.slug))}`).join("\n")),
+      contact(),
+    );
+  }
+
+  /* ---------- News ---------- */
+
+  function newsBody() {
+    return join(
+      m.news.intro,
+      newsPosts.map((p) => `- ${mdLink(p.title, newsPath(p.slug))} (${categoryLabel(p.category)}, ${longDate(p.publishedAt)}) ${p.description}`).join("\n"),
+    );
+  }
+
+  function storyBlock(block: StoryBlock): string {
+    switch (block.type) {
+      case "p":
+        return block.text;
+      case "callout":
+        return `> ${block.text}\n>\n> ${block.cite}`;
+      case "stats":
+        return list(block.items.map((s) => `**${s.value}** ${s.label}`));
+      case "figure":
+        return join(
+          `![${block.image.alt}](${SITE_URL}${block.image.src})`,
+          block.variant === "card" && list(block.stats.map((s) => `**${s.value}** ${s.label}`)),
+          `*${block.caption}*`,
+        );
+      case "gallery":
+        return join(...block.images.map((image) => `![${image.alt}](${SITE_URL}${image.src})`), `*${block.caption}*`);
+    }
+  }
+
+  function storyBody(s: (typeof successStories)[number]) {
+    const c = m.story;
+    return join(
+      fmt(c.meta, { kicker: s.kicker, date: longDate(s.publishedAt) }),
+      list(s.heroStats.map((stat) => `**${stat.value}** ${stat.label}`)),
+      !!s.takeaways?.length && join(`## ${c.takeawaysTitle}`, list(s.takeaways)),
+      `## ${fmt(c.aboutTitle, { company: s.company })}`,
+      s.about.summary,
+      list(s.about.facts.map((f) => `${f.label}: ${f.value}`)),
+      fmt(c.featuresUsed, { features: s.features.join(", ") }),
+      s.lead,
+      ...s.sections.map((section) => join(`## ${section.label}: ${section.title}`, ...section.blocks.map(storyBlock))),
+      s.statement && `> ${s.statement.text}\n>\n> ${s.statement.cite}`,
+      s.faq.length > 0 && join(`## ${c.faqTitle}`, faq(s.faq)),
+      s.footnote && `*${s.footnote}*`,
+      contact(),
+    );
+  }
+
+  function tutorialBody(t: (typeof tutorials)[number]) {
+    const c = m.tutorial;
+    return join(
+      fmt(c.meta, { category: t.category, date: longDate(t.publishedAt) }),
+      t.introduction,
+      `**${c.beforeYouStart}** ${t.prerequisites}`,
+      `## ${c.videosTitle}`,
+      list(t.videos.map((v) => `[${v.title}](${SITE_URL}${v.src}) (${videoDuration(v.durationSeconds)}): ${v.description}`)),
+      `## ${c.stepsTitle}`,
+      t.steps.map((s, i) => `### ${i + 1}. ${s.title}\n\n${s.body}`).join("\n\n"),
+      `## ${c.takeawayTitle}`,
+      t.takeaway,
+      contact(),
+    );
+  }
+
+  function securityBody() {
+    return join(
+      fmt(m.security.meta, { date: longDate(securityRelease.publishedAt) }),
+      ...securitySections.map((section) =>
+        join(
+          `## ${section.title}`,
+          section.introduction,
+          list(section.changes.map((c) => `**${c.label}.** ${c.detail}`)),
+          section.table &&
+            join(
+              `*${section.table.caption}*`,
+              [`| ${section.table.columns.join(" | ")} |`, "| --- | --- |", ...section.table.rows.map((r) => `| ${r.join(" | ")} |`)].join("\n"),
+            ),
+          section.note && `*${section.note}*`,
+        ),
+      ),
+      `*${m.security.disclaimer}*`,
+    );
+  }
+
+  /* ---------- Registry ---------- */
+
+  const P = m.pages;
+  const pages: MarkdownPage[] = [
+    { path: "/", title: P.home.title, description: P.home.description, body: homeBody },
+    { path: "/sales", title: P.sales.title, description: P.sales.description, body: salesBody },
+    { path: "/faq", title: P.faq.title, description: P.faq.description, body: faqBody },
+    { path: "/pricing", title: P.pricing.title, description: d.pricing.meta.description, body: pricingBody },
+    { path: "/features", title: P.features.title, description: P.features.description, body: featuresBody },
+    { path: "/use-cases", title: P.useCases.title, description: P.useCases.description, body: useCasesBody },
+    ...useCases.map((u) => ({ path: pathToUseCase(u.slug), title: u.title, description: u.description, body: () => caseBody(u) })),
+    { path: "/news", title: P.news.title, description: P.news.description, body: newsBody },
+    ...successStories.map((s) => ({ path: newsPath(s.slug), title: s.title, description: s.description, body: () => storyBody(s) })),
+    ...tutorials.map((t) => ({ path: newsPath(t.slug), title: t.title, description: t.description, body: () => tutorialBody(t) })),
+    { path: newsPath(securityRelease.slug), title: securityRelease.title, description: securityRelease.description, body: securityBody },
+  ];
+  const getPage = (path: string) => pages.find((page) => page.path === path);
+
+  /* the full markdown document for one page */
+  const render = (page: MarkdownPage) => `# ${page.title}\n\n> ${page.description}\n\n${fmt(m.source, { url: url(page.path) })}\n\n${page.body()}\n`;
+
+  /* /llms.txt for this language: the short map (https://llmstxt.org) */
+  function llmsTxt() {
+    const L = m.llms;
+    const link = (page: MarkdownPage) => `- ${mdLink(page.title, page.path)}: ${page.description}`;
+    const byPrefix = (prefix: string) => pages.filter((p) => p.path.startsWith(prefix) && p.path !== prefix.replace(/\/$/, ""));
+    const llmsHref = (l: Locale, file = "llms.txt") => `${SITE_URL}${localeInfo[l].prefix ? `/${localeInfo[l].prefix}` : ""}/${file}`;
+    return (
+      join(
+        "# Checkgrow",
+        `> ${fmt(L.intro, { from: euro(lowestMonthly) })}`,
+        list(L.facts.map((fact) => fmt(fact, { homeMd: markdownUrl(lang, "/") }))),
+        `## ${L.keyPagesTitle}`,
+        ["/", "/pricing", "/sales", "/faq", "/features", "/use-cases", "/news"].map((p) => link(getPage(p)!)).join("\n"),
+        `## ${L.useCasesTitle}`,
+        byPrefix("/use-cases/").map(link).join("\n"),
+        `## ${L.successStoriesTitle}`,
+        successStories.map((s) => link(getPage(newsPath(s.slug))!)).join("\n"),
+        `## ${L.tutorialsTitle}`,
+        [...tutorials.map((t) => newsPath(t.slug)), newsPath(securityRelease.slug)].map((p) => link(getPage(p)!)).join("\n"),
+        `## ${L.languagesTitle}`,
+        `${L.languagesIntro}\n\n${list(locales.filter((l) => l !== lang).map((l) => `[${localeInfo[l].name}](${llmsHref(l)}): ${SITE_URL}${markdownUrl(l, "/")}`))}`,
+        `## ${L.optionalTitle}`,
+        list([
+          `[${L.fullContent}](${llmsHref(lang, "llms-full.txt")}): ${L.fullContentNote}`,
+          `[${L.talkToUs}](${talkToUsUrl})`,
+          `[${L.sitemap}](${SITE_URL}/sitemap.xml)`,
+        ]),
+      ) + "\n"
+    );
+  }
+
+  /* /llms-full.txt for this language: every page, in order, in one document */
+  const llmsFull = () => pages.map(render).join("\n---\n\n");
+
+  return { lang, pages, getPage, render, llmsTxt, llmsFull };
 }
 
-/* ---------- Registry ---------- */
-
-export const markdownPages: MarkdownPage[] = [
-  {
-    path: "/",
-    title: "Checkgrow: AI Native Growth Marketing",
-    description: "The go-to-market engine that learns your product, buyers, market and channels: one company brain for strategy, content, campaigns, sales intelligence and reporting.",
-    body: homeBody,
-  },
-  {
-    path: "/sales",
-    title: "Checkgrow Sales",
-    description: "The AI Sales Brain for go-to-market teams: ICP-ranked lists, approved LinkedIn outreach in every rep's voice, replies sorted for you, and one sales history leadership can follow.",
-    body: salesBody,
-  },
-  {
-    path: "/faq",
-    title: "Checkgrow FAQ",
-    description: "Answers about Checkgrow: the platform, how it learns your company, integrations and AI models, LinkedIn outreach, pricing and plans, and data security and GDPR.",
-    body: faqBody,
-  },
-  {
-    path: "/pricing",
-    title: "Checkgrow pricing",
-    description: pricingDescription,
-    body: pricingBody,
-  },
-  {
-    path: "/features",
-    title: "Checkgrow features",
-    description: "Every platform feature in three steps: Knowledge Centre, Insights, Campaigns, Creative Studio, Content, Social Media, Competitors, Sales and the AI Assistant.",
-    body: featuresBody,
-  },
-  {
-    path: "/use-cases",
-    title: "Checkgrow use cases",
-    description: "How marketing teams run marketing operations, brand-aware AI and board reporting with Checkgrow.",
-    body: useCasesBody,
-  },
-  ...useCases.map((u) => ({ path: pathToUseCase(u.slug), title: u.title, description: u.description, body: () => caseBody(u) })),
-  {
-    path: "/news",
-    title: "Checkgrow news",
-    description: "Success stories, practical tutorials and security releases from Checkgrow.",
-    body: newsBody,
-  },
-  ...successStories.map((s) => ({ path: newsPath(s.slug), title: s.title, description: s.description, body: () => storyBody(s) })),
-  ...tutorials.map((t) => ({ path: newsPath(t.slug), title: t.title, description: t.description, body: () => tutorialBody(t) })),
-  { path: newsPath(securityRelease.slug), title: securityRelease.title, description: securityRelease.description, body: securityBody },
-];
-
-export const getMarkdownPage = (path: string) => markdownPages.find((page) => page.path === path);
-
-/* The full markdown document for one page */
-export function renderMarkdown(page: MarkdownPage) {
-  const html = url(page.path);
-  return `# ${page.title}\n\n> ${page.description}\n\nSource: ${html}\n\n${page.body()}\n`;
-}
-
-/* /llms.txt: the short map (https://llmstxt.org) */
-export function renderLlmsTxt() {
-  const link = (page: MarkdownPage) => `- ${mdLink(page.title, page.path)}: ${page.description}`;
-  const byPrefix = (prefix: string) => markdownPages.filter((p) => p.path.startsWith(prefix) && p.path !== prefix.replace(/\/$/, ""));
-  return join(
-    "# Checkgrow",
-    "> Checkgrow is an AI native growth marketing platform: a go-to-market engine that learns your product, buyers, market and channels. One company brain, structured for marketing and growth, feeds strategy, content, campaigns, sales intelligence and reporting, and every result feeds back in. Plans from €499 per month.",
-    list([
-      "Built for CMOs, enterprise marketing teams, marketing and sales operations, growth teams, agencies and founders.",
-      "Plans: Business €499/month (1 brand, up to 5 users with max. 2 admins), Agency €997/month (unlimited brands, up to 10 users with max. 4 admins), Growth €4,997/month (dedicated growth team, up to 3 ad accounts), Enterprise custom (white-label, self-hosted). Prices exclude VAT.",
-      "Integrates GA4, Google Ads, Meta Ads, Instagram, LinkedIn, Notion, n8n and webhooks; works across OpenAI, Google Gemini, Anthropic Claude and Perplexity with no model lock-in.",
-      "Customers own their data; enterprises can self-host for data sovereignty.",
-      "Every link below is markdown: each page is available at its URL plus .md (/index.md for the homepage), or by requesting the page with Accept: text/markdown.",
-    ]),
-    "## Key pages",
-    ["/", "/pricing", "/sales", "/faq", "/features", "/use-cases", "/news"].map((p) => link(getMarkdownPage(p)!)).join("\n"),
-    "## Use cases",
-    byPrefix("/use-cases/").map(link).join("\n"),
-    "## Success stories",
-    successStories.map((s) => link(getMarkdownPage(newsPath(s.slug))!)).join("\n"),
-    "## Tutorials and security",
-    [...tutorials.map((t) => newsPath(t.slug)), newsPath(securityRelease.slug)].map((p) => link(getMarkdownPage(p)!)).join("\n"),
-    "## Optional",
-    list([
-      `[Full site content in one file](${SITE_URL}/llms-full.txt): every page above in markdown.`,
-      `[Talk to us](${BOOK_DEMO})`,
-      `[Sitemap](${SITE_URL}/sitemap.xml)`,
-    ]),
-  ) + "\n";
-}
-
-/* /llms-full.txt: every page, in order, in one document */
-export function renderLlmsFull() {
-  return markdownPages.map(renderMarkdown).join("\n---\n\n");
+const sites = new Map<Locale, MarkdownSite>();
+/* one markdown site per language, built once */
+export function markdownSite(lang: Locale): MarkdownSite {
+  if (!sites.has(lang)) sites.set(lang, build(lang));
+  return sites.get(lang)!;
 }

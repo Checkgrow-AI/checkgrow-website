@@ -17,8 +17,8 @@ import { localeInfo, locales } from "@/i18n/config";
    The query string always travels unchanged (utm_*, click ids). No
    language detection, no redirect by browser language, no cookies.
 
-   Markdown for AI assistants: an English page requested with
-   Accept: text/markdown is answered from /markdown (lib/markdown.ts).
+   Markdown for AI assistants: a page requested with Accept: text/markdown
+   is answered from /markdown (lib/markdown.ts), in its language.
    The ".md" URLs are rewritten in next.config.ts; they contain a dot, so
    this proxy never sees them. */
 
@@ -31,12 +31,28 @@ const withLang = (request: NextRequest, segment: string) => {
   return { request: { headers } };
 };
 
+/* the page's language as an HTTP header too (Content-Language), for
+   crawlers that read headers before markup */
+const TAG_OF = new Map<string, string>([["en", "en"], ...locales.map((l) => [localeInfo[l].prefix, localeInfo[l].tag] as [string, string])]);
+const withContentLanguage = (response: NextResponse, segment: string) => {
+  response.headers.set("Content-Language", TAG_OF.get(segment) ?? "en");
+  return response;
+};
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const url = request.nextUrl.clone();
 
   const first = pathname.split("/")[1] ?? "";
-  if (first === "en" || PREFIXES.has(first)) return NextResponse.next(withLang(request, first));
+  if (first === "en" || PREFIXES.has(first)) {
+    /* a translated page asked for as markdown (AI assistants) */
+    const rest = pathname.slice(first.length + 1) || "/";
+    if (PREFIXES.has(first) && /text\/markdown/.test(request.headers.get("accept") ?? "") && MARKDOWN_PAGES.test(rest)) {
+      url.pathname = `/markdown/${first}${rest === "/" ? "" : rest}`;
+      return NextResponse.rewrite(url);
+    }
+    return withContentLanguage(NextResponse.next(withLang(request, first)), first);
+  }
   /* a prefix typed in another case, e.g. /DE/pricing or /pt-BR */
   if (PREFIXES.has(first.toLowerCase())) {
     url.pathname = `/${first.toLowerCase()}${pathname.slice(first.length + 1)}`;
@@ -49,7 +65,7 @@ export function proxy(request: NextRequest) {
   }
 
   url.pathname = `/en${pathname === "/" ? "" : pathname}`;
-  return NextResponse.rewrite(url, withLang(request, "en"));
+  return withContentLanguage(NextResponse.rewrite(url, withLang(request, "en")), "en");
 }
 
 export const config = {
