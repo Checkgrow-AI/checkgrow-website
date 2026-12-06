@@ -5,7 +5,8 @@ export const markdown: Localized<typeof source> = {
   source: "Source : {url}",
   contact: {
     title: "Nous contacter",
-    talkToUs: "Parlons-en (toutes les offres) : {url}",
+    startFree: "Commencer gratuitement (essai gratuit de 30 jours, sans carte bancaire) : {url}",
+    contactSales: "Contacter les ventes : {url}",
     email: "E-mail : {email}",
     trustpilot: "Avis Trustpilot : {url}",
   },
@@ -35,9 +36,13 @@ export const markdown: Localized<typeof source> = {
       title: "Cas d’usage Checkgrow",
       description: "Comment les équipes marketing pilotent leurs opérations marketing, rédigent avec une IA qui connaît leur marque et rendent compte au conseil d’administration avec Checkgrow.",
     },
+    stories: {
+      title: "Checkgrow : témoignages clients en growth marketing",
+      description: "Comment de vraies équipes grandissent avec Checkgrow : plus de réservations, plus de leads et un coût par achat réduit, chaque chiffre daté et confirmé par le client.",
+    },
     news: {
       title: "Actualités Checkgrow",
-      description: "Témoignages clients, tutoriels pratiques et bilans de sécurité de Checkgrow.",
+      description: "Tutoriels pratiques et bilans de sécurité de Checkgrow.",
     },
   },
   pricing: {
@@ -97,7 +102,7 @@ export const markdown: Localized<typeof source> = {
     faqLink: "FAQ",
   },
   sales: {
-    talkToUs: "Parlons-en : {url}",
+    startFree: "Commencer gratuitement (essai gratuit de 30 jours) : {url}. Contacter les ventes : {sales}",
     modulesTitle: "Trois modules, un seul Sales Brain",
     whyTitle: "Pourquoi Checkgrow Sales",
     whyBody:
@@ -126,8 +131,13 @@ export const markdown: Localized<typeof source> = {
     faqTitle: "FAQ",
     relatedTitle: "Cas d’usage associés",
   },
+  stories: {
+    intro: "De vraies équipes, de vrais chiffres : comment des entreprises planifient, lancent et mesurent leur croissance avec Checkgrow. Chaque chiffre est daté et confirmé par le client.",
+    storiesTitle: "Témoignages clients",
+    testimonialsTitle: "Ce que disent nos clients",
+  },
   news: {
-    intro: "Témoignages clients, tutoriels pratiques et bilans de sécurité de Checkgrow.",
+    intro: "Tutoriels pratiques et bilans de sécurité de Checkgrow.",
   },
   story: {
     meta: "Témoignage client · {kicker} · Publié le {date}",
@@ -164,7 +174,8 @@ export const markdown: Localized<typeof source> = {
     optionalTitle: "Optional",
     fullContent: "Tout le contenu du site dans un seul fichier",
     fullContentNote: "toutes les pages ci-dessus en markdown.",
-    talkToUs: "Parlons-en",
+    startFree: "Commencer gratuitement (essai gratuit de 30 jours)",
+    contactSales: "Contacter les ventes",
     sitemap: "Plan du site",
     /* llms.txt lists every language; each has its own llms.txt and markdown pages */
     languagesTitle: "Langues",

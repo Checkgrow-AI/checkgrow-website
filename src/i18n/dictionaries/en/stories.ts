@@ -1,8 +1,26 @@
-/* Success stories (News category "success-stories"). Every figure is
+/* Success stories (/growth-marketing-success-stories). Every figure is
    dated and confirmed by the client; translations keep each value and only
    change its format (docs/i18n-glossary.md). Images, slugs and ids never
    change. */
 export const stories = {
+  /* the section's listing page and the story pages' chrome */
+  page: {
+    meta: {
+      title: "Growth marketing success stories | Checkgrow",
+      description: "How real teams grow with Checkgrow: more bookings, more leads and a lower cost per purchase, each figure dated and confirmed by the client.",
+    },
+    /* the collection's name: structured data and the share image's alt text */
+    name: "Checkgrow success stories",
+    label: "Real stories",
+    heading: "Growth marketing success stories",
+    intro: "Real teams, real numbers. How companies plan, launch and measure their growth with Checkgrow, every figure dated and confirmed by the client.",
+    testimonialsLabel: "What customers say",
+    listTitle: "Customer success stories",
+    count: { one: "{n} story", other: "{n} stories" },
+    /* the structured-data breadcrumb and the article's section */
+    breadcrumb: "Success stories",
+    metaTitle: "{title} | Checkgrow Success Stories",
+  },
   items: [
     {
       "slug": "cuixmala-first-campaign-us-27000-booking",

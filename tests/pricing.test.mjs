@@ -37,26 +37,32 @@ test('pricing answers and metadata contain the shared plan facts', () => {
   }
 });
 
-test('every plan uses the same internal demo booking destination', () => {
+test('self-serve plans start the free trial in the app; Enterprise talks to sales', () => {
   for (const plan of plans) {
-    assert.equal(plan.cta.href, '/book-a-demo');
-    assert.ok(!plan.cta.external);
+    if (plan.id === 'enterprise') {
+      assert.equal(plan.cta.kind, 'contact-sales');
+      assert.equal(plan.cta.href, '/book-a-demo');
+    } else {
+      assert.equal(plan.cta.kind, 'start-free');
+      assert.equal(plan.cta.href, 'https://ai.checkgrow.com/signup');
+    }
   }
   const component = readFileSync(new URL('../src/components/sections/Pricing.tsx', import.meta.url), 'utf8');
-  assert.match(component, /<Link\s+href=\{plan\.cta\.href\}/);
-  assert.doesNotMatch(component, /opens booking calendar/);
-  assert.doesNotMatch(component, /<Link\s+href=\{plan\.cta\.href\}[^>]*target=/);
+  /* the trial link carries the campaign (StartFreeLink); sales stays an internal link */
+  assert.match(component, /plan\.cta\.kind === "start-free"/);
+  assert.match(component, /<StartFreeLink location=\{`pricing-\$\{plan\.id\}`\}/);
+  assert.match(component, /<Link href=\{plan\.cta\.href\}/);
+  assert.doesNotMatch(component, /<Link href=\{plan\.cta\.href\}[^>]*target=/);
 });
 
-test('mobile booking shortcut and machine-readable contact use the demo flow', () => {
-  /* the rail's last stop opens the demo flow, in the visitor's language */
+test('the mobile rail ends on the final call to action; machine-readable contact offers both routes', () => {
   const rail = readFileSync(new URL('../src/components/MobileScrollRail.tsx', import.meta.url), 'utf8');
-  assert.match(rail, /id: "waitlist", href: "\/book-a-demo"/);
-  assert.match(rail, /router\.push\(lp\(s\.href\)\)/);
+  assert.match(rail, /\{ id: "waitlist" \}/);
   const home = readFileSync(new URL('../src/i18n/dictionaries/en/home.ts', import.meta.url), 'utf8');
-  assert.match(home, /waitlist: "Talk to us"/);
+  assert.match(home, /waitlist: "Start for free"/);
   const markdown = readFileSync(new URL('../src/lib/markdown.ts', import.meta.url), 'utf8');
-  assert.match(markdown, /Talk to us \(all plans\): \$\{BOOK_DEMO\}/);
+  assert.match(markdown, /fmt\(m\.contact\.startFree, \{ url: APP_SIGNUP_URL \}\)/);
+  assert.match(markdown, /fmt\(m\.contact\.contactSales, \{ url: contactSalesUrl \}\)/);
   assert.doesNotMatch(markdown, /SALES_CALENDAR|calendar\.app\.google/);
   const security = readFileSync(new URL('../src/components/news/SecurityArticle.tsx', import.meta.url), 'utf8');
   assert.match(security, /<Link href="\/book-a-demo">\{t\.contact\.link\}/);

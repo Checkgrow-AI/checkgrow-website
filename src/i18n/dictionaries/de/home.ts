@@ -7,7 +7,6 @@ export const home: Localized<typeof source> = {
     title: { before: "Die Go-to-Market-Engine, die", after: " kennenlernt." },
     rotatingWords: ["Ihr Produkt", "Ihre Kunden", "Ihren Markt", "Ihre Kanäle"],
     body: "Wachstum sollte nicht davon abhängen, wer gerade im Raum sitzt. Checkgrow bündelt alles, was Ihr Unternehmen weiß, in einem Betriebssystem für Wachstum: Es lernt, wird besser und arbeitet für jedes Team. So werden aus Wissen Kunden und Bekanntheit.",
-    bookDemo: "Mit uns sprechen",
     chat: {
       label: "KI-Assistent",
       model: "Modell:",
@@ -118,7 +117,6 @@ export const home: Localized<typeof source> = {
     restart: "Plattformfilm neu starten",
     mute: "Plattformfilm stummschalten",
     unmute: "Ton des Plattformfilms einschalten",
-    bookDemo: "Mit uns sprechen",
   },
   problem: {
     label: "Das Problem",
@@ -197,20 +195,21 @@ export const home: Localized<typeof source> = {
       "growth-brain": {
         label: "Firmen-Brain für Wachstum",
         title: "Ein Brain für Marketing und Wachstum – kein Haufen aus Dateien und Prompts.",
-        body: "Ihre Marke, Produkte, Zielgruppen, Ergebnisse und Entscheidungen leben in einem Firmen-Brain, strukturiert und strategisch aufbereitet für Marketing und Wachstum. Keine verstreuten Dokumente in einem Drive, keine Prompts verteilt auf ein Dutzend Chats. Jede Kampagne, jeder Agent und jeder Report greift darauf zu, und jedes Ergebnis fließt zurück.",
+        body: "Ihre Marke, Produkte, Zielgruppen und Ergebnisse liegen in einer zentralen Datenbank, nicht in Dateien und verstreuten Prompts. Kein Modell wird mit Ihren Daten trainiert: Checkgrow hält Ihr Wissen an einem Ort und gibt es an das Modell, das zur Aufgabe passt.",
       },
       learning: {
         label: "Der Mensch im Mittelpunkt",
         title: "Ihr Team wird besser im Marketing – einfach, indem es damit arbeitet.",
-        body: "Checkgrow arbeitet mit Ihren eigenen Marketing- und Wachstumsdaten – wer darin arbeitet, lernt das Handwerk. Interaktive Funktionen führen Ihr Team durch jede Phase des Funnels, vom ersten Kontakt bis zur Conversion, und erklären, warum sich eine Zahl bewegt hat, nicht nur, dass sie es getan hat. Die Menschen bleiben eingebunden und wachsen mit dem System.",
+        body: "Checkgrow arbeitet mit Ihren eigenen Daten und erklärt, warum sich eine Zahl bewegt hat, nicht nur, dass sie es getan hat. Ihr Team bleibt eingebunden und wächst mit dem System.",
       },
       "self-host": {
         label: "Selbst gehostet und souverän",
         title: "Auf Ihrer eigenen Infrastruktur. Mit voller Datensouveränität.",
-        body: "Großunternehmen und Scale-ups wollen Checkgrow selbst hosten – und wir bauen genau dafür. Ihr Unternehmenswissen bleibt strukturiert und bereit für jedes KI-Modell Ihrer Wahl – innerhalb Ihres eigenen Sicherheitsperimeters und nach Ihren eigenen Regeln zur Datensouveränität. Kein Lock-in bei einem Anbieter oder einem Modell.",
+        body: "Hosten Sie Checkgrow in Ihrem eigenen Sicherheitsperimeter, nach Ihren eigenen Datenregeln. Ihr Wissen bleibt bereit für jedes KI-Modell, ohne Anbieter-Lock-in.",
       },
     },
-    bookDemo: "Mit uns sprechen",
+    /* the badge on the self-hosted card, beside the EU flag */
+    sovereigntyBadge: "KI-Souveränität",
     compare: "Checkgrow mit dem typischen Growth-Stack vergleichen",
   },
   caseStudies: {
@@ -225,7 +224,6 @@ export const home: Localized<typeof source> = {
       body: "Sehen Sie, wie Checkgrow ein echtes Go-to-Market von Anfang bis Ende umsetzt: 2 Minuten 41 Sekunden, ein Take, ohne Schnitt.",
       watch: "Demo-Review ansehen",
       hide: "Demo ausblenden",
-      bookDemo: "Mit uns sprechen",
       badge: "2:41 · echte Demo, ohne Schnitt",
       question: "Ihr Marketing hakt und Sie zweifeln noch?",
     },
@@ -278,15 +276,13 @@ export const home: Localized<typeof source> = {
       label: "Für Großunternehmen",
       title: "Individuelle KI-Systeme, die Großunternehmen wachsen lassen.",
       body: "Große Teams bekommen dasselbe Growth-System, zugeschnitten auf ihre bestehende Arbeitsweise: ein Wissenskern, der jede Kampagne, jeden Agenten und jeden Report speist. Immer mehr Großunternehmen und Scale-ups möchten es selbst hosten: Wir entwickeln selbst gehostete, individuelle Setups, die zu Ihrem Stack, Ihren Sicherheitsanforderungen und Ihrer Größe passen – mit Ihrem Unternehmenswissen strukturiert für jedes KI-Modell und unter Ihrer eigenen Datensouveränität.",
-      bookDemo: "Mit uns sprechen",
     },
   },
   faqLink: "Alle Fragen ansehen",
   finalCta: {
     logoAlt: "Logo der Growth-Marketing-Plattform Checkgrow",
     title: "Produkte zu bauen ist heute leicht. Checkgrow macht es leichter, sie zu verkaufen.",
-    body: "Buchen Sie eine 30-minütige Demo am Beispiel Ihres eigenen Unternehmens, Ihrer Wettbewerber und Ihrer Website. Danach ist Checkgrow eingerichtet, und Sie haben einen klaren Plan für die nächsten Schritte.",
-    bookDemo: "Mit uns sprechen",
+    body: "Richten Sie Checkgrow mit Ihrem eigenen Unternehmen, Ihren Wettbewerbern und Ihrer Website ein – 30 Tage kostenlos. Keine Kreditkarte nötig.",
   },
   scrollRail: {
     goTo: "Zu {label}",
@@ -297,7 +293,7 @@ export const home: Localized<typeof source> = {
       "use-cases": "Funktionen",
       pricing: "Preise",
       faq: "FAQ",
-      waitlist: "Mit uns sprechen",
+      waitlist: "Kostenlos starten",
     },
   },
   flow: {

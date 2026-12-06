@@ -5,6 +5,7 @@ import { fmt } from "@/i18n/format";
 import { getT } from "@/i18n/server";
 import { publishedStories } from "@/lib/successStories";
 import type { Testimonial } from "@/lib/testimonials";
+import { storyPath } from "@/lib/storyPaths";
 
 /* Published customer evidence only. Keep quotes, figures, context and
    attribution tied to the same records used by Real stories and News. */
@@ -60,7 +61,7 @@ export function CustomerProof() {
                   <p className="mt-5 text-h2 text-accent">{story.heroStats[0].value}</p>
                   <p className="mt-2 max-w-md text-base leading-relaxed text-muted">{story.heroStats[0].label}.</p>
                   <p className="mt-3 text-xs leading-relaxed text-muted">{story.about.facts[PERIOD_FACT]?.value}</p>
-                  <Link href={`/news/${story.slug}`} className="mt-4 inline-flex min-h-11 items-center gap-3 text-sm font-medium underline underline-offset-4 transition-colors hover:text-accent">
+                  <Link href={storyPath(story.slug)} className="mt-4 inline-flex min-h-11 items-center gap-3 text-sm font-medium underline underline-offset-4 transition-colors hover:text-accent">
                     {fmt(t.readStory, { company: story.company })} <span aria-hidden>↗</span>
                   </Link>
                 </article>

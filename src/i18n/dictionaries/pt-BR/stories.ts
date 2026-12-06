@@ -4,6 +4,21 @@ import type { stories as source } from "../en/stories";
 /* Casos de sucesso em português do Brasil. Cada número mantém o valor do
    inglês; só o formato muda (docs/i18n-glossary.md). */
 export const stories: Localized<typeof source> = {
+  page: {
+    meta: {
+      title: "Casos de sucesso em growth marketing | Checkgrow",
+      description: "Como equipes reais crescem com a Checkgrow: mais reservas, mais leads e um custo por compra menor, cada número datado e confirmado pelo cliente.",
+    },
+    name: "Casos de sucesso da Checkgrow",
+    label: "Histórias reais",
+    heading: "Casos de sucesso em growth marketing",
+    intro: "Equipes reais, números reais. Como empresas planejam, lançam e medem o seu crescimento com a Checkgrow, cada número datado e confirmado pelo cliente.",
+    testimonialsLabel: "O que dizem os clientes",
+    listTitle: "Casos de sucesso de clientes",
+    count: { one: "{n} caso", other: "{n} casos" },
+    breadcrumb: "Casos de sucesso",
+    metaTitle: "{title} | Casos de sucesso da Checkgrow",
+  },
   items: [
     {
       slug: "cuixmala-first-campaign-us-27000-booking",

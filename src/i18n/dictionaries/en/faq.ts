@@ -69,7 +69,7 @@ export const faq = {
         {
           "anchor": "how-do-i-get-started",
           "q": "How do I get started?",
-          "a": "Talk to us: we walk you through Checkgrow on your own brand and help you choose a plan, with no credit card required. The same booking page connects you with our team for every plan, including Growth and Enterprise."
+          "a": "Start for free: the 30-day trial runs on your own brand and needs no credit card. To choose a plan with our team, including Growth and Enterprise, contact sales and book a call."
         },
         {
           "anchor": "how-does-checkgrow-learn-about-my-company",
@@ -255,8 +255,7 @@ export const faq = {
     },
     "topics": "FAQ topics",
     "stillTitle": "Still have a question?",
-    "stillBody": "See Checkgrow on your own brand in a demo, or read the step-by-step guides in our documentation.",
-    "bookDemo": "Talk to us",
+    "stillBody": "Try Checkgrow on your own brand with a 30-day free trial, talk to our sales team, or read the step-by-step guides in our documentation.",
     "docs": "Read the documentation"
   }
 } as const;

@@ -6,23 +6,30 @@ import { useEffect, useRef, useState } from "react";
 import { useStableVh } from "@/lib/useStableVh";
 import { LocalLink as Link, useLocalePath, useT } from "@/i18n/client";
 import { LanguageSelector } from "@/components/LanguageSelector";
+import { StartFreeLink } from "@/components/StartFreeLink";
+import { STORIES_PATH } from "@/lib/storyPaths";
 
+/* page links keep a homepage section (sectionId) for the scroll progress
+   line, so on the homepage each one still fills while its section scrolls */
 const links = [
   { href: "#platform", key: "platform" },
   { href: "#solution", key: "solution" },
-  { href: "#stories", key: "stories" },
-  { href: "#use-cases", key: "features" },
+  { href: STORIES_PATH, key: "stories", sectionId: "stories" },
+  { href: "/features", key: "features", sectionId: "use-cases" },
   { href: "/pricing", key: "pricing", sectionId: "pricing" },
-  { href: "#faq", key: "faq" },
 ] as const;
 
 /* overLight: the header stays transparent so the hero light can reach the
    top of the window; the scrolled pill keeps its own glass background */
 export function Nav({ homePage = true, overLight = false }: { homePage?: boolean; overLight?: boolean }) {
-  const pathname = usePathname();
-  const t = useT("common").nav;
+  /* English pages are served from /en internally (src/proxy.ts); compare
+     against the visible, unprefixed path */
+  const pathname = usePathname().replace(/^\/en(?=\/|$)/, "") || "/";
+  const common = useT("common");
+  const t = common.nav;
   const lp = useLocalePath();
-  const isCurrent = (href: string) => href.startsWith("/") && pathname === lp(href);
+  /* a section page is current on its own URL and on its articles */
+  const isCurrent = (href: string) => href.startsWith("/") && (pathname === lp(href) || pathname.startsWith(`${lp(href)}/`));
   const linkHref = (href: string) => !homePage && href.startsWith("#") ? `/${href}` : href;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -141,12 +148,17 @@ export function Nav({ homePage = true, overLight = false }: { homePage?: boolean
           <LanguageSelector compact={pill} />
           <Link
             href="/book-a-demo"
+            aria-current={isCurrent("/book-a-demo") ? "page" : undefined}
+            className="hidden min-h-11 shrink-0 items-center whitespace-nowrap px-1 text-sm text-muted transition-colors duration-200 hover:text-foreground aria-[current=page]:text-foreground xl:inline-flex"
+          >
+            {common.cta.contactSales}
+          </Link>
+          <StartFreeLink
+            location="nav"
             className={`hidden shrink-0 items-center whitespace-nowrap rounded-full border border-[#6373FF] bg-transparent text-sm font-medium text-accent transition-all duration-500 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-brand-strong hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6373FF] focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:inline-flex ${
               pill ? "min-h-11 px-5" : "min-h-11 px-6"
             }`}
-          >
-            {t.bookDemo}
-          </Link>
+          />
           <button
             type="button"
             aria-label={open ? t.closeMenu : t.openMenu}
@@ -168,13 +180,11 @@ export function Nav({ homePage = true, overLight = false }: { homePage?: boolean
       </div>
       {open && (
         <div className="border-t border-line bg-canvas px-6 pb-6 pt-4 lg:hidden">
-          <Link
-            href="/book-a-demo"
+          <StartFreeLink
+            location="nav-menu"
             onClick={() => setOpen(false)}
             className="mb-4 flex min-h-12 items-center justify-center rounded-full border border-[#6373FF] bg-transparent text-sm font-medium text-accent transition-colors duration-200 hover:bg-brand-strong hover:text-white active:bg-brand-strong active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6373FF] focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-          >
-            {t.bookDemo}
-          </Link>
+          />
           <div className="flex flex-col">
             {links.map((l) => (
               <Link
@@ -187,6 +197,14 @@ export function Nav({ homePage = true, overLight = false }: { homePage?: boolean
                 {t.links[l.key]}
               </Link>
             ))}
+            <Link
+              href="/book-a-demo"
+              aria-current={isCurrent("/book-a-demo") ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className="flex min-h-12 items-center border-b border-line text-base text-foreground aria-[current=page]:text-accent"
+            >
+              {common.cta.contactSales}
+            </Link>
           </div>
         </div>
       )}

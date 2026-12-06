@@ -4,8 +4,8 @@ import type { news as source } from "../en/news";
 export const news: Localized<typeof source> = {
   listing: {
     meta: {
-      title: "Checkgrow novosti | Priče o uspjehu, tutorijali i sigurnosne obavijesti",
-      description: "Priče o uspjehu, praktični tutorijali i sigurnosne obavijesti iz Checkgrowa. Pogledajte kako timovi rastu uz platformu i koji tijekovi rada stoje iza toga.",
+      title: "Checkgrow novosti | Tutorijali i sigurnosne obavijesti",
+      description: "Praktični tutorijali i sigurnosne obavijesti iz Checkgrowa: tijekovi rada iza platforme i kako štitimo vaš povezani radni prostor.",
     },
     name: "Checkgrow novosti",
     heading: "Novosti",
@@ -26,7 +26,6 @@ export const news: Localized<typeof source> = {
     securityByline: "Sigurnosna obavijest",
     contentsLabel: "Na ovoj stranici",
     faqLink: "Česta pitanja",
-    bookDemo: "Razgovarajte s nama",
   },
   tutorial: {
     contents: { shortVideo: "Kratki vodič", steps: "Korak po korak", fullVideo: "Cijeli vodič" },

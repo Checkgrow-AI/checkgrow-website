@@ -6,7 +6,8 @@ export const markdown = {
   source: "Source: {url}",
   contact: {
     title: "Contact",
-    talkToUs: "Talk to us (all plans): {url}",
+    startFree: "Start for free (30-day free trial, no credit card needed): {url}",
+    contactSales: "Contact sales: {url}",
     email: "Email: {email}",
     trustpilot: "Trustpilot reviews: {url}",
   },
@@ -36,9 +37,13 @@ export const markdown = {
       title: "Checkgrow use cases",
       description: "How marketing teams run marketing operations, brand-aware AI and board reporting with Checkgrow.",
     },
+    stories: {
+      title: "Checkgrow growth marketing success stories",
+      description: "How real teams grow with Checkgrow: more bookings, more leads and a lower cost per purchase, each figure dated and confirmed by the client.",
+    },
     news: {
       title: "Checkgrow news",
-      description: "Success stories, practical tutorials and security releases from Checkgrow.",
+      description: "Practical tutorials and security releases from Checkgrow.",
     },
   },
   pricing: {
@@ -98,7 +103,7 @@ export const markdown = {
     faqLink: "FAQ",
   },
   sales: {
-    talkToUs: "Talk to us: {url}",
+    startFree: "Start for free (30-day free trial): {url}. Contact sales: {sales}",
     modulesTitle: "Three modules, one Sales Brain",
     whyTitle: "Why Checkgrow Sales",
     whyBody:
@@ -127,8 +132,13 @@ export const markdown = {
     faqTitle: "FAQ",
     relatedTitle: "Related use cases",
   },
+  stories: {
+    intro: "Real teams, real numbers: how companies plan, launch and measure their growth with Checkgrow. Every figure is dated and confirmed by the client.",
+    storiesTitle: "Customer success stories",
+    testimonialsTitle: "What customers say",
+  },
   news: {
-    intro: "Success stories, practical tutorials and security releases from Checkgrow.",
+    intro: "Practical tutorials and security releases from Checkgrow.",
   },
   story: {
     meta: "Success story · {kicker} · Published {date}",
@@ -165,7 +175,8 @@ export const markdown = {
     optionalTitle: "Optional",
     fullContent: "Full site content in one file",
     fullContentNote: "every page above in markdown.",
-    talkToUs: "Talk to us",
+    startFree: "Start for free (30-day free trial)",
+    contactSales: "Contact sales",
     sitemap: "Sitemap",
     /* llms.txt lists every language; each has its own llms.txt and markdown pages */
     languagesTitle: "Languages",

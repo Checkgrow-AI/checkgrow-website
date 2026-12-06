@@ -10,11 +10,15 @@ export const common: Localized<typeof source> = {
       stories: "Histoires vraies",
       features: "Fonctionnalités",
       pricing: "Tarifs",
-      faq: "FAQ",
     },
-    bookDemo: "Parlons-en",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
+  },
+  /* the sign-up and sales calls to action, on every page */
+  cta: {
+    startFree: "Commencer gratuitement",
+    trialNote: "Essai gratuit de 30 jours · Sans carte bancaire",
+    contactSales: "Contacter les ventes",
   },
   skipToContent: "Aller au contenu",
   language: {
@@ -35,9 +39,7 @@ export const common: Localized<typeof source> = {
       pricing: "Tarifs",
       faq: "FAQ",
       useCases: "Cas d’usage",
-      successStories: "Témoignages clients",
       news: "Actualités",
-      bookDemo: "Parlons-en",
       documentation: "Documentation",
       changelog: "Nouveautés",
     },
@@ -52,7 +54,7 @@ export const common: Localized<typeof source> = {
   },
   notFound: {
     title: "Page introuvable",
-    body: "Cette page n’existe pas ou a été déplacée. Repartez de l’accueil, ou parcourez nos Actualités pour lire nos derniers guides et témoignages clients.",
+    body: "Cette page n’existe pas ou a été déplacée. Repartez de l’accueil, ou parcourez nos Actualités pour lire nos derniers guides.",
     home: "Retour à l’accueil",
     browseNews: "Voir les actualités",
   },

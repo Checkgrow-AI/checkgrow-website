@@ -17,8 +17,8 @@ const video: Localized<Video> = {
 export const news: Localized<typeof source> = {
   listing: {
     meta: {
-      title: "Actualités Checkgrow | Témoignages clients, tutoriels et bilans de sécurité",
-      description: "Témoignages clients, tutoriels pratiques et bilans de sécurité de Checkgrow. Découvrez comment les équipes grandissent avec la plateforme, et les méthodes qui font la différence.",
+      title: "Actualités Checkgrow | Tutoriels et bilans de sécurité",
+      description: "Tutoriels pratiques et bilans de sécurité de Checkgrow : les méthodes derrière la plateforme et la façon dont nous protégeons votre espace connecté.",
     },
     /* the collection's name: structured data and the share image's alt text */
     name: "Actualités Checkgrow",
@@ -43,7 +43,6 @@ export const news: Localized<typeof source> = {
     securityByline: "Bilan de sécurité",
     contentsLabel: "Sur cette page",
     faqLink: "FAQ",
-    bookDemo: "Parlons-en",
   },
   tutorial: {
     contents: { shortVideo: "Présentation courte", steps: "Pas à pas", fullVideo: "Présentation complète" },

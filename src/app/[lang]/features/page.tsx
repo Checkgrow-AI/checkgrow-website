@@ -7,6 +7,7 @@ import { langOf, pageMetadata } from "@/i18n/metadata";
 import { setRequestLang } from "@/i18n/server";
 import { LocalLink as Link } from "@/i18n/client";
 import styles from "@/components/features/Features.module.css";
+import { StartFreeLink } from "@/components/StartFreeLink";
 
 const image = "/features/social.webp";
 
@@ -101,7 +102,7 @@ export default async function FeaturesPage({ params }: PageProps<"/[lang]/featur
           {t.page.ctaBody}
         </p>
         <div className={styles.ctaActions}>
-          <Link href="/book-a-demo" className={styles.primary}>{t.page.bookDemo}</Link>
+          <StartFreeLink location="features-final" className={styles.primary} />
           <Link href="/news" className={styles.secondary}>{t.page.explore} <span aria-hidden>↗</span></Link>
         </div>
       </section>

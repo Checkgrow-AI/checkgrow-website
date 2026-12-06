@@ -4,6 +4,24 @@ import type { stories as source } from "../en/stories";
 /* Témoignages clients. Chaque chiffre garde sa valeur ; seul le format
    change (docs/i18n-glossary.md). Images, slugs et ids ne changent jamais. */
 export const stories: Localized<typeof source> = {
+  /* the section's listing page and the story pages' chrome */
+  page: {
+    meta: {
+      title: "Témoignages clients en growth marketing | Checkgrow",
+      description: "Comment de vraies équipes grandissent avec Checkgrow : plus de réservations, plus de leads et un coût par achat réduit, chaque chiffre daté et confirmé par le client.",
+    },
+    /* the collection's name: structured data and the share image's alt text */
+    name: "Témoignages clients Checkgrow",
+    label: "Histoires vraies",
+    heading: "Témoignages clients en growth marketing",
+    intro: "De vraies équipes, de vrais chiffres. Comment des entreprises planifient, lancent et mesurent leur croissance avec Checkgrow, chaque chiffre daté et confirmé par le client.",
+    testimonialsLabel: "Ce que disent nos clients",
+    listTitle: "Témoignages clients",
+    count: { one: "{n} témoignage", other: "{n} témoignages" },
+    /* the structured-data breadcrumb and the article's section */
+    breadcrumb: "Témoignages clients",
+    metaTitle: "{title} | Témoignages clients Checkgrow",
+  },
   items: [
     {
       "slug": "cuixmala-first-campaign-us-27000-booking",

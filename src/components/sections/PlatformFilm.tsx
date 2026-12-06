@@ -12,9 +12,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { LocalLink as Link, useT } from "@/i18n/client";
+import { useT } from "@/i18n/client";
 import { passProgress } from "@/lib/scrollProgress";
 import { useStableVh } from "@/lib/useStableVh";
+import { StartFreeLink } from "@/components/StartFreeLink";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (v: number) => v * v * (3 - 2 * v);
@@ -329,12 +330,10 @@ export function PlatformFilm() {
             </div>
         </div>
         <div className="relative z-10 mt-9 flex justify-center">
-          <Link
-            href="/book-a-demo"
+          <StartFreeLink
+            location="platform-film"
             className="inline-flex min-h-12 items-center rounded-full bg-foreground px-8 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-accent"
-          >
-            {copy.bookDemo}
-          </Link>
+          />
         </div>
       </div>
     </section>

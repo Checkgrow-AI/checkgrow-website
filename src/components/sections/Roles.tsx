@@ -74,7 +74,7 @@ export function Roles() {
                   href="/book-a-demo"
                   className="mt-8 inline-flex min-h-12 items-center rounded-full bg-foreground px-7 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent"
                 >
-                  {t.enterprise.bookDemo}
+                  {getT("common").cta.contactSales}
                 </Link>
               </div>
             </div>

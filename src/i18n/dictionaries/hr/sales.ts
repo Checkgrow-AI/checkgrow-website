@@ -12,7 +12,6 @@ export const sales: Localized<typeof source> = {
     eyebrow: "Checkgrow Sales",
     title: "Najbolji go-to-market timovi vode prodaju u Checkgrowu.",
     intro: "UI Sales Brain koji uči kako vaša tvrtka prodaje, ujednačava prospekciju svih predstavnika i čuva svaki razgovor u jednoj povijesti koju vaša uprava može pratiti.",
-    bookDemo: "Razgovarajte s nama",
     seeHow: "Pogledajte kako radi",
   },
   film: {
@@ -222,8 +221,7 @@ export const sales: Localized<typeof source> = {
   ],
   cta: {
     title: "Prodaja koja se nadograđuje počinje ovdje.",
-    body: "Pogledajte Checkgrow Sales na primjeru vlastitog ICP-a, tvrtki i glasa u demu od 30 minuta s našim timom.",
-    bookDemo: "Razgovarajte s nama",
+    body: "Isprobajte Checkgrow Sales na primjeru vlastitog ICP-a, tvrtki i glasa uz 30 dana besplatnog probnog razdoblja.",
   },
   schema: {
     product: "Checkgrow Sales",

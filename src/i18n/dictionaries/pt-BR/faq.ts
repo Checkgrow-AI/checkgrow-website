@@ -65,7 +65,7 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "how-do-i-get-started",
           "q": "Como eu começo?",
-          "a": "Fale com a gente: mostramos a Checkgrow funcionando com a sua própria marca e ajudamos você a escolher um plano, sem precisar de cartão de crédito. A mesma página de agendamento coloca você em contato com nosso time para qualquer plano, inclusive Growth e Enterprise."
+          "a": "Comece grátis: o teste de 30 dias roda com a sua própria marca e não pede cartão de crédito. Para escolher um plano com nosso time, inclusive Growth e Enterprise, fale com vendas e agende uma conversa."
         },
         {
           "anchor": "how-does-checkgrow-learn-about-my-company",
@@ -251,8 +251,7 @@ export const faq: Localized<typeof source> = {
     },
     "topics": "Temas do FAQ",
     "stillTitle": "Ainda tem alguma dúvida?",
-    "stillBody": "Veja a Checkgrow com a sua própria marca em uma demo ou leia os guias passo a passo na nossa documentação.",
-    "bookDemo": "Fale com a gente",
+    "stillBody": "Experimente a Checkgrow com a sua própria marca em 30 dias grátis, fale com nosso time de vendas ou leia os guias passo a passo na nossa documentação.",
     "docs": "Ler a documentação"
   }
 };

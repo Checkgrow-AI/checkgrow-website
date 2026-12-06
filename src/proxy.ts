@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { localeInfo, locales } from "@/i18n/config";
+import { STORIES_PATH } from "@/lib/storyPaths";
 
 /* Language routing (docs/i18n.md). Pages live under app/[lang]:
 
@@ -23,7 +24,9 @@ import { localeInfo, locales } from "@/i18n/config";
    this proxy never sees them. */
 
 const PREFIXES = new Set(locales.map((l) => localeInfo[l].prefix).filter(Boolean));
-const MARKDOWN_PAGES = /^\/(pricing|sales|faq|features|use-cases(\/[^/]+)?|news(\/[^/]+)?)?$/;
+const MARKDOWN_PAGES = /^\/(pricing|sales|faq|features|use-cases(\/[^/]+)?|news(\/[^/]+)?|growth-marketing-success-stories(\/[^/]+)?)?$/;
+/* News in any language, for the old success-stories filter */
+const NEWS_LISTING = /^(\/(?:pt-br|de|fr|hr))?\/news\/?$/;
 
 const withLang = (request: NextRequest, segment: string) => {
   const headers = new Headers(request.headers);
@@ -42,6 +45,16 @@ const withContentLanguage = (response: NextResponse, segment: string) => {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const url = request.nextUrl.clone();
+
+  /* success stories left News (lib/storyPaths.ts): the old filter URL
+     /news?category=success-stories moves permanently to the stories page,
+     in the same language; every other query value (utm_*, click ids) stays */
+  const news = pathname.match(NEWS_LISTING);
+  if (news && url.searchParams.get("category") === "success-stories") {
+    url.searchParams.delete("category");
+    url.pathname = `${news[1] ?? ""}${STORIES_PATH}`;
+    return NextResponse.redirect(url, 301);
+  }
 
   const first = pathname.split("/")[1] ?? "";
   if (first === "en" || PREFIXES.has(first)) {

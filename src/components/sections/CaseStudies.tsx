@@ -13,7 +13,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Reveal } from "@/components/Reveal";
-import { newsCategoryHref } from "@/lib/newsCategories";
+import { STORIES_PATH } from "@/lib/storyPaths";
+import { StartFreeLink } from "@/components/StartFreeLink";
 import type { Testimonial } from "@/lib/testimonials";
 import { LocalLink as Link } from "@/i18n/client";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -26,7 +27,8 @@ type CaseStudiesCopy = Dictionary["home"]["caseStudies"];
 
 const HOLD_MS = 6500;
 
-function Slider({ copy, studies }: { copy: CaseStudiesCopy; studies: readonly Testimonial[] }) {
+/* also the opening of the success-stories page */
+export function TestimonialSlider({ copy, studies }: { copy: CaseStudiesCopy; studies: readonly Testimonial[] }) {
   const count = studies.length;
   /* portrait alt: the attribution line, or "role at company" */
   const portraitAlt = (st: Testimonial) =>
@@ -218,7 +220,7 @@ function Slider({ copy, studies }: { copy: CaseStudiesCopy; studies: readonly Te
         </div>
 
         {/* progress line */}
-        <div className="absolute inset-x-0 bottom-0 h-1 bg-line">
+        <div className="absolute inset-x-0 bottom-0 h-0.5 bg-line">
           <div
             ref={barRef}
             className="h-full origin-left bg-accent"
@@ -305,12 +307,10 @@ function DemoCard({ copy, showBookCta = true }: { copy: CaseStudiesCopy["demo"];
               {open ? copy.hide : copy.watch}
             </button>
             {showBookCta && (
-            <Link
-              href="/book-a-demo"
-              className="inline-flex min-h-12 items-center rounded-full border border-accent/50 bg-transparent px-7 text-sm font-semibold text-accent transition-colors duration-200 hover:bg-brand-strong hover:text-white"
-            >
-              {copy.bookDemo}
-            </Link>
+              <StartFreeLink
+                location="demo-card"
+                className="inline-flex min-h-12 items-center rounded-full border border-accent/50 bg-transparent px-7 text-sm font-semibold text-accent transition-colors duration-200 hover:bg-brand-strong hover:text-white"
+              />
             )}
           </div>
         </div>
@@ -356,7 +356,7 @@ function DemoCard({ copy, showBookCta = true }: { copy: CaseStudiesCopy["demo"];
 }
 
 /* `afterBooking`: the demo confirmation page mirrors this section without
-   its top rule and without the "Talk to us" button (already booked). */
+   its top rule and without the "Start for free" button (already booked). */
 export function CaseStudies({ afterBooking = false, copy, items }: {
   afterBooking?: boolean;
   copy: CaseStudiesCopy;
@@ -379,11 +379,11 @@ export function CaseStudies({ afterBooking = false, copy, items }: {
 
         <Reveal delay={0.08}>
           <div className="mt-14">
-            <Slider copy={copy} studies={items} />
+            <TestimonialSlider copy={copy} studies={items} />
           </div>
           <div className="mt-12 flex justify-center">
             <Link
-              href={newsCategoryHref("success-stories")}
+              href={STORIES_PATH}
               className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-7 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               {copy.readStories} <span aria-hidden>→</span>

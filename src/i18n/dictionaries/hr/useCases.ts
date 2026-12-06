@@ -28,7 +28,6 @@ export const useCases: Localized<typeof source> = {
     back: "Svi slučajevi upotrebe",
     eyebrow: "Slučaj upotrebe · {feature}",
     builtFor: "Za koga",
-    bookDemo: "Razgovarajte s nama",
     seeHow: "Pogledajte kako radi",
     onThisPage: "Na ovoj stranici",
     sections: {

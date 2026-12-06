@@ -7,7 +7,6 @@ export const home: Localized<typeof source> = {
     title: { before: "Go-to-market pokretač koji upoznaje", after: "." },
     rotatingWords: ["vaš proizvod", "vaše kupce", "vaše tržište", "vaše kanale"],
     body: "Rast ne bi smio ovisiti o tome tko je u prostoriji. Checkgrow sve što vaša tvrtka zna drži u jednom operativnom sustavu za rast koji uči, napreduje i radi za svaki tim. Znanje pretvara u kupce i prepoznatljivost.",
-    bookDemo: "Razgovarajte s nama",
     chat: {
       label: "UI asistent",
       model: "Model:",
@@ -118,7 +117,6 @@ export const home: Localized<typeof source> = {
     restart: "Pokreni film o platformi ispočetka",
     mute: "Isključi zvuk filma o platformi",
     unmute: "Uključi zvuk filma o platformi",
-    bookDemo: "Razgovarajte s nama",
   },
   problem: {
     label: "Problem",
@@ -197,20 +195,20 @@ export const home: Localized<typeof source> = {
       "growth-brain": {
         label: "Mozak tvrtke za rast",
         title: "Mozak stvoren za marketing i rast, a ne hrpa datoteka i promptova.",
-        body: "Vaš brend, proizvodi, publike, rezultati i odluke žive u jednom mozgu tvrtke, strukturirani i strateški složeni za marketing i rast. Ne kao nasumični dokumenti na disku ni kao promptovi razbacani po desetak chatova. Svaka kampanja, agent i izvještaj crpe iz njega, a svaki se rezultat vraća u njega.",
+        body: "Vaš brend, proizvodi, publike i rezultati žive u jednoj središnjoj bazi podataka, a ne u datotekama i razbacanim promptovima. Na vašim se podacima ne trenira nijedan model: Checkgrow drži vaše znanje na jednom mjestu i predaje ga modelu koji najbolje odgovara zadatku.",
       },
       learning: {
         label: "Ljudska povezanost",
         title: "Vaš tim korištenjem postaje bolji u marketingu.",
-        body: "Checkgrow radi na vašim vlastitim marketinškim podacima i podacima o rastu, pa rad u njemu uči zanatu. Interaktivne značajke vode vaš tim kroz svaku fazu lijevka, od prvog kontakta do konverzije, i objašnjavaju zašto se brojka promijenila, a ne samo da se promijenila. Ljudi ostaju uključeni i rastu zajedno sa sustavom.",
+        body: "Checkgrow radi na vašim vlastitim podacima i objašnjava zašto se brojka promijenila, a ne samo da se promijenila. Vaši ljudi ostaju uključeni i rastu zajedno sa sustavom.",
       },
       "self-host": {
         label: "Vlastiti hosting i suverenitet",
         title: "Pokrenite ga na vlastitoj infrastrukturi. Zadržite suverenitet nad podacima.",
-        body: "Velike tvrtke i scale-upovi traže da Checkgrow hostaju sami, a mi ga gradimo upravo za to. Znanje vaše tvrtke ostaje strukturirano i spremno za bilo koji UI model koji odaberete, unutar vašeg sigurnosnog perimetra i prema vašim pravilima o suverenitetu podataka. Bez vezivanja uz dobavljača ili model.",
+        body: "Hostajte Checkgrow unutar vlastitog sigurnosnog perimetra, prema vlastitim pravilima o podacima. Vaše znanje ostaje spremno za bilo koji UI model, bez vezivanja uz dobavljača.",
       },
     },
-    bookDemo: "Razgovarajte s nama",
+    sovereigntyBadge: "AI suverenitet",
     compare: "Usporedite Checkgrow s uobičajenim skupom alata za rast",
   },
   caseStudies: {
@@ -225,7 +223,6 @@ export const home: Localized<typeof source> = {
       body: "Pogledajte kako Checkgrow od početka do kraja vodi stvarni go-to-market: 2 minute i 41 sekunda, jedan kadar, bez rezova.",
       watch: "Pogledajte naš demo",
       hide: "Sakrij demo",
-      bookDemo: "Razgovarajte s nama",
       badge: "2:41 · stvarni demo, bez rezova",
       question: "Mučite se s marketingom i još se dvoumite?",
     },
@@ -278,15 +275,13 @@ export const home: Localized<typeof source> = {
       label: "Za velike tvrtke",
       title: "Prilagođeni UI sustavi koji velikim tvrtkama donose rast.",
       body: "Veliki timovi dobivaju isti sustav za rast, oblikovan prema načinu na koji već rade: jedna jezgra znanja koja hrani svaku kampanju, agenta i izvještaj. Velike tvrtke i scale-upovi sve češće traže da ga hostaju sami: gradimo rješenja na vlastitoj infrastrukturi, razvijena po mjeri i prilagođena vašim alatima, sigurnosnim zahtjevima i opsegu, sa znanjem tvrtke strukturiranim za bilo koji UI model i pod vašim suverenitetom nad podacima.",
-      bookDemo: "Razgovarajte s nama",
     },
   },
   faqLink: "Pogledajte sva pitanja",
   finalCta: {
     logoAlt: "Logotip Checkgrow platforme za growth marketing",
     title: "Proizvode je danas lako izgraditi. Checkgrow ih čini lakšima za prodaju.",
-    body: "Rezervirajte demo od 30 minuta na primjeru vlastite tvrtke, konkurenata i web stranice. Otiđite s postavljenim Checkgrowom i jasnim planom sljedećih koraka.",
-    bookDemo: "Razgovarajte s nama",
+    body: "Postavite Checkgrow na primjeru vlastite tvrtke, konkurenata i web stranice uz 30 dana besplatnog probnog razdoblja. Bez kreditne kartice.",
   },
   scrollRail: {
     goTo: "Idi na {label}",
@@ -297,7 +292,7 @@ export const home: Localized<typeof source> = {
       "use-cases": "Značajke",
       pricing: "Cijene",
       faq: "FAQ",
-      waitlist: "Razgovarajte s nama",
+      waitlist: "Započnite besplatno",
     },
   },
   flow: {

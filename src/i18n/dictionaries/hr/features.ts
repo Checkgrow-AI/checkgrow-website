@@ -17,8 +17,7 @@ export const features: Localized<typeof source> = {
     "intro": "Svaka Checkgrow značajka crpi iz istog mozga tvrtke. Pogledajte svaku na djelu u tri koraka, od znanja i istraživanja do kampanja, kreativa i prodaje.",
     "indexTitle": "Sve značajke",
     "ctaTitle": "Jedna platforma. Sve značajke povezane.",
-    "ctaBody": "Razgovarajte s nama i pokrenite cijeli sustav, uz onboarding našeg tima za postavljanje vašeg Centra znanja.",
-    "bookDemo": "Razgovarajte s nama",
+    "ctaBody": "Započnite 30-dnevno besplatno probno razdoblje i pokrenite cijeli sustav, počevši od svog Centra znanja.",
     "explore": "Istražite Novosti i tutorijale"
   },
   "home": {

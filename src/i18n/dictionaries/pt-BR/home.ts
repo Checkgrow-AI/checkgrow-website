@@ -7,7 +7,6 @@ export const home: Localized<typeof source> = {
     title: { before: "O motor de go-to-market que aprende", after: "." },
     rotatingWords: ["seu produto", "seus compradores", "seu mercado", "seus canais"],
     body: "Crescer não pode depender de quem está na sala. A Checkgrow reúne tudo o que sua empresa sabe em um só sistema operacional de growth, que aprende, melhora e trabalha para cada equipe. Ela transforma conhecimento em clientes e reconhecimento.",
-    bookDemo: "Fale com a gente",
     chat: {
       label: "Assistente de IA",
       model: "Modelo:",
@@ -118,7 +117,6 @@ export const home: Localized<typeof source> = {
     restart: "Reiniciar o filme da plataforma",
     mute: "Silenciar o filme da plataforma",
     unmute: "Ativar o som do filme da plataforma",
-    bookDemo: "Fale com a gente",
   },
   problem: {
     label: "O problema",
@@ -197,20 +195,20 @@ export const home: Localized<typeof source> = {
       "growth-brain": {
         label: "Cérebro da empresa para growth",
         title: "Um cérebro feito para marketing e growth, não uma pilha de arquivos e prompts.",
-        body: "Sua marca, seus produtos, públicos, resultados e decisões ficam em um só cérebro da empresa, estruturado e pensado estrategicamente para marketing e growth. Não são documentos soltos em um drive nem prompts espalhados por dezenas de chats. Cada campanha, agente e relatório parte dele, e cada resultado volta para ele.",
+        body: "Sua marca, seus produtos, públicos e resultados ficam em uma só base de dados central, não em arquivos e prompts espalhados. Nenhum modelo é treinado com os seus dados: a Checkgrow mantém o seu conhecimento em um só lugar e o entrega ao modelo mais adequado para cada tarefa.",
       },
       learning: {
         label: "Conexão humana",
         title: "Sua equipe fica melhor em marketing usando a plataforma.",
-        body: "A Checkgrow roda sobre os seus próprios dados de marketing e growth, então trabalhar nela ensina o ofício. Recursos interativos levam sua equipe por todas as etapas do funil, do primeiro contato à conversão, e explicam por que um número mudou, não apenas que ele mudou. As pessoas continuam no controle e crescem junto com o sistema.",
+        body: "A Checkgrow trabalha com os seus próprios dados e explica por que um número mudou, não apenas que ele mudou. Sua equipe continua no controle e cresce junto com o sistema.",
       },
       "self-host": {
         label: "Self-hosted e soberano",
         title: "Rode na sua própria infraestrutura. Mantenha a soberania dos seus dados.",
-        body: "Grandes empresas e scale-ups estão pedindo para hospedar a Checkgrow por conta própria, e construímos a plataforma para isso. O conhecimento da sua empresa fica estruturado e pronto para qualquer modelo de IA que você escolher, dentro do seu perímetro de segurança e sob as suas próprias regras de soberania de dados. Sem ficar preso a um fornecedor ou a um modelo.",
+        body: "Hospede a Checkgrow dentro do seu próprio perímetro de segurança, sob as suas próprias regras de dados. Seu conhecimento fica pronto para qualquer modelo de IA, sem ficar preso a um fornecedor.",
       },
     },
-    bookDemo: "Fale com a gente",
+    sovereigntyBadge: "Soberania de IA",
     compare: "Compare a Checkgrow com o stack de growth típico",
   },
   caseStudies: {
@@ -225,7 +223,6 @@ export const home: Localized<typeof source> = {
       body: "Veja a Checkgrow executar um go-to-market real de ponta a ponta: 2 minutos e 41 segundos, uma tomada, sem cortes.",
       watch: "Assista à nossa demo",
       hide: "Ocultar a demo",
-      bookDemo: "Fale com a gente",
       badge: "2:41 · demo real, sem cortes",
       question: "Seu marketing está difícil e você ainda tem dúvidas?",
     },
@@ -278,15 +275,13 @@ export const home: Localized<typeof source> = {
       label: "Para grandes empresas",
       title: "Sistemas de IA sob medida que impulsionam o crescimento de grandes empresas.",
       body: "Equipes grandes recebem o mesmo sistema de growth, moldado ao jeito como já trabalham: um núcleo de conhecimento que alimenta cada campanha, agente e relatório. Cada vez mais, grandes empresas e scale-ups pedem para hospedá-lo por conta própria: construímos implantações self-hosted e desenvolvidas sob medida para o seu stack, os seus requisitos de segurança e a sua escala, com o conhecimento da empresa estruturado para qualquer modelo de IA e mantido sob a sua soberania de dados.",
-      bookDemo: "Fale com a gente",
     },
   },
   faqLink: "Ver todas as perguntas",
   finalCta: {
     logoAlt: "Logo da plataforma de growth marketing Checkgrow",
     title: "Hoje é fácil criar produtos. A Checkgrow facilita vendê-los.",
-    body: "Agende uma demo de 30 minutos sobre a sua empresa, seus concorrentes e seu site. Saia com a Checkgrow configurada e um plano claro do que fazer em seguida.",
-    bookDemo: "Fale com a gente",
+    body: "Configure a Checkgrow com a sua empresa, seus concorrentes e seu site em 30 dias grátis. Sem cartão de crédito.",
   },
   scrollRail: {
     goTo: "Ir para {label}",
@@ -297,7 +292,7 @@ export const home: Localized<typeof source> = {
       "use-cases": "Funcionalidades",
       pricing: "Preços",
       faq: "FAQ",
-      waitlist: "Fale com a gente",
+      waitlist: "Comece grátis",
     },
   },
   flow: {

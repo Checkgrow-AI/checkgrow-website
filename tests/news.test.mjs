@@ -3,13 +3,14 @@ import test from 'node:test';
 import { readFileSync, statSync } from 'node:fs';
 import { buildNewsPosts, findNewsPost, newsCategories, newsPath, filterNews, SECURITY_SLUG } from '../src/lib/news.ts';
 import { publishedStories } from '../src/lib/successStories.ts';
+import { STORIES_PATH, storyPath } from '../src/lib/storyPaths.ts';
 import { news } from '../src/i18n/dictionaries/en/news.ts';
 import { stories } from '../src/i18n/dictionaries/en/stories.ts';
 import { tutorials as enTutorials } from '../src/i18n/dictionaries/en/tutorials.ts';
 /* the English site, built the way the pages build it */
 const tutorials = enTutorials.items;
 const successStories = publishedStories(stories.items);
-const newsPosts = buildNewsPosts({ news, stories, tutorials: enTutorials });
+const newsPosts = buildNewsPosts({ news, tutorials: enTutorials });
 const getNewsPost = (slug) => findNewsPost(newsPosts, slug);
 const categoryLabel = (id) => news.categoryLabels[id];
 const securityRelease = getNewsPost(SECURITY_SLUG);
@@ -27,21 +28,21 @@ test('News records have unique routes, newest first, and every tutorial is retai
     for (const path of [post.cover, post.social]) assert.ok(statSync(new URL(`../public${path}`, import.meta.url)).size > 0);
   }
   for (const tutorial of tutorials) assert.equal(getNewsPost(tutorial.slug).title, tutorial.title);
+  /* success stories have their own section, not News */
   for (const story of successStories) {
-    assert.equal(getNewsPost(story.slug).title, story.title);
-    assert.equal(getNewsPost(story.slug).category, 'success-stories');
+    assert.equal(getNewsPost(story.slug), undefined);
+    assert.equal(storyPath(story.slug), `${STORIES_PATH}/${story.slug}`);
   }
   assert.equal(getNewsPost('missing'), undefined);
   assert.equal(getNewsPost('../security-update-october-2026'), undefined);
 });
 
 test('categories filter immediately without changing the source collection', () => {
-  assert.deepEqual(newsCategories.map(category => categoryLabel(category.id)), ['All news', 'Success Stories', 'Tutorials', 'Security Releases']);
+  assert.deepEqual(newsCategories.map(category => categoryLabel(category.id)), ['All news', 'Tutorials', 'Security Releases']);
   const before = JSON.stringify(newsPosts);
   assert.deepEqual(filterNews(newsPosts, 'all'), newsPosts);
   assert.equal(filterNews(newsPosts, 'tutorials').length, tutorials.length);
   assert.deepEqual(filterNews(newsPosts, 'security-releases'), [securityRelease]);
-  assert.deepEqual(filterNews(newsPosts, 'success-stories').map(post => post.slug).sort(), successStories.map(story => story.slug).sort());
   assert.deepEqual(filterNews([], 'tutorials'), []);
   assert.equal(JSON.stringify(newsPosts), before);
 });

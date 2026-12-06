@@ -17,8 +17,7 @@ export const features: Localized<typeof source> = {
     "intro": "Todas as funcionalidades da Checkgrow partem do mesmo cérebro da empresa. Veja cada uma em ação em três passos, do conhecimento e da pesquisa às campanhas, criativos e vendas.",
     "indexTitle": "Todas as funcionalidades",
     "ctaTitle": "Uma plataforma. Todas as funcionalidades conectadas.",
-    "ctaBody": "Fale com a gente e coloque o sistema inteiro para trabalhar, com onboarding do nosso time para configurar o seu Centro de conhecimento.",
-    "bookDemo": "Fale com a gente",
+    "ctaBody": "Comece seus 30 dias grátis e coloque o sistema inteiro para trabalhar, a partir do seu Centro de conhecimento.",
     "explore": "Ver novidades e tutoriais"
   },
   "home": {

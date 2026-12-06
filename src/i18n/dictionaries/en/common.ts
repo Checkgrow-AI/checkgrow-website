@@ -9,11 +9,15 @@ export const common = {
       stories: "Real stories",
       features: "Features",
       pricing: "Pricing",
-      faq: "FAQ",
     },
-    bookDemo: "Talk to us",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+  },
+  /* the sign-up and sales calls to action, on every page */
+  cta: {
+    startFree: "Start for free",
+    trialNote: "30-day free trial · No credit card needed",
+    contactSales: "Contact sales",
   },
   skipToContent: "Skip to content",
   language: {
@@ -34,9 +38,7 @@ export const common = {
       pricing: "Pricing",
       faq: "FAQ",
       useCases: "Use cases",
-      successStories: "Success stories",
       news: "News",
-      bookDemo: "Talk to us",
       documentation: "Documentation",
       changelog: "Changelog",
     },
@@ -51,7 +53,7 @@ export const common = {
   },
   notFound: {
     title: "Page not found",
-    body: "This page does not exist or has moved. Start from the homepage, or browse News for our latest guides and customer stories.",
+    body: "This page does not exist or has moved. Start from the homepage, or browse News for our latest guides.",
     home: "Go to the homepage",
     browseNews: "Browse News",
   },

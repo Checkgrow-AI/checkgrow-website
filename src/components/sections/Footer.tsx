@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { newsCategoryHref } from "@/lib/newsCategories";
+import { STORIES_PATH } from "@/lib/storyPaths";
+import { StartFreeLink } from "@/components/StartFreeLink";
 import { PrivacySettingsLink } from "@/components/PrivacySettingsLink";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { LocalLink as Link, useLocalePath, useT } from "@/i18n/client";
 
 export function Footer({ homePage = true }: { homePage?: boolean }) {
-  const t = useT("common").footer;
+  const common = useT("common");
+  const t = common.footer;
   const lp = useLocalePath();
   const homeAnchor = (id: string) => (homePage ? `#${id}` : lp(`/#${id}`));
   return (
@@ -30,9 +32,9 @@ export function Footer({ homePage = true }: { homePage?: boolean }) {
             <a href={homeAnchor("solution")} className="transition-colors duration-200 hover:text-foreground">
               {t.links.solution}
             </a>
-            <a href={homeAnchor("stories")} className="transition-colors duration-200 hover:text-foreground">
+            <Link href={STORIES_PATH} className="transition-colors duration-200 hover:text-foreground">
               {t.links.stories}
-            </a>
+            </Link>
             <Link href="/features" className="transition-colors duration-200 hover:text-foreground">
               {t.links.features}
             </Link>
@@ -48,14 +50,12 @@ export function Footer({ homePage = true }: { homePage?: boolean }) {
             <Link href="/use-cases" className="transition-colors duration-200 hover:text-foreground">
               {t.links.useCases}
             </Link>
-            <Link href={newsCategoryHref("success-stories")} className="transition-colors duration-200 hover:text-foreground">
-              {t.links.successStories}
-            </Link>
             <Link href="/news" className="transition-colors duration-200 hover:text-foreground">
               {t.links.news}
             </Link>
+            <StartFreeLink location="footer" className="transition-colors duration-200 hover:text-foreground" />
             <Link href="/book-a-demo" className="transition-colors duration-200 hover:text-foreground">
-              {t.links.bookDemo}
+              {common.cta.contactSales}
             </Link>
             <a
               href="https://doc.checkgrow.com/"

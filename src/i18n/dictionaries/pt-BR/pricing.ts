@@ -14,7 +14,6 @@ export const pricing: Localized<typeof source> = {
     "eyebrow": "Preços",
     "title": "A plataforma, as marcas ou o time completo.",
     "intro": "Todos os planos rodam sobre o mesmo cérebro da empresa. Escolha uma marca, todas as marcas ou nossos especialistas conduzindo o growth com você.",
-    "bookDemo": "Fale com a gente",
     "optionsLabel": "Opções de preço",
     "billingLabel": "Frequência de cobrança",
     "monthly": "Mensal",
@@ -50,8 +49,8 @@ export const pricing: Localized<typeof source> = {
       "name": "Business",
       "audience": "Para uma única marca",
       "description": "A plataforma completa para uma única marca e uma equipe de até 5 usuários.",
-      "cta": "Fale com a gente",
-      "ctaNote": "Sem cartão de crédito",
+      "cta": "Comece grátis",
+      "ctaNote": "30 dias grátis · Sem cartão de crédito",
       "specs": [
         {
           "value": "1 marca"
@@ -85,8 +84,8 @@ export const pricing: Localized<typeof source> = {
       "name": "Agency",
       "audience": "Para agências e equipes com várias marcas",
       "description": "Cada marca e cada cliente no seu próprio workspace, com nosso time ao seu lado.",
-      "cta": "Fale com a gente",
-      "ctaNote": "Sem cartão de crédito",
+      "cta": "Comece grátis",
+      "ctaNote": "30 dias grátis · Sem cartão de crédito",
       "specs": [
         {
           "value": "Ilimitadas"
@@ -120,8 +119,8 @@ export const pricing: Localized<typeof source> = {
       "audience": "Seu time de growth, incluído",
       "description": "Nossos especialistas cuidam dos seus anúncios, relatórios e follow-ups, lado a lado com sua equipe.",
       "featured": "Feito com você",
-      "cta": "Fale com nosso time",
-      "ctaNote": "Agende uma conversa com nosso time",
+      "cta": "Comece grátis",
+      "ctaNote": "30 dias grátis · Sem cartão de crédito",
       "specs": [
         {
           "value": "Ilimitadas"
@@ -233,7 +232,6 @@ export const pricing: Localized<typeof source> = {
     "fullStackNote": "Antes de usuários extras, excedentes e do tempo gasto costurando todas as ferramentas.",
     "from": "A partir de {price}/mês",
     "checkgrowBody": "Um sistema operacional, uma fonte única da verdade e uma só fatura.",
-    "bookDemo": "Fale com a gente",
     "footnote": "As ferramentas de terceiros são exemplos de cada categoria. Os preços são valores de tabela mensais típicos de planos comparáveis. Estimativas em números inteiros em {currency}; a cobrança da Checkgrow continua em EUR.",
     "rows": {
       "brandKnowledge": {

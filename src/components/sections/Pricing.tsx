@@ -8,6 +8,7 @@ import { ANNUAL_DISCOUNT, buildPlans, comparisonRowsOf, comparisonTotal, lowestM
 import { displayPrice, rateDateLabel, type Currency } from "@/lib/pricingCurrency";
 import { usePricingCurrency } from "@/lib/usePricingCurrency";
 import { CurrencySelect } from "@/components/pricing/CurrencySelect";
+import { StartFreeLink } from "@/components/StartFreeLink";
 
 function Check() {
   return (
@@ -157,13 +158,11 @@ function ComparisonModal({ open, onClose, currency, rate }: { open: boolean; onC
               <p className="mt-2 text-sm leading-relaxed text-white">
                 {t.checkgrowBody}
               </p>
-              <Link
-                href="/book-a-demo"
+              <StartFreeLink
+                location="pricing-comparison"
                 onClick={onClose}
                 className="mt-5 inline-flex min-h-11 items-center rounded-full bg-foreground px-6 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-accent"
-              >
-                {t.bookDemo}
-              </Link>
+              />
             </div>
           </div>
 
@@ -175,6 +174,11 @@ function ComparisonModal({ open, onClose, currency, rate }: { open: boolean; onC
     </dialog>
   );
 }
+
+const ctaClass = (featured: boolean) =>
+  `inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors duration-200 ${
+    featured ? "bg-brand-strong text-white hover:bg-brand-hover" : "border border-brand text-accent hover:bg-brand-strong hover:text-white"
+  }`;
 
 export function Pricing({ standalone = false }: { standalone?: boolean }) {
   const [billing, setBilling] = useState<Billing>("monthly");
@@ -200,7 +204,7 @@ export function Pricing({ standalone = false }: { standalone?: boolean }) {
               {t.section.intro}
             </p>
             {standalone && (
-              <Link href="/book-a-demo" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-foreground px-6 text-sm font-medium text-canvas transition-colors hover:bg-accent sm:hidden">{t.section.bookDemo}</Link>
+              <StartFreeLink location="pricing-top" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-foreground px-6 text-sm font-medium text-canvas transition-colors hover:bg-accent sm:hidden" />
             )}
           </Reveal>
 
@@ -299,14 +303,15 @@ export function Pricing({ standalone = false }: { standalone?: boolean }) {
 
                   {/* 4 · call to action */}
                   <div className="px-6 pt-5">
-                    <Link
-                      href={plan.cta.href}
-                      className={`inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors duration-200 ${
-                        featured ? "bg-brand-strong text-white hover:bg-brand-hover" : "border border-brand text-accent hover:bg-brand-strong hover:text-white"
-                      }`}
-                    >
-                      {plan.cta.label}
-                    </Link>
+                    {plan.cta.kind === "start-free" ? (
+                      <StartFreeLink location={`pricing-${plan.id}`} className={ctaClass(featured)}>
+                        {plan.cta.label}
+                      </StartFreeLink>
+                    ) : (
+                      <Link href={plan.cta.href} className={ctaClass(featured)}>
+                        {plan.cta.label}
+                      </Link>
+                    )}
                     <p className="mt-2 text-center text-xs text-muted">{plan.ctaNote}</p>
                   </div>
 

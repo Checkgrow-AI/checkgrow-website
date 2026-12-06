@@ -1,12 +1,13 @@
 /* News: the listing page, the article chrome shared by every post
-   (success stories, tutorials, the security release), the tutorial video
+   (tutorials, the security release, and the success stories, which have
+   their own section but reuse this chrome), the tutorial video
    player and the security release article. Story and tutorial content
    lives in stories.ts and tutorials.ts. */
 export const news = {
   listing: {
     meta: {
-      title: "Checkgrow News | Success stories, tutorials and security releases",
-      description: "Success stories, practical tutorials and security updates from Checkgrow. See how teams grow with the platform and the workflows behind it.",
+      title: "Checkgrow News | Tutorials and security releases",
+      description: "Practical tutorials and security updates from Checkgrow: the workflows behind the platform and how we protect your connected workspace.",
     },
     /* the collection's name: structured data and the share image's alt text */
     name: "Checkgrow News",
@@ -31,7 +32,6 @@ export const news = {
     securityByline: "Security update",
     contentsLabel: "On this page",
     faqLink: "FAQ",
-    bookDemo: "Talk to us",
   },
   tutorial: {
     contents: { shortVideo: "Short walkthrough", steps: "Step by step", fullVideo: "Full walkthrough" },
@@ -59,6 +59,7 @@ export const news = {
     labelSeparator: ": ",
     faq: "Frequently asked questions",
   },
+  /* "success-stories" names the category on story pages and cards */
   categoryLabels: {
     all: "All news",
     "success-stories": "Success Stories",

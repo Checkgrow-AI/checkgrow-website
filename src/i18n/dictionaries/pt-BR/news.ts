@@ -4,8 +4,8 @@ import type { news as source } from "../en/news";
 export const news: Localized<typeof source> = {
   listing: {
     meta: {
-      title: "Novidades da Checkgrow | Casos de sucesso, tutoriais e atualizações de segurança",
-      description: "Casos de sucesso, tutoriais práticos e atualizações de segurança da Checkgrow. Veja como as equipes crescem com a plataforma e os fluxos de trabalho por trás disso.",
+      title: "Novidades da Checkgrow | Tutoriais e atualizações de segurança",
+      description: "Tutoriais práticos e atualizações de segurança da Checkgrow: os fluxos de trabalho por trás da plataforma e como protegemos o seu workspace conectado.",
     },
     name: "Novidades da Checkgrow",
     heading: "Novidades",
@@ -26,7 +26,6 @@ export const news: Localized<typeof source> = {
     securityByline: "Atualização de segurança",
     contentsLabel: "Nesta página",
     faqLink: "FAQ",
-    bookDemo: "Fale com a gente",
   },
   tutorial: {
     contents: { shortVideo: "Tour rápido", steps: "Passo a passo", fullVideo: "Tour completo" },

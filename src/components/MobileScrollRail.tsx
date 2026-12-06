@@ -22,7 +22,7 @@ const SECTIONS: Array<{ id: "platform" | "solution" | "stories" | "use-cases" | 
   { id: "use-cases" },
   { id: "pricing" },
   { id: "faq" },
-  { id: "waitlist", href: "/book-a-demo" },
+  { id: "waitlist" },
 ];
 
 export function MobileScrollRail() {

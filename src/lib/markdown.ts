@@ -14,6 +14,8 @@ import { localizeUseCases, pathToUseCase } from "./useCases";
 import { publishedStories, type StoryBlock } from "./successStories";
 import { videoDuration } from "./tutorials";
 import { buildNewsPosts, findNewsPost, newsPath, SECURITY_SLUG, type NewsFilter, type SecuritySection } from "./news";
+import { STORIES_PATH, storyPath } from "./storyPaths";
+import { APP_SIGNUP_URL } from "./startFree";
 import type { Testimonial } from "./testimonials";
 import { ANNUAL_DISCOUNT, buildPlans, comparisonRowsOf, comparisonTotal, lowestMonthly } from "./pricing";
 import { differentiators as differentiatorsOf } from "./differentiators";
@@ -70,14 +72,14 @@ function build(lang: Locale): MarkdownSite {
     lang === "en"
       ? `€${new Intl.NumberFormat("en-GB", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 }).format(value)}`
       : new Intl.NumberFormat(tag, { style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 }).format(value);
-  const talkToUsUrl = url("/book-a-demo");
+  const contactSalesUrl = url("/book-a-demo");
 
   /* every dataset, built the way the pages build it */
   const features = featuresOf(d.features);
   const useCases = localizeUseCases(d.useCases.items);
   const successStories = publishedStories(d.stories.items);
   const tutorials = d.tutorials.items;
-  const newsPosts = buildNewsPosts({ news: d.news, stories: d.stories, tutorials: d.tutorials });
+  const newsPosts = buildNewsPosts({ news: d.news, tutorials: d.tutorials });
   const securityRelease = findNewsPost(newsPosts, SECURITY_SLUG)!;
   const securitySections: readonly SecuritySection[] = d.news.security.sections;
   const categoryLabel = (id: NewsFilter) => d.news.categoryLabels[id];
@@ -94,7 +96,7 @@ function build(lang: Locale): MarkdownSite {
   const contact = () =>
     join(
       `## ${m.contact.title}`,
-      list([fmt(m.contact.talkToUs, { url: talkToUsUrl }), fmt(m.contact.email, { email: CONTACT_EMAIL }), fmt(m.contact.trustpilot, { url: TRUSTPILOT_URL })]),
+      list([fmt(m.contact.startFree, { url: APP_SIGNUP_URL }), fmt(m.contact.contactSales, { url: contactSalesUrl }), fmt(m.contact.email, { email: CONTACT_EMAIL }), fmt(m.contact.trustpilot, { url: TRUSTPILOT_URL })]),
     );
 
   /* ---------- Pricing ---------- */
@@ -147,7 +149,7 @@ function build(lang: Locale): MarkdownSite {
       testimonials
         .map((t) => `> ${t.quote}\n>\n> ${t.person}, ${t.attribution ?? `${t.role}, ${t.company}`}${t.metrics?.length ? ` (${t.metrics.join(", ")})` : ""}`)
         .join("\n\n"),
-      fmt(h.caseStudies, { link: mdLink(h.successStoriesLink, "/news") }),
+      fmt(h.caseStudies, { link: mdLink(h.successStoriesLink, STORIES_PATH) }),
       `## ${h.useCasesTitle}`,
       useCases.map((u) => `- ${mdLink(u.title, pathToUseCase(u.slug))}: ${u.description}`).join("\n"),
       `## ${h.integrationsTitle}`,
@@ -169,7 +171,7 @@ function build(lang: Locale): MarkdownSite {
   function salesBody() {
     return join(
       salesHero.intro,
-      fmt(m.sales.talkToUs, { url: talkToUsUrl }),
+      fmt(m.sales.startFree, { url: APP_SIGNUP_URL, sales: contactSalesUrl }),
       `## ${m.sales.modulesTitle}`,
       ...salesModules.map((mod, i) =>
         join(
@@ -238,7 +240,7 @@ function build(lang: Locale): MarkdownSite {
       `## ${c.outcomeTitle}`,
       u.outcomes.map((o) => `- **${o.title}:** ${o.body}`).join("\n"),
       `> ${u.testimonial.text}\n>\n> ${u.testimonial.author}`,
-      proof.length > 0 && join(`## ${c.proofTitle}`, proof.map((p) => `- ${mdLink(p.company, newsPath(p.slug))}: ${p.line}`).join("\n")),
+      proof.length > 0 && join(`## ${c.proofTitle}`, proof.map((p) => `- ${mdLink(p.company, storyPath(p.slug))}: ${p.line}`).join("\n")),
       `## ${c.faqTitle}`,
       faq(u.faq),
       related.length > 0 && join(`## ${c.relatedTitle}`, related.map((r) => `- ${mdLink(r.title, pathToUseCase(r.slug))}`).join("\n")),
@@ -252,6 +254,23 @@ function build(lang: Locale): MarkdownSite {
     return join(
       m.news.intro,
       newsPosts.map((p) => `- ${mdLink(p.title, newsPath(p.slug))} (${categoryLabel(p.category)}, ${longDate(p.publishedAt)}) ${p.description}`).join("\n"),
+    );
+  }
+
+  /* ---------- Success stories ---------- */
+
+  function storiesBody() {
+    const c = m.stories;
+    const newestFirst = [...successStories].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    return join(
+      c.intro,
+      `## ${c.storiesTitle}`,
+      newestFirst.map((s) => `- ${mdLink(s.title, storyPath(s.slug))} (${s.kicker}, ${longDate(s.publishedAt)}) ${s.description}`).join("\n"),
+      `## ${c.testimonialsTitle}`,
+      testimonials
+        .map((t) => `> ${t.quote}\n>\n> ${t.person}, ${t.attribution ?? `${t.role}, ${t.company}`}${t.metrics?.length ? ` (${t.metrics.join(", ")})` : ""}`)
+        .join("\n\n"),
+      contact(),
     );
   }
 
@@ -340,8 +359,9 @@ function build(lang: Locale): MarkdownSite {
     { path: "/features", title: P.features.title, description: P.features.description, body: featuresBody },
     { path: "/use-cases", title: P.useCases.title, description: P.useCases.description, body: useCasesBody },
     ...useCases.map((u) => ({ path: pathToUseCase(u.slug), title: u.title, description: u.description, body: () => caseBody(u) })),
+    { path: STORIES_PATH, title: P.stories.title, description: P.stories.description, body: storiesBody },
+    ...successStories.map((s) => ({ path: storyPath(s.slug), title: s.title, description: s.description, body: () => storyBody(s) })),
     { path: "/news", title: P.news.title, description: P.news.description, body: newsBody },
-    ...successStories.map((s) => ({ path: newsPath(s.slug), title: s.title, description: s.description, body: () => storyBody(s) })),
     ...tutorials.map((t) => ({ path: newsPath(t.slug), title: t.title, description: t.description, body: () => tutorialBody(t) })),
     { path: newsPath(securityRelease.slug), title: securityRelease.title, description: securityRelease.description, body: securityBody },
   ];
@@ -362,11 +382,11 @@ function build(lang: Locale): MarkdownSite {
         `> ${fmt(L.intro, { from: euro(lowestMonthly) })}`,
         list(L.facts.map((fact) => fmt(fact, { homeMd: markdownUrl(lang, "/") }))),
         `## ${L.keyPagesTitle}`,
-        ["/", "/pricing", "/sales", "/faq", "/features", "/use-cases", "/news"].map((p) => link(getPage(p)!)).join("\n"),
+        ["/", "/pricing", "/sales", "/faq", "/features", "/use-cases", STORIES_PATH, "/news"].map((p) => link(getPage(p)!)).join("\n"),
         `## ${L.useCasesTitle}`,
         byPrefix("/use-cases/").map(link).join("\n"),
         `## ${L.successStoriesTitle}`,
-        successStories.map((s) => link(getPage(newsPath(s.slug))!)).join("\n"),
+        successStories.map((s) => link(getPage(storyPath(s.slug))!)).join("\n"),
         `## ${L.tutorialsTitle}`,
         [...tutorials.map((t) => newsPath(t.slug)), newsPath(securityRelease.slug)].map((p) => link(getPage(p)!)).join("\n"),
         `## ${L.languagesTitle}`,
@@ -374,7 +394,8 @@ function build(lang: Locale): MarkdownSite {
         `## ${L.optionalTitle}`,
         list([
           `[${L.fullContent}](${llmsHref(lang, "llms-full.txt")}): ${L.fullContentNote}`,
-          `[${L.talkToUs}](${talkToUsUrl})`,
+          `[${L.startFree}](${APP_SIGNUP_URL})`,
+          `[${L.contactSales}](${contactSalesUrl})`,
           `[${L.sitemap}](${SITE_URL}/sitemap.xml)`,
         ]),
       ) + "\n"

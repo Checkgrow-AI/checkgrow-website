@@ -1,4 +1,3 @@
-import { publishedStories, type SuccessStory } from "./successStories.ts";
 import type { Tutorial } from "./tutorials.ts";
 import { type NewsFilter } from "./newsCategories.ts";
 
@@ -29,10 +28,11 @@ export type SecuritySection = {
   note?: string;
 };
 
-/* what a language's dictionary provides for News */
+/* what a language's dictionary provides for News (it also names the
+   success-story category, which story pages show in their meta line) */
 export type NewsCopy = {
-  categoryLabels: Record<NewsFilter, string>;
-  readLink: Record<Exclude<NewsFilter, "all">, string>;
+  categoryLabels: Record<NewsFilter | "success-stories", string>;
+  readLink: Record<Exclude<NewsFilter, "all"> | "success-stories", string>;
   security: { title: string; description: string; sections: readonly SecuritySection[] };
 };
 
@@ -46,15 +46,11 @@ const securityMeta = {
   social: "/features/backgrounds/13-brand-indigo-bloom.webp",
 };
 
-/* every News post in one language, newest first */
-export function buildNewsPosts(copy: { news: NewsCopy; stories: { items: readonly SuccessStory[] }; tutorials: { items: readonly Tutorial[] } }): NewsPost[] {
+/* every News post in one language, newest first: tutorials and security
+   releases (success stories have their own section, lib/storyPaths.ts) */
+export function buildNewsPosts(copy: { news: NewsCopy; tutorials: { items: readonly Tutorial[] } }): NewsPost[] {
   return [
     { ...securityMeta, title: copy.news.security.title, description: copy.news.security.description },
-    ...publishedStories(copy.stories.items).map(story => ({
-      slug: story.slug, title: story.title, description: story.description,
-      category: "success-stories" as const, publishedAt: story.publishedAt,
-      cover: story.hero.src, coverFit: story.coverFit, social: story.hero.src,
-    })),
     ...copy.tutorials.items.map(tutorial => ({
       slug: tutorial.slug, title: tutorial.title, description: tutorial.description,
       category: "tutorials" as const, publishedAt: tutorial.publishedAt,

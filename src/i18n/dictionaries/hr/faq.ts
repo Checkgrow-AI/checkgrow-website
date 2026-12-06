@@ -65,7 +65,7 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "how-do-i-get-started",
           "q": "Kako mogu početi?",
-          "a": "Razgovarajte s nama: provest ćemo vas kroz Checkgrow na primjeru vašeg brenda i pomoći vam odabrati paket, bez kreditne kartice. Ista stranica za rezervaciju povezuje vas s našim timom za svaki paket, uključujući Growth i Enterprise."
+          "a": "Započnite besplatno: 30-dnevno probno razdoblje radi na primjeru vašeg brenda i ne traži kreditnu karticu. Ako želite s našim timom odabrati paket, uključujući Growth i Enterprise, kontaktirajte prodaju i dogovorite razgovor."
         },
         {
           "anchor": "how-does-checkgrow-learn-about-my-company",
@@ -251,8 +251,7 @@ export const faq: Localized<typeof source> = {
     },
     "topics": "Teme čestih pitanja",
     "stillTitle": "Imate još pitanja?",
-    "stillBody": "Pogledajte Checkgrow na primjeru svog brenda u demu ili pročitajte vodiče korak po korak u našoj dokumentaciji.",
-    "bookDemo": "Razgovarajte s nama",
+    "stillBody": "Isprobajte Checkgrow na primjeru svog brenda uz 30 dana besplatnog probnog razdoblja, razgovarajte s našim prodajnim timom ili pročitajte vodiče korak po korak u našoj dokumentaciji.",
     "docs": "Pročitajte dokumentaciju"
   }
 };

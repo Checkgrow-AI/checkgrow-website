@@ -5,7 +5,8 @@ export const markdown: Localized<typeof source> = {
   source: "Izvor: {url}",
   contact: {
     title: "Kontakt",
-    talkToUs: "Razgovarajte s nama (svi paketi): {url}",
+    startFree: "Započnite besplatno (30-dnevno besplatno probno razdoblje, bez kreditne kartice): {url}",
+    contactSales: "Kontaktirajte prodaju: {url}",
     email: "E-pošta: {email}",
     trustpilot: "Recenzije na Trustpilotu: {url}",
   },
@@ -35,9 +36,13 @@ export const markdown: Localized<typeof source> = {
       title: "Checkgrow slučajevi upotrebe",
       description: "Kako marketinški timovi uz Checkgrow vode marketinške operacije, UI koji poznaje brend i izvještavanje za upravu.",
     },
+    stories: {
+      title: "Checkgrow priče o uspjehu u growth marketingu",
+      description: "Kako stvarni timovi rastu uz Checkgrow: više rezervacija, više leadova i niži trošak po kupnji, a uz svaku brojku stoje datum i potvrda klijenta.",
+    },
     news: {
       title: "Checkgrow novosti",
-      description: "Priče o uspjehu, praktični tutorijali i sigurnosne obavijesti iz Checkgrowa.",
+      description: "Praktični tutorijali i sigurnosne obavijesti iz Checkgrowa.",
     },
   },
   pricing: {
@@ -97,7 +102,7 @@ export const markdown: Localized<typeof source> = {
     faqLink: "Česta pitanja",
   },
   sales: {
-    talkToUs: "Razgovarajte s nama: {url}",
+    startFree: "Započnite besplatno (30-dnevno besplatno probno razdoblje): {url}. Kontaktirajte prodaju: {sales}",
     modulesTitle: "Tri modula, jedan Sales Brain",
     whyTitle: "Zašto Checkgrow Sales",
     whyBody:
@@ -126,8 +131,13 @@ export const markdown: Localized<typeof source> = {
     faqTitle: "Česta pitanja",
     relatedTitle: "Povezani slučajevi upotrebe",
   },
+  stories: {
+    intro: "Stvarni timovi, stvarne brojke: kako tvrtke uz Checkgrow planiraju, pokreću i mjere svoj rast. Uz svaku brojku stoje datum i potvrda klijenta.",
+    storiesTitle: "Priče o uspjehu korisnika",
+    testimonialsTitle: "Što kažu korisnici",
+  },
   news: {
-    intro: "Priče o uspjehu, praktični tutorijali i sigurnosne obavijesti iz Checkgrowa.",
+    intro: "Praktični tutorijali i sigurnosne obavijesti iz Checkgrowa.",
   },
   story: {
     meta: "Priča o uspjehu · {kicker} · Objavljeno {date}",
@@ -164,7 +174,8 @@ export const markdown: Localized<typeof source> = {
     optionalTitle: "Neobavezno",
     fullContent: "Cijeli sadržaj stranice u jednoj datoteci",
     fullContentNote: "sve gore navedene stranice u markdownu.",
-    talkToUs: "Razgovarajte s nama",
+    startFree: "Započnite besplatno (30-dnevno besplatno probno razdoblje)",
+    contactSales: "Kontaktirajte prodaju",
     sitemap: "Karta stranice",
     languagesTitle: "Jezici",
     languagesIntro: "Cijela stranica, uključujući ove markdown verzije, dostupna je i na ovim jezicima:",

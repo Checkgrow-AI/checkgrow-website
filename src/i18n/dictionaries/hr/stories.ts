@@ -5,6 +5,21 @@ import type { stories as source } from "../en/stories";
    (docs/i18n-glossary.md). Slike, slugovi i id-jevi ostaju isti. Hrvatski
    oglasni tekstovi citiraju se u izvorniku. */
 export const stories: Localized<typeof source> = {
+  page: {
+    meta: {
+      title: "Priče o uspjehu u growth marketingu | Checkgrow",
+      description: "Kako stvarni timovi rastu uz Checkgrow: više rezervacija, više leadova i niži trošak po kupnji, a uz svaku brojku stoje datum i potvrda klijenta.",
+    },
+    name: "Checkgrow priče o uspjehu",
+    label: "Stvarne priče",
+    heading: "Priče o uspjehu u growth marketingu",
+    intro: "Stvarni timovi, stvarne brojke. Kako tvrtke uz Checkgrow planiraju, pokreću i mjere svoj rast, a uz svaku brojku stoje datum i potvrda klijenta.",
+    testimonialsLabel: "Što kažu korisnici",
+    listTitle: "Priče o uspjehu korisnika",
+    count: { one: "Broj priča: {n}", other: "Broj priča: {n}" },
+    breadcrumb: "Priče o uspjehu",
+    metaTitle: "{title} | Checkgrow priče o uspjehu",
+  },
   items: [
     {
       "slug": "cuixmala-first-campaign-us-27000-booking",

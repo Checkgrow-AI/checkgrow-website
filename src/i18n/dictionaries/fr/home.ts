@@ -8,7 +8,6 @@ export const home: Localized<typeof source> = {
     title: { before: "Le moteur go-to-market qui apprend de", after: "." },
     rotatingWords: ["votre produit", "vos acheteurs", "votre marché", "vos canaux"],
     body: "La croissance ne devrait pas dépendre de qui est autour de la table. Checkgrow réunit tout ce que votre entreprise sait dans un seul système d’exploitation de la croissance, qui apprend, s’améliore et travaille pour chaque équipe. Il transforme vos connaissances en clients et en notoriété.",
-    bookDemo: "Parlons-en",
     chat: {
       label: "Assistant IA",
       model: "Modèle :",
@@ -124,7 +123,6 @@ export const home: Localized<typeof source> = {
     restart: "Relancer le film de la plateforme",
     mute: "Couper le son du film",
     unmute: "Activer le son du film",
-    bookDemo: "Parlons-en",
   },
   problem: {
     label: "Le problème",
@@ -207,20 +205,21 @@ export const home: Localized<typeof source> = {
       "growth-brain": {
         label: "Cerveau de l’entreprise pour la croissance",
         title: "Un cerveau conçu pour le marketing et la croissance, pas une pile de fichiers et de prompts.",
-        body: "Votre marque, vos produits, vos audiences, vos résultats et vos décisions vivent dans un seul cerveau de l’entreprise, structuré et pensé pour le marketing et la croissance. Pas des documents épars dans un drive, ni des prompts dispersés dans une dizaine de chats. Chaque campagne, chaque agent et chaque rapport s’en nourrit, et chaque résultat vient l’enrichir.",
+        body: "Votre marque, vos produits, vos audiences et vos résultats vivent dans une base de données centrale, pas dans des fichiers et des prompts épars. Aucun modèle n’est entraîné sur vos données : Checkgrow garde vos connaissances au même endroit et les transmet au modèle le plus adapté à chaque tâche.",
       },
       learning: {
         label: "Lien humain",
         title: "Votre équipe progresse en marketing en l’utilisant.",
-        body: "Checkgrow fonctionne avec vos propres données marketing et de croissance : y travailler, c’est apprendre le métier. Des fonctionnalités interactives guident votre équipe à chaque étape du tunnel de conversion, du premier contact à la conversion, et expliquent pourquoi un chiffre a bougé, pas seulement qu’il a bougé. Vos équipes restent aux commandes et grandissent avec le système.",
+        body: "Checkgrow travaille sur vos propres données et explique pourquoi un chiffre a bougé, pas seulement qu’il a bougé. Vos équipes restent aux commandes et grandissent avec le système.",
       },
       "self-host": {
         label: "Auto-hébergé et souverain",
         title: "Hébergez-le sur votre propre infrastructure. Gardez vos données souveraines.",
-        body: "Grandes entreprises et scale-ups demandent à auto-héberger Checkgrow, et nous le concevons pour cela. Les connaissances de votre entreprise restent structurées et prêtes pour le modèle d’IA de votre choix, dans votre propre périmètre de sécurité et selon vos propres règles de souveraineté des données. Aucune dépendance à un éditeur ni à un modèle.",
+        body: "Hébergez Checkgrow dans votre propre périmètre de sécurité, selon vos propres règles en matière de données. Vos connaissances restent prêtes pour n’importe quel modèle d’IA, sans dépendance à un éditeur.",
       },
     },
-    bookDemo: "Parlons-en",
+    /* the badge on the self-hosted card, beside the EU flag */
+    sovereigntyBadge: "IA souveraine",
     compare: "Comparer Checkgrow à la stack growth classique",
   },
   caseStudies: {
@@ -236,7 +235,6 @@ export const home: Localized<typeof source> = {
       body: "Regardez Checkgrow piloter un vrai go-to-market de bout en bout : 2 minutes 41, une seule prise, sans coupure.",
       watch: "Voir notre démo commentée",
       hide: "Masquer la démo",
-      bookDemo: "Parlons-en",
       badge: "2:41 · vraie démo, sans coupure",
       question: "Votre marketing vous donne du fil à retordre et vous hésitez encore ?",
     },
@@ -291,15 +289,13 @@ export const home: Localized<typeof source> = {
       label: "Pour les grandes entreprises",
       title: "Des systèmes d’IA sur mesure pour accélérer la croissance des grandes entreprises.",
       body: "Les grandes équipes bénéficient du même système de croissance, adapté à leur façon de travailler : un socle de connaissances unique qui alimente chaque campagne, chaque agent et chaque rapport. Grandes entreprises et scale-ups sont de plus en plus nombreuses à vouloir l’auto-héberger : nous construisons des déploiements auto-hébergés et développés sur mesure, adaptés à votre stack, à vos exigences de sécurité et à votre échelle, avec des connaissances structurées pour n’importe quel modèle d’IA et gardées sous votre propre souveraineté des données.",
-      bookDemo: "Parlons-en",
     },
   },
   faqLink: "Voir toutes les questions",
   finalCta: {
     logoAlt: "Logo de la plateforme de growth marketing Checkgrow",
     title: "Créer un produit est devenu facile. Checkgrow le rend plus facile à vendre.",
-    body: "Réservez une démo de 30 minutes sur votre entreprise, vos concurrents et votre site. Repartez avec Checkgrow configuré et un plan clair pour la suite.",
-    bookDemo: "Parlons-en",
+    body: "Configurez Checkgrow sur votre entreprise, vos concurrents et votre site avec un essai gratuit de 30 jours. Sans carte bancaire.",
   },
   scrollRail: {
     goTo: "Aller à {label}",
@@ -311,7 +307,7 @@ export const home: Localized<typeof source> = {
       "use-cases": "Fonctionnalités",
       pricing: "Tarifs",
       faq: "FAQ",
-      waitlist: "Parlons-en",
+      waitlist: "Commencer gratuitement",
     },
   },
   flow: {

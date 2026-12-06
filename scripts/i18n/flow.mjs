@@ -5,9 +5,12 @@
    1. Lands on <locale>/pricing with utm_* + gclid (a typical paid landing).
    2. Optionally simulates an explicit Usercentrics consent for
       "Checkgrow Campaign Attribution" (then the cg_attr_* cookies must exist).
-   3. Client-side navigates to Book a demo through the header CTA, so the
-      in-memory attribution (window.__cgAttr) must survive.
-   4. Completes every form step and the calendar.
+   3. Checks every "Start for free" link (lib/startFree.ts): each opens
+      ai.checkgrow.com/signup with the campaign's utm_* and click ids, and a click
+      pushes start_free_click (the navigation itself is held back).
+   4. Client-side navigates to Book a demo through the header's Contact
+      sales link, so the in-memory attribution (window.__cgAttr) must survive.
+   5. Completes every form step and the calendar.
 
    Every API call is intercepted and mocked: no lead, email, webhook or
    calendar event is ever created. The recorded request bodies, cookies and
@@ -101,14 +104,23 @@ if (switchTo !== undefined) {
   locale = switchTo;
 }
 
-/* 3. header CTA, client-side */
+/* 3. Start for free: every link carries the campaign; a click is tracked.
+   A capturing listener holds the navigation back, so the run stays here
+   (React's own click handler still runs and pushes the event). */
+await page.evaluate(() => window.addEventListener("click", (e) => { if (e.target.closest?.('[data-cta="start-free"]')) e.preventDefault(); }, true));
+const startFree = page.locator('[data-cta="start-free"]:visible');
+record.startFree = { hrefs: await startFree.evaluateAll((els) => els.map((a) => a.href)) };
+await startFree.first().click();
+record.startFree.event = (await dataLayerEvents()).find((e) => e.event === "start_free_click") ?? null;
+
+/* 4. header Contact sales, client-side */
 const cta = page.locator('header a[href$="/book-a-demo"]:visible').first();
 await cta.click();
 await page.waitForURL(`**${locale}/book-a-demo`);
 record.bookPath = new URL(page.url()).pathname;
 record.attrAfterNav = await page.evaluate(() => window.__cgAttr && { first: window.__cgAttr.first, last: window.__cgAttr.last });
 
-/* 4. the form */
+/* 5. the form */
 const primary = () => page.locator('[data-qa="form-next"]:visible:enabled');
 /* each step slides out before the next one is interactive */
 const step = async (name, fn) => {
@@ -159,6 +171,8 @@ const book = record.requests["demo-request"] ?? {};
 const checks = {
   "attribution captured at landing": record.attrAtLanding?.last?.utm_campaign === "q4_demo" && record.attrAtLanding?.last?.gclid === "TEST-GCLID-123",
   "dataLayer attribution_* pushed": record.attributionPush?.attribution_campaign === "q4_demo",
+  "start for free carries the campaign": record.startFree.hrefs.length > 0 && record.startFree.hrefs.every((h) => h.startsWith("https://ai.checkgrow.com/signup?") && h.includes("utm_source=linkedin") && h.includes("utm_campaign=q4_demo") && h.includes("gclid=TEST-GCLID-123")),
+  "start for free click tracked": !!record.startFree.event?.cta_location,
   "attribution survives navigation": record.attrAfterNav?.last?.utm_campaign === "q4_demo",
   "cookies follow consent": consent ? record.cookiesAfterLanding.length === 2 : record.cookiesAfterLanding.length === 0,
   "lead carries attribution": lead.attribution?.last?.utm_source === "linkedin" && lead.attribution?.last?.gclid === "TEST-GCLID-123",

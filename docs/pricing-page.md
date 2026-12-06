@@ -6,7 +6,7 @@
 
 Reuse the approved dark site system: Geist, black/charcoal surfaces, brand-purple emphasis, 8px card corners, pill actions and the existing 1200px content grid. This is an extension of the approved homepage, not a new visual direction.
 
-The page sequence is the shared plan table and comparison modal, customer logos, customer evidence, buying questions, and the existing demo invitation. Every conversion CTA leads to `/book-a-demo` in the same tab, including Growth, Enterprise and security-review enquiries. No new trial, cancellation, certification or outcome guarantees are introduced.
+The page sequence is the shared plan table and comparison modal, customer logos, customer evidence, buying questions, and the existing demo invitation. Since 5 December 2026 Business, Agency and Growth say "Start for free" and open the app's 30-day free trial (ai.checkgrow.com, with the visitor's utm_* and click ids; `src/components/StartFreeLink.tsx`); Enterprise ("Contact sales"), "Help me choose" and security-review enquiries still lead to `/book-a-demo` in the same tab. No cancellation, certification or outcome guarantees are introduced.
 
 Reference patterns reviewed: [Linear pricing](https://linear.app/pricing) and [Notion pricing](https://www.notion.com/pricing), for plan comparison, customer proof and buying guidance. Their prices, claims and assets are not reused.
 

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { buildNewsPosts, newsPath } from "@/lib/news";
+import { publishedStories } from "@/lib/successStories";
+import { STORIES_PATH, storyPath } from "@/lib/storyPaths";
 import { localizeUseCases, pathToUseCase } from "@/lib/useCases";
 import { languageAlternates, localePath, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -18,6 +20,8 @@ const absolute = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
 export default function sitemap(): MetadataRoute.Sitemap {
   const en = getDictionary("en");
   const newsPosts = buildNewsPosts(en);
+  const stories = publishedStories(en.stories.items);
+  const newestStory = stories.map((story) => story.publishedAt).sort().at(-1);
   const useCases = localizeUseCases(en.useCases.items);
   const pages: Page[] = [
     { path: "/", lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
@@ -26,6 +30,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/sales", changeFrequency: "monthly", priority: 0.9 },
     { path: "/faq", changeFrequency: "monthly", priority: 0.8 },
     { path: "/book-a-demo", changeFrequency: "monthly", priority: 0.8 },
+    {
+      path: STORIES_PATH,
+      ...(newestStory ? { lastModified: new Date(`${newestStory}T12:00:00Z`) } : {}),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...stories.map((story) => ({
+      path: storyPath(story.slug),
+      lastModified: new Date(`${story.publishedAt}T12:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     { path: "/news", changeFrequency: "weekly", priority: 0.7 },
     { path: "/use-cases", changeFrequency: "monthly", priority: 0.8 },
     ...useCases.map((item) => ({

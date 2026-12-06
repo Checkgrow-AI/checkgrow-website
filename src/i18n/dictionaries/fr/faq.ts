@@ -63,7 +63,7 @@ const categories: Localized<Categories> = [
       {
         anchor: "how-do-i-get-started",
         q: "Comment démarrer ?",
-        a: "Contactez-nous : nous vous présentons Checkgrow sur votre propre marque et vous aidons à choisir une offre, sans carte bancaire. La même page de réservation vous met en relation avec notre équipe pour toutes les offres, y compris Growth et Enterprise.",
+        a: "Commencez gratuitement : l’essai de 30 jours fonctionne sur votre propre marque, sans carte bancaire. Pour choisir une offre avec notre équipe, y compris Growth et Enterprise, contactez les ventes et planifiez un appel.",
       },
       {
         anchor: "how-does-checkgrow-learn-about-my-company",
@@ -254,8 +254,7 @@ export const faq: Localized<typeof source> = {
     },
     topics: "Thèmes de la FAQ",
     stillTitle: "Encore une question ?",
-    stillBody: "Découvrez Checkgrow sur votre propre marque lors d’une démo, ou lisez les guides pas à pas de notre documentation.",
-    bookDemo: "Parlons-en",
+    stillBody: "Essayez Checkgrow sur votre propre marque avec un essai gratuit de 30 jours, contactez notre équipe commerciale, ou lisez les guides pas à pas de notre documentation.",
     docs: "Lire la documentation",
   },
 };

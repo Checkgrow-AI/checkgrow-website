@@ -1,5 +1,13 @@
 import type { NextConfig } from "next";
 import { contentSecurityPolicy } from "./src/lib/contentSecurityPolicy";
+import { stories } from "./src/i18n/dictionaries/en/stories";
+import { STORIES_PATH } from "./src/lib/storyPaths";
+
+/* success stories moved out of News on 5 December 2026: every old story
+   URL, in every language and as markdown, redirects permanently (the query
+   string, with utm_* and click ids, travels; Next keeps it) */
+const STORY_SLUGS = stories.items.map((story) => story.slug.replace(/[^a-z0-9-]/g, "")).join("|");
+const LANG_PREFIXES = "pt-br|de|fr|hr";
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -53,6 +61,10 @@ const nextConfig: NextConfig = {
         destination: "https://checkgrow.com/:path*",
         permanent: true,
       },
+      { source: `/news/:slug(${STORY_SLUGS})`, destination: `${STORIES_PATH}/:slug`, permanent: true },
+      { source: `/:lang(${LANG_PREFIXES})/news/:slug(${STORY_SLUGS})`, destination: `/:lang${STORIES_PATH}/:slug`, permanent: true },
+      { source: `/news/:file((?:${STORY_SLUGS})\\.md)`, destination: `${STORIES_PATH}/:file`, permanent: true },
+      { source: `/:lang(${LANG_PREFIXES})/news/:file((?:${STORY_SLUGS})\\.md)`, destination: `/:lang${STORIES_PATH}/:file`, permanent: true },
       { source: "/tutorials", destination: "/news", permanent: true },
       // Only article routes redirect; /tutorials/<slug>/<asset> media URLs stay intact.
       { source: "/tutorials/:slug", destination: "/news/:slug", permanent: true },

@@ -30,8 +30,9 @@ import { createTeamOrbit, teamOrbitPoint, teamPortraitScale } from "@/lib/teamOr
 import { Trustpilot } from "@/components/Trustpilot";
 import { RotatingWord } from "@/components/RotatingWord";
 import { CheckLoader } from "@/components/CheckLoader";
-import { LocalLink as Link, useT } from "@/i18n/client";
+import { useT } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
+import { StartFreeLink } from "@/components/StartFreeLink";
 
 /* organic cluster layout for the knowledge bullets (units of S, sizes
    mixed like a tag constellation; k = cursor-parallax depth), in the order
@@ -929,12 +930,11 @@ export function HeroV2() {
                 <Trustpilot copy={home.trustpilot} />
               </div>
               <div className="hero-intro-form mt-6">
-                <Link
-                  href="/book-a-demo"
+                <StartFreeLink
+                  location="hero"
+                  note
                   className="inline-flex min-h-12 items-center justify-center rounded-full bg-foreground px-7 text-base font-medium text-canvas transition-colors duration-200 hover:bg-accent max-sm:w-full"
-                >
-                  {copy.bookDemo}
-                </Link>
+                />
               </div>
             </div>
           </div>
@@ -1066,12 +1066,10 @@ export function HeroV2() {
                   >
                     {copy.team.title}
                   </h2>
-                  <Link
-                    href="/book-a-demo"
+                  <StartFreeLink
+                    location="hero-team"
                     className="mt-5 inline-flex min-h-12 max-w-full items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent max-[374px]:px-3 max-[374px]:text-xs"
-                  >
-                    {copy.bookDemo}
-                  </Link>
+                  />
                 </div>
               </div>
               {TEAM.map((m, i) => (

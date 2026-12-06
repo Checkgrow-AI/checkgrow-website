@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { findUseCase, localizeUseCases, pathToUseCase, useCaseSlugs } from "@/lib/useCases";
 import { findStory } from "@/lib/successStories";
-import { newsPath } from "@/lib/news";
+import { storyPath } from "@/lib/storyPaths";
 import { SITE_URL, jsonLdLanguage } from "@/lib/seo";
 import { UseCaseStage } from "@/components/use-cases/UseCaseStage";
 import styles from "@/components/use-cases/UseCases.module.css";
@@ -12,6 +12,7 @@ import { langOf, pageMetadata } from "@/i18n/metadata";
 import { setRequestLang } from "@/i18n/server";
 import { LocalLink as Link } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
+import { StartFreeLink } from "@/components/StartFreeLink";
 
 type Props = PageProps<"/[lang]/use-cases/[slug]">;
 
@@ -116,7 +117,7 @@ export default async function UseCasePage({ params }: Props) {
             {item.builtFor.map((b) => <span key={b} className={styles.pill}>{b}</span>)}
           </div>
           <div className={styles.ctaRow}>
-            <Link href="/book-a-demo" className={styles.primary}>{t.bookDemo}</Link>
+            <StartFreeLink location="use-case-hero" className={styles.primary} />
             <a href="#how-it-works" className={styles.secondary}>{t.seeHow} <span aria-hidden>↓</span></a>
           </div>
         </div>
@@ -212,7 +213,7 @@ export default async function UseCasePage({ params }: Props) {
               <h2 id="practice-title">{t.practiceTitle}</h2>
               <div className={styles.proof}>
                 {proof.map((p) => (
-                  <Link key={p.slug} href={newsPath(p.slug)}>
+                  <Link key={p.slug} href={storyPath(p.slug)}>
                     <strong>{p.company}</strong>
                     <span>{p.line}</span>
                     <em>{t.readStory}</em>
@@ -248,7 +249,7 @@ export default async function UseCasePage({ params }: Props) {
           <div className={styles.band}>
             <Image src="/features/backgrounds/13-brand-indigo-bloom.webp" alt="" fill sizes="(max-width: 1199px) 100vw, 900px" />
             <h2>{t.bandTitle}</h2>
-            <Link href="/book-a-demo" className={styles.primary}>{t.bookDemo}</Link>
+            <StartFreeLink location="use-case-band" className={styles.primary} />
           </div>
           <p className={styles.updated}>{fmt(t.updated, { date: longDate(lang, item.updatedAt) })}</p>
         </div>

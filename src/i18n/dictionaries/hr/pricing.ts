@@ -14,7 +14,6 @@ export const pricing: Localized<typeof source> = {
     "eyebrow": "Cijene",
     "title": "Platforma, brendovi ili cijeli tim.",
     "intro": "Svaki paket radi na istom mozgu tvrtke. Odaberite jedan brend, sve brendove ili naše stručnjake koji s vama vode rast.",
-    "bookDemo": "Razgovarajte s nama",
     "optionsLabel": "Opcije cijena",
     "billingLabel": "Učestalost naplate",
     "monthly": "Mjesečno",
@@ -50,8 +49,8 @@ export const pricing: Localized<typeof source> = {
       "name": "Business",
       "audience": "Za jedan brend",
       "description": "Cijela platforma za jedan brend i tim od najviše 5 korisnika.",
-      "cta": "Razgovarajte s nama",
-      "ctaNote": "Bez kreditne kartice",
+      "cta": "Započnite besplatno",
+      "ctaNote": "30 dana besplatno · Bez kreditne kartice",
       "specs": [
         {
           "value": "1 brend"
@@ -85,8 +84,8 @@ export const pricing: Localized<typeof source> = {
       "name": "Agency",
       "audience": "Za agencije i timove s više brendova",
       "description": "Svaki brend i klijent u vlastitom radnom prostoru, a naš tim uz vas.",
-      "cta": "Razgovarajte s nama",
-      "ctaNote": "Bez kreditne kartice",
+      "cta": "Započnite besplatno",
+      "ctaNote": "30 dana besplatno · Bez kreditne kartice",
       "specs": [
         {
           "value": "Neograničeno"
@@ -120,8 +119,8 @@ export const pricing: Localized<typeof source> = {
       "audience": "Uključuje vaš growth tim",
       "description": "Naši stručnjaci vode vaše oglase, izvještaje i daljnje korake, zajedno s vašim timom.",
       "featured": "Radimo zajedno",
-      "cta": "Razgovarajte s našim timom",
-      "ctaNote": "Dogovorite razgovor s našim timom",
+      "cta": "Započnite besplatno",
+      "ctaNote": "30 dana besplatno · Bez kreditne kartice",
       "specs": [
         {
           "value": "Neograničeno"
@@ -233,7 +232,6 @@ export const pricing: Localized<typeof source> = {
     "fullStackNote": "Prije dodatnih korisnika, prekoračenja i vremena utrošenog na spajanje svih alata.",
     "from": "Od {price}/mj.",
     "checkgrowBody": "Jedan operativni sustav, jedan izvor istine i jedan račun.",
-    "bookDemo": "Razgovarajte s nama",
     "footnote": "Alati trećih strana primjeri su kategorija. Cijene su uobičajene mjesečne cijene iz cjenika za usporedive pakete. Procjene u valuti {currency} zaokružene su na cijele brojeve; Checkgrow se i dalje naplaćuje u EUR.",
     "rows": {
       "brandKnowledge": {

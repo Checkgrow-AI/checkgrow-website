@@ -11,7 +11,6 @@ export const home = {
     title: { before: "The go-to-market engine that learns your", after: "." },
     rotatingWords: ["product", "buyers", "market", "channels"],
     body: "Growth shouldn't depend on who's in the room. Checkgrow keeps everything your company knows in one growth operating system: learning, improving, and working for every team. It turns knowledge into customers and recognition.",
-    bookDemo: "Talk to us",
     chat: {
       label: "AI Assistant",
       model: "Model:",
@@ -129,7 +128,6 @@ export const home = {
     restart: "Restart the platform film",
     mute: "Mute the platform film",
     unmute: "Unmute the platform film",
-    bookDemo: "Talk to us",
   },
   problem: {
     label: "The problem",
@@ -212,20 +210,21 @@ export const home = {
       "growth-brain": {
         label: "Company brain for growth",
         title: "A brain built for marketing and growth, not a pile of files and prompts.",
-        body: "Your brand, products, audiences, results and decisions live in one company brain, structured and strategised for marketing and growth. Not random documents in a drive, or prompts scattered across a dozen chats. Every campaign, agent and report reads from it, and every result feeds back in.",
+        body: "Your brand, products, audiences and results live in one central database, not in files and scattered prompts. No model is trained on your data: Checkgrow keeps your knowledge in one place and gives it to whichever model fits the task.",
       },
       learning: {
         label: "Human connection",
         title: "Your team gets better at marketing by using it.",
-        body: "Checkgrow runs on your own marketing and growth data, so working in it teaches the craft. Interactive features take your team through every stage of the funnel, from first touch to conversion, and explain why a number moved, not just that it did. People stay in the loop and grow with the system.",
+        body: "Checkgrow works on your own data and explains why a number moved, not just that it did. Your people stay in the loop and grow with the system.",
       },
       "self-host": {
         label: "Self-hosted and sovereign",
         title: "Run it on your own infrastructure. Keep your data sovereign.",
-        body: "Enterprises and scale-ups are asking to self-host Checkgrow, and we build for it. Your company knowledge stays structured and ready for any AI model you choose, inside your own security perimeter and under your own data-sovereignty rules. No lock-in to a vendor or a model.",
+        body: "Host Checkgrow inside your own security perimeter, under your own data rules. Your knowledge stays ready for any AI model, with no vendor lock-in.",
       },
     },
-    bookDemo: "Talk to us",
+    /* the badge on the self-hosted card, beside the EU flag */
+    sovereigntyBadge: "AI Sovereignty",
     compare: "Compare Checkgrow with the typical growth stack",
   },
   caseStudies: {
@@ -241,7 +240,6 @@ export const home = {
       body: "Watch Checkgrow run a real go-to-market end to end: 2 minutes 41 seconds, one take, no cuts.",
       watch: "Watch our demo review",
       hide: "Hide the demo",
-      bookDemo: "Talk to us",
       badge: "2:41 · real demo, no cuts",
       question: "Struggling with your marketing and still questioning?",
     },
@@ -296,15 +294,13 @@ export const home = {
       label: "For enterprises",
       title: "Enterprise custom AI systems that drive growth.",
       body: "Large teams get the same growth system, shaped around how they already work: one knowledge core feeding every campaign, agent and report. Enterprises and scale-ups increasingly ask to self-host it: we build self-hosted, custom-developed setups that fit your stack, your security requirements and your scale, with your company knowledge structured for any AI model and kept under your own data sovereignty.",
-      bookDemo: "Talk to us",
     },
   },
   faqLink: "See all questions",
   finalCta: {
     logoAlt: "Checkgrow growth marketing platform logo",
     title: "Products are easy to build now. Checkgrow makes them easier to sell.",
-    body: "Book a 30-minute demo on your own company, competitors and website. Leave with Checkgrow set up and a clear plan for what to do next.",
-    bookDemo: "Talk to us",
+    body: "Set Checkgrow up on your own company, competitors and website with a 30-day free trial. No credit card needed.",
   },
   scrollRail: {
     goTo: "Go to {label}",
@@ -316,7 +312,7 @@ export const home = {
       "use-cases": "Features",
       pricing: "Pricing",
       faq: "FAQ",
-      waitlist: "Talk to us",
+      waitlist: "Start for free",
     },
   },
   flow: {

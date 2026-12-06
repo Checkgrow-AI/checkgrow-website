@@ -4,8 +4,8 @@ import type { news as source } from "../en/news";
 export const news: Localized<typeof source> = {
   listing: {
     meta: {
-      title: "Checkgrow News | Erfolgsgeschichten, Tutorials und Security-Updates",
-      description: "Erfolgsgeschichten, praxisnahe Tutorials und Security-Updates von Checkgrow. Sehen Sie, wie Teams mit der Plattform wachsen und welche Workflows dahinterstehen.",
+      title: "Checkgrow News | Tutorials und Security-Updates",
+      description: "Praxisnahe Tutorials und Security-Updates von Checkgrow: die Workflows hinter der Plattform und wie wir Ihren verbundenen Workspace schützen.",
     },
     name: "Checkgrow News",
     heading: "News",
@@ -26,7 +26,6 @@ export const news: Localized<typeof source> = {
     securityByline: "Security-Update",
     contentsLabel: "Auf dieser Seite",
     faqLink: "FAQ",
-    bookDemo: "Mit uns sprechen",
   },
   tutorial: {
     contents: { shortVideo: "Kurzer Rundgang", steps: "Schritt für Schritt", fullVideo: "Ausführlicher Rundgang" },

@@ -1,4 +1,4 @@
-/* The closing call to action: Book a demo. Its content (logo, heading,
+/* The closing call to action: Start for free. Its content (logo, heading,
    sub, button) staggers in the first time the reader scrolls it into
    view (ArriveOnView adds .cta-arrive). The section keeps the id
    "waitlist" so the nav progress and the mobile scroll rail still end
@@ -8,8 +8,8 @@
 
 import Image from "next/image";
 import { ArriveOnView } from "@/components/Reveal";
-import { LocalLink as Link } from "@/i18n/client";
 import { getT } from "@/i18n/server";
+import { StartFreeLink } from "@/components/StartFreeLink";
 
 export function FinalCta() {
   const t = getT("home").finalCta;
@@ -31,12 +31,12 @@ export function FinalCta() {
             {t.body}
           </p>
           <div className="mt-10 flex w-full justify-center">
-            <Link
-              href="/book-a-demo"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-foreground px-8 text-base font-medium text-canvas transition-colors duration-200 hover:bg-accent max-sm:w-full"
-            >
-              {t.bookDemo}
-            </Link>
+            <StartFreeLink
+              location="final-cta"
+              note
+              noteClassName="self-center"
+              className="inline-flex min-h-12 items-center justify-center self-center rounded-full bg-foreground px-8 text-base font-medium text-canvas transition-colors duration-200 hover:bg-accent max-sm:w-full"
+            />
           </div>
         </ArriveOnView>
       </div>

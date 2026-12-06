@@ -5,9 +5,7 @@ import { buildNewsPosts, findNewsPost, newsPath } from "@/lib/news";
 import { SITE_URL, jsonLdLanguage } from "@/lib/seo";
 import { TutorialVideo } from "@/components/tutorials/TutorialVideo";
 import { SecurityArticle } from "@/components/news/SecurityArticle";
-import { SuccessStoryArticle, SuccessStoryHero } from "@/components/news/SuccessStoryArticle";
-import { findStory, storySectionId, contentsLabel } from "@/lib/successStories";
-import { newsCategoryHref } from "@/lib/newsCategories";
+import { StartFreeLink } from "@/components/StartFreeLink";
 import { getDictionary } from "@/i18n/dictionaries";
 import { langOf, pageMetadata } from "@/i18n/metadata";
 import { setRequestLang } from "@/i18n/server";
@@ -54,7 +52,6 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
   const post = findNewsPost(buildNewsPosts(dict), slug);
   if (!post) notFound();
   const tutorial = post.category === "tutorials" ? findTutorial(dict.tutorials.items, post.slug) : undefined;
-  const story = post.category === "success-stories" ? findStory(dict.stories.items, post.slug) : undefined;
   const categoryLabel = t.categoryLabels[post.category];
   /* absolute URL of a page in this language (the homepage stays SITE_URL) */
   const absolute = (path: string) => {
@@ -80,18 +77,9 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
         publisher: { "@id": `${SITE_URL}/#organization` },
         image: `${SITE_URL}${post.social}`,
         articleSection: categoryLabel, inLanguage: jsonLdLanguage(lang),
-        ...(story ? {
-          about: { "@type": "Organization", name: story.company },
-          ...(story.keywords?.length ? { keywords: story.keywords.join(", ") } : {}),
-          ...(story.takeaways?.length ? { abstract: story.takeaways.join(" ") } : {}),
-        } : {}),
         ...(videos.length ? { video: videos.map(video => ({ "@id": video["@id"] })) } : {}),
       },
       ...videos,
-      ...(story ? [{
-        "@type": "FAQPage", "@id": `${url}#faq`,
-        mainEntity: story.faq.map(item => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
-      }] : []),
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: t.article.breadcrumbHome, item: absolute("/") },
         { "@type": "ListItem", position: 2, name: t.article.breadcrumbNews, item: absolute("/news") },
@@ -101,13 +89,11 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
   };
   const byline = tutorial
     ? plural(lang, tutorial.videos.length, t.article.guidedVideos)
-    : story ? story.kicker : t.article.securityByline;
+    : t.article.securityByline;
   return (
     <article className={`wrap ${styles.article}`}>
       <nav aria-label={t.article.breadcrumbLabel}>
-        {story
-          ? <Link href={newsCategoryHref("success-stories")} className={styles.back}><span aria-hidden>←</span> {t.article.allStories}</Link>
-          : <Link href="/news" className={styles.back}><span aria-hidden>←</span> {t.article.allNews}</Link>}
+        <Link href="/news" className={styles.back}><span aria-hidden>←</span> {t.article.allNews}</Link>
       </nav>
       <header className={styles.articleHeader}>
         <div className={styles.meta}><strong>{categoryLabel}</strong><time dateTime={post.publishedAt}>{tutorialDate(post.publishedAt, localeInfo[lang].tag)}</time></div>
@@ -115,16 +101,12 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
         <p className={styles.subtitle}>{post.description}</p>
         <p className={styles.author}>{fmt(t.article.byline, { detail: byline })}</p>
       </header>
-      {story && <SuccessStoryHero story={story} />}
       <div className={styles.articleLayout}>
         <aside className={styles.contents}>
           <nav aria-label={t.article.contentsLabel}>
             <p>{t.article.contentsLabel}</p>
             <ul>
-              {story ? <>
-                {story.sections.map(section => <li key={section.label}><a href={`#${storySectionId(section.label)}`}>{contentsLabel(section.label, lang)}</a></li>)}
-                <li><a href="#faq">{t.article.faqLink}</a></li>
-              </> : tutorial ? <>
+              {tutorial ? <>
               <li><a href={`#${tutorial.videos[0].id}`}>{t.tutorial.contents.shortVideo}</a></li>
               <li><a href="#step-by-step">{t.tutorial.contents.steps}</a></li>
               <li><a href={`#${tutorial.videos[1].id}`}>{t.tutorial.contents.fullVideo}</a></li>
@@ -137,7 +119,7 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
           </nav>
         </aside>
         <div className={styles.reading}>
-          {story ? <SuccessStoryArticle story={story} /> : tutorial ? <Messages messages={{ news: t }}>
+          {tutorial ? <Messages messages={{ news: t }}>
           <p className={styles.intro}>{tutorial.introduction}</p>
           <p className={styles.prerequisites}><strong>{t.tutorial.beforeYouBegin}{" "}</strong>{tutorial.prerequisites}</p>
           <TutorialVideo video={tutorial.videos[0]} />
@@ -155,10 +137,8 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
           </section>
           </Messages> : <SecurityArticle publishedAt={post.publishedAt} />}
           <div className={styles.cta}>
-            <Link href="/book-a-demo">{t.article.bookDemo}</Link>
-            {story
-              ? <Link href={newsCategoryHref("success-stories")}>{t.article.allStories} <span aria-hidden>→</span></Link>
-              : <Link href="/news">{t.article.allNews} <span aria-hidden>→</span></Link>}
+            <StartFreeLink location="news-article" />
+            <Link href="/news">{t.article.allNews} <span aria-hidden>→</span></Link>
           </div>
         </div>
       </div>

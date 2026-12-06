@@ -65,7 +65,7 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "how-do-i-get-started",
           "q": "Wie fange ich an?",
-          "a": "Sprechen Sie mit uns: Wir zeigen Ihnen Checkgrow mit Ihrer eigenen Marke und helfen Ihnen bei der Wahl des passenden Plans, ganz ohne Kreditkarte. Über dieselbe Buchungsseite erreichen Sie unser Team für jeden Plan, auch für Growth und Enterprise."
+          "a": "Starten Sie kostenlos: Der 30-tägige Test läuft mit Ihrer eigenen Marke, und Sie brauchen keine Kreditkarte. Wenn Sie einen Plan mit unserem Team auswählen möchten, auch Growth oder Enterprise, kontaktieren Sie den Vertrieb und buchen Sie einen Termin."
         },
         {
           "anchor": "how-does-checkgrow-learn-about-my-company",
@@ -251,8 +251,7 @@ export const faq: Localized<typeof source> = {
     },
     "topics": "FAQ-Themen",
     "stillTitle": "Noch Fragen?",
-    "stillBody": "Sehen Sie Checkgrow in einer Demo mit Ihrer eigenen Marke, oder lesen Sie die Schritt-für-Schritt-Anleitungen in unserer Dokumentation.",
-    "bookDemo": "Mit uns sprechen",
+    "stillBody": "Testen Sie Checkgrow 30 Tage kostenlos mit Ihrer eigenen Marke, sprechen Sie mit unserem Vertrieb, oder lesen Sie die Schritt-für-Schritt-Anleitungen in unserer Dokumentation.",
     "docs": "Zur Dokumentation"
   }
 };

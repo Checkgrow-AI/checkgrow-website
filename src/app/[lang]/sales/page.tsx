@@ -15,6 +15,7 @@ import { setRequestLang } from "@/i18n/server";
 import { LocalLink as Link, Messages, MockupText } from "@/i18n/client";
 import { getMockupTable } from "@/i18n/dictionaries/mockupTables";
 import { fmt } from "@/i18n/format";
+import { StartFreeLink } from "@/components/StartFreeLink";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/sales">) {
   const lang = langOf((await params).lang);
@@ -100,7 +101,7 @@ export default async function SalesPage({ params }: PageProps<"/[lang]/sales">) 
             </h1>
             <p className="mx-auto mt-8 max-w-2xl text-balance text-lg leading-relaxed text-muted md:text-xl">{t.hero.intro}</p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link href="/book-a-demo" className={`${primaryCta} max-sm:w-full`}>{t.hero.bookDemo}</Link>
+              <StartFreeLink location="sales-hero" className={`${primaryCta} max-sm:w-full`} />
               <a href="#modules" className={`${secondaryCta} max-sm:w-full`}>{t.hero.seeHow} <span aria-hidden>↓</span></a>
             </div>
           </Reveal>
@@ -260,7 +261,7 @@ export default async function SalesPage({ params }: PageProps<"/[lang]/sales">) 
               {t.cta.body}
             </p>
             <div className="mt-10 flex justify-center">
-              <Link href="/book-a-demo" className={`${primaryCta} max-sm:w-full`}>{t.cta.bookDemo}</Link>
+              <StartFreeLink location="sales-final" className={`${primaryCta} max-sm:w-full`} />
             </div>
           </Reveal>
         </div>

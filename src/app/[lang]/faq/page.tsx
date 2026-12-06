@@ -6,6 +6,7 @@ import { plural } from "@/i18n/format";
 import { langOf, pageMetadata } from "@/i18n/metadata";
 import { setRequestLang } from "@/i18n/server";
 import { LocalLink as Link } from "@/i18n/client";
+import { StartFreeLink } from "@/components/StartFreeLink";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/faq">) {
   const lang = langOf((await params).lang);
@@ -104,11 +105,12 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
             {t.stillBody}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link
-              href="/book-a-demo"
+            <StartFreeLink
+              location="faq-still"
               className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-foreground px-7 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent"
-            >
-              {t.bookDemo}
+            />
+            <Link href="/book-a-demo" className="text-sm text-accent underline underline-offset-4 transition-colors hover:text-foreground">
+              {getDictionary(lang).common.cta.contactSales}
             </Link>
             <a
               href="https://doc.checkgrow.com/docs"

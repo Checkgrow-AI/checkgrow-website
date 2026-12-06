@@ -4,6 +4,24 @@ import type { stories as source } from "../en/stories";
 /* Erfolgsgeschichten. Jede Zahl behält ihren Wert, nur das Format folgt
    dem Deutschen (docs/i18n-glossary.md). Bilder, Slugs und IDs bleiben. */
 export const stories: Localized<typeof source> = {
+  /* the section's listing page and the story pages' chrome */
+  page: {
+    meta: {
+      title: "Erfolgsgeschichten im Growth-Marketing | Checkgrow",
+      description: "Wie echte Teams mit Checkgrow wachsen: mehr Buchungen, mehr Leads und niedrigere Kosten pro Kauf, jede Zahl datiert und vom Kunden bestätigt.",
+    },
+    /* the collection's name: structured data and the share image's alt text */
+    name: "Checkgrow-Erfolgsgeschichten",
+    label: "Echte Geschichten",
+    heading: "Erfolgsgeschichten im Growth-Marketing",
+    intro: "Echte Teams, echte Zahlen. Wie Unternehmen ihr Wachstum mit Checkgrow planen, umsetzen und messen – jede Zahl datiert und vom Kunden bestätigt.",
+    testimonialsLabel: "Was Kunden sagen",
+    listTitle: "Erfolgsgeschichten unserer Kunden",
+    count: { one: "{n} Geschichte", other: "{n} Geschichten" },
+    /* the structured-data breadcrumb and the article's section */
+    breadcrumb: "Erfolgsgeschichten",
+    metaTitle: "{title} | Checkgrow-Erfolgsgeschichten",
+  },
   items: [
     {
       "slug": "cuixmala-first-campaign-us-27000-booking",

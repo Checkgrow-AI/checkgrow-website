@@ -5,6 +5,7 @@
    comparisonRowsOf(); the buying questions live in the faq namespace. */
 
 import { localeInfo, type Locale } from "../i18n/config.ts";
+import { APP_SIGNUP_URL } from "./startFree.ts";
 
 export type Billing = "monthly" | "annual";
 
@@ -20,7 +21,8 @@ export type Plan = {
   /* null = custom quote */
   monthly: number | null;
   featured?: string;
-  cta: { label: string; href: "/book-a-demo" };
+  /* Start for free opens the app (30-day trial); Enterprise talks to sales */
+  cta: { label: string; kind: "start-free" | "contact-sales"; href: string };
   ctaNote: string;
   specs: readonly [Spec, Spec, Spec, Spec];
   service: { title: string; body: string; team?: boolean };
@@ -50,15 +52,15 @@ export type PlansCopy = {
 /* Four plans in one row. Every card has the same blocks in the same order
    (audience, name, price, CTA, four specs, service, inclusions), laid on a
    shared subgrid so each block lines up across the row. */
-const PLAN_DATA: readonly { id: PlanId; monthly: number | null; featured?: true; team?: true }[] = [
+const PLAN_DATA: readonly { id: PlanId; monthly: number | null; featured?: true; team?: true; contactSales?: true }[] = [
   { id: "business", monthly: 499 },
   { id: "agency", monthly: 997 },
   { id: "growth", monthly: 4997, featured: true, team: true },
-  { id: "enterprise", monthly: null },
+  { id: "enterprise", monthly: null, contactSales: true },
 ];
 
 export function buildPlans(copy: PlansCopy): Plan[] {
-  return PLAN_DATA.map(({ id, monthly, featured, team }) => {
+  return PLAN_DATA.map(({ id, monthly, featured, team, contactSales }) => {
     const c = copy.plans[id];
     const [a, b, d, e] = c.specs.map((spec, i) => ({ label: copy.specLabels[i], ...spec }));
     return {
@@ -68,7 +70,9 @@ export function buildPlans(copy: PlansCopy): Plan[] {
       description: c.description,
       monthly,
       ...(featured && c.featured ? { featured: c.featured } : {}),
-      cta: { label: c.cta, href: "/book-a-demo" },
+      cta: contactSales
+        ? { label: c.cta, kind: "contact-sales", href: "/book-a-demo" }
+        : { label: c.cta, kind: "start-free", href: APP_SIGNUP_URL },
       ctaNote: c.ctaNote,
       specs: [a, b, d, e],
       service: { title: c.service.title, body: c.service.body ?? "", ...(team ? { team } : {}) },

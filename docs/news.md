@@ -4,7 +4,8 @@
 
 The approved Tutorials editorial design now serves a News hub. It keeps the existing dark surfaces, Geist typography, 8px media corners, abstract brand imagery, narrow reading column and shared header/footer. Instant category buttons are the only new interactive UI: All news, Tutorials and Security Releases. The pressed state, keyboard focus and live result count are accessible; no API or database is needed.
 
-- `/news`: newest-first listing, linked from the shared footer and Features page.
+- `/news`: newest-first listing of tutorials and security releases, linked from the shared footer and Features page.
+- Success stories have their own section since 5 December 2026: `/growth-marketing-success-stories` (the homepage testimonials, then a card per story) and `/growth-marketing-success-stories/<slug>`, linked as "Real stories" in the header and footer and from every stories button. The old `/news/<story>` URLs (and `.md`) and `/news?category=success-stories` redirect permanently, in every language, query string kept (`next.config.ts`, `src/proxy.ts`). Paths: `src/lib/storyPaths.ts`.
 - `/news/sales-outreach`: existing tutorial, videos and captions preserved.
 - `/news/security-update-october-2026`: public security release summary.
 - `/tutorials` and `/tutorials/:slug`: permanent 308 redirects to the matching News routes. Nested media URLs do not redirect.
