@@ -79,3 +79,12 @@ test('the application emits the tested policy only in production and preserves o
     else process.env.NODE_ENV = original;
   }
 });
+
+test('GTM Preview mode (Tag Assistant) can load its debugger, styles, icons and images', () => {
+  assert.ok(directives['script-src'].includes('https://tagmanager.google.com'));
+  for (const origin of ['https://www.googletagmanager.com', 'https://tagmanager.google.com', 'https://fonts.googleapis.com']) {
+    assert.ok(directives['style-src'].includes(origin), `style-src: ${origin}`);
+  }
+  for (const origin of ['https://ssl.gstatic.com', 'https://www.gstatic.com']) assert.ok(directives['img-src'].includes(origin), origin);
+  for (const origin of ['https://fonts.gstatic.com', 'data:']) assert.ok(directives['font-src'].includes(origin), origin);
+});

@@ -11,7 +11,6 @@
    manual override. */
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { useT } from "@/i18n/client";
 import { passProgress } from "@/lib/scrollProgress";
 import { useStableVh } from "@/lib/useStableVh";
@@ -103,10 +102,9 @@ export function PlatformFilm() {
 
       if (cardRef.current) {
         const e = prefersReduced ? 1 : ramp(p, 0.03, 0.32);
-        /* gentle breathing zoom: largest when the film crosses the middle
-           of the viewport, easing back down towards either edge */
-        const bell = prefersReduced ? 0 : Math.sin(Math.PI * clamp01(p));
-        const zoom = 1 + 0.05 * bell * bell;
+        /* no breathing zoom: the film keeps clear margins inside its light
+           panel (light sections) */
+        const zoom = 1;
         cardRef.current.style.opacity = String(e);
         cardRef.current.style.transform = `translateY(${(1 - e) * 110}px) scale(${(0.93 + 0.07 * e) * zoom})`;
       }
@@ -180,20 +178,19 @@ export function PlatformFilm() {
       style={{ backgroundColor: "var(--color-canvas)" }}
     >
       <div className="wrap relative">
+        {/* a light panel holding the heading and the film (light sections) */}
+        <div className="mx-auto max-w-6xl rounded-[32px] bg-surface px-4 pb-6 pt-12 sm:px-8 sm:pb-10 md:px-14 md:pb-14 md:pt-16 lg:px-20 lg:pb-20">
+        <div className="mx-auto max-w-3xl px-3 text-center">
+          <h2 className="text-h1 text-balance">{copy.title}</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted">{copy.body}</p>
+        </div>
+        {/* the film sits straight on the light panel (no dark backdrop) */}
         <div
           ref={cardRef}
           data-film-frame
-          className="relative mx-auto max-w-6xl overflow-hidden rounded-card p-4 sm:p-8 md:p-12 lg:p-16"
+          className="relative mx-auto mt-10 max-w-6xl"
           style={{ opacity: 0 }}
         >
-          <Image
-            src="/backgrounds/graphite-light.webp"
-            alt=""
-            aria-hidden
-            fill
-            sizes="(min-width: 1200px) 1152px, 100vw"
-            className="pointer-events-none object-cover"
-          />
           <div className="relative overflow-hidden rounded-card bg-raised shadow-raised ring-1 ring-line">
             {/* chapter tabs spanning the top edge of the film */}
             <div className="flex w-full overflow-x-auto bg-raised" role="tablist" aria-label={copy.chaptersLabel}>
@@ -334,6 +331,7 @@ export function PlatformFilm() {
             location="platform-film"
             className="inline-flex min-h-12 items-center rounded-full bg-foreground px-8 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-accent"
           />
+        </div>
         </div>
       </div>
     </section>

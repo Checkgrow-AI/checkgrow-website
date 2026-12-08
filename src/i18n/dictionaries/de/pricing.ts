@@ -48,7 +48,7 @@ export const pricing: Localized<typeof source> = {
     "business": {
       "name": "Business",
       "audience": "Für eine Marke",
-      "description": "Die komplette Plattform für eine Marke und ein Team von bis zu 5 Nutzern.",
+      "description": "Die komplette Plattform für eine Marke und ein Team von bis zu 3 Personen.",
       "cta": "Kostenlos starten",
       "ctaNote": "30 Tage kostenlos testen · Keine Kreditkarte nötig",
       "specs": [
@@ -57,11 +57,10 @@ export const pricing: Localized<typeof source> = {
         },
         {
           "value": "5.000 / Monat",
-          "note": "Jederzeit aufstockbar"
+          "note": "Bis zu 1.000 ungenutzte GC übertragbar"
         },
         {
-          "value": "Bis zu 5 Nutzer",
-          "note": "Max. 2 Admins"
+          "value": "3 Teammitglieder"
         },
         {
           "value": "Self-Service"
@@ -74,10 +73,12 @@ export const pricing: Localized<typeof source> = {
       "inheritance": "Die komplette Plattform",
       "includes": [
         "Firmen-Brain im Wissenszentrum",
-        "Marketing- und Sales-Suites",
+        "Marketing-Suite",
         "Creative Studio und KI-Assistent",
         "Insights, Funnel und Smart Reporting",
-        "GA4, Meta, Google Ads und LinkedIn"
+        "GA4, Meta, Google Ads und LinkedIn",
+        "Unternehmen und Leads",
+        "Sales-Add-on: +149 €/Monat"
       ]
     },
     "agency": {
@@ -88,15 +89,15 @@ export const pricing: Localized<typeof source> = {
       "ctaNote": "30 Tage kostenlos testen · Keine Kreditkarte nötig",
       "specs": [
         {
-          "value": "Unbegrenzt"
+          "value": "Unbegrenzt",
+          "note": "Marken und Kundenunternehmen"
         },
         {
-          "value": "5.000 / Monat",
-          "note": "Gemeinsamer Pool · jederzeit aufstockbar"
+          "value": "10.000 / Monat",
+          "note": "Bis zu 2.000 ungenutzte GC übertragbar"
         },
         {
-          "value": "Bis zu 10 Nutzer",
-          "note": "Max. 4 Admins"
+          "value": "5 Teammitglieder"
         },
         {
           "value": "Self-Service"
@@ -123,11 +124,12 @@ export const pricing: Localized<typeof source> = {
       "ctaNote": "30 Tage kostenlos testen · Keine Kreditkarte nötig",
       "specs": [
         {
-          "value": "Unbegrenzt"
+          "value": "Unbegrenzt",
+          "note": "Marken und Kundenunternehmen"
         },
         {
-          "value": "5.000 / Monat",
-          "note": "Jederzeit aufstockbar"
+          "value": "50.000 / Monat",
+          "note": "Bis zu 10.000 ungenutzte GC übertragbar"
         },
         {
           "value": "Unbegrenzt"
@@ -142,6 +144,7 @@ export const pricing: Localized<typeof source> = {
       },
       "inheritance": "Alles aus Agency, plus",
       "includes": [
+        "Sales inklusive",
         "Persönlicher Account-Manager",
         "Ad-Management: Anzeigen erstellt, gestartet und optimiert",
         "Performance-Reports für jeden Account",

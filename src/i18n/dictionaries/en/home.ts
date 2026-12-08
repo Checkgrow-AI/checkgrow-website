@@ -7,10 +7,12 @@
 export const home = {
   hero: {
     label: "AI Native Growth Marketing",
+    /* the hero heading (replaces the rotating title) */
+    heading: "Your growth team that never forgets.",
     /* the rotating word sits between `before` and `after` */
     title: { before: "The go-to-market engine that learns your", after: "." },
     rotatingWords: ["product", "buyers", "market", "channels"],
-    body: "Growth shouldn't depend on who's in the room. Checkgrow keeps everything your company knows in one growth operating system: learning, improving, and working for every team. It turns knowledge into customers and recognition.",
+    body: "Growth shouldn't depend on who's in the room. Checkgrow keeps everything your company knows in one single operating system: learning, improving, and working for every team. It turns knowledge into customers and recognition.",
     chat: {
       label: "AI Assistant",
       model: "Model:",
@@ -23,6 +25,20 @@ export const home = {
         "Let's comment on a few LinkedIn posts.",
         "What are the latest trends for us this week?",
       ],
+      /* the assistant's reasoning under each prompt, same order */
+      reasoning: [
+        "Comparing your Meta Ads results…",
+        "Reading analytics data…",
+        "Checking sign-up events…",
+        "Scanning your competitors' ad library…",
+        "Finding relevant LinkedIn posts…",
+        "Reading this week's market trends…",
+      ],
+    },
+    /* the two phrases in the light space after the hero */
+    welcome: {
+      title: "Welcome to Checkgrow",
+      line: "AI that knows your product, brand and market before you type a word.",
     },
     onboarding: {
       title: "Start onboarding your brand.",
@@ -120,6 +136,9 @@ export const home = {
     noLockIns: "no lock-ins",
   },
   platformFilm: {
+    /* the heading over the film (light panel) */
+    title: "Not just AI agents. A full AI operating system for SMEs.",
+    body: "Strategy, content, campaigns, sales and reporting, run from one system that knows your business.",
     chaptersLabel: "Film chapters",
     /* same order as the chapter timestamps in PlatformFilm */
     chapters: ["Knowledge", "Marketing", "Insights", "Sales", "AI Chat"],
@@ -162,6 +181,24 @@ export const home = {
         state: "Stale by Monday",
         bullets: ["Research done once, then forgotten", "No live view of rivals' ads", "Insights never reach campaigns", "Gut feel instead of signals"],
       },
+    },
+  },
+  /* the platform's verticals (VerticalsGrid), keyed by id */
+  verticals: {
+    body: "Every part of your growth operation in one platform, all reading from the same company brain.",
+    items: {
+      integrations: { title: "Integrations", description: "Connect every channel and tool once, or plug Checkgrow into your own stack with the Checkgrow MCP." },
+      projects: { title: "Project management", description: "Run cross-team tasks between people and AI agents in one place." },
+      calendar: { title: "Calendar", description: "Every automated post, campaign and launch on one shared calendar." },
+      campaigns: { title: "Campaigns", description: "Manage Meta, Google Ads and LinkedIn advertising with AI." },
+      social: { title: "Social media", description: "Automate posting, replies and comments, always on brand." },
+      content: { title: "Content", description: "Don't ask AI to write from scratch: get trend-led articles ready to publish." },
+      website: { title: "Website", description: "Live GEO, SEO and conversion feedback on your site." },
+      sales: { title: "Sales", description: "Let AI find your target accounts and score them." },
+      outreach: { title: "Sales outreach", description: "An AI sales brain that runs LinkedIn and email outreach in your voice." },
+      competitors: { title: "Competitors", description: "Live monitoring of competitor changes, active ads and launches." },
+      insights: { title: "Insights", description: "All your data and KPIs in one place, already analysed." },
+      chat: { title: "AI chat", description: "Chat with Claude, GPT, Gemini, Perplexity or Qwen, with your company's context." },
     },
   },
   shift: {
@@ -262,6 +299,9 @@ export const home = {
       slack: "Updates and approvals where the team talks",
       supabase: "Product and customer data, queried live",
       webhook: "Push leads and events to any system",
+      x: "Schedule posts on X from Calendar",
+      hubspot: "Two-way lead sync with HubSpot contacts",
+      leadconnector: "Two-way lead sync with HighLevel contacts",
     },
     research: "Plus a research layer across Google News, Perplexity and Gemini, and your choice of OpenAI, Gemini or Claude for every AI job.",
   },

@@ -48,7 +48,7 @@ export const pricing: Localized<typeof source> = {
     business: {
       name: "Business",
       audience: "Pour une seule marque",
-      description: "La plateforme complète pour une marque et une équipe de 5 utilisateurs maximum.",
+      description: "La plateforme complète pour une marque et une équipe de 3 membres maximum.",
       cta: "Commencer gratuitement",
       ctaNote: "Essai gratuit de 30 jours · Sans carte bancaire",
       specs: [
@@ -57,11 +57,10 @@ export const pricing: Localized<typeof source> = {
         },
         {
           value: "5 000 / mois",
-          note: "Recharge à tout moment",
+          note: "Jusqu’à 1 000 GC inutilisés reportés",
         },
         {
-          value: "Jusqu’à 5 utilisateurs",
-          note: "2 admins maximum",
+          value: "3 membres d’équipe",
         },
         {
           value: "En autonomie",
@@ -74,10 +73,12 @@ export const pricing: Localized<typeof source> = {
       inheritance: "La plateforme complète",
       includes: [
         "Cerveau de l’entreprise dans le Centre de connaissances",
-        "Suites Marketing et Ventes",
+        "Suite Marketing",
         "Creative Studio et Assistant IA",
         "Insights, tunnel de conversion et reporting intelligent",
         "GA4, Meta, Google Ads et LinkedIn",
+        "Entreprises et Leads",
+        "Module Ventes en option : +149 € par mois",
       ],
     },
     agency: {
@@ -89,14 +90,14 @@ export const pricing: Localized<typeof source> = {
       specs: [
         {
           value: "Illimitées",
+          note: "Marques et entreprises clientes",
         },
         {
-          value: "5 000 / mois",
-          note: "Pot commun · recharge à tout moment",
+          value: "10 000 / mois",
+          note: "Jusqu’à 2 000 GC inutilisés reportés",
         },
         {
-          value: "Jusqu’à 10 utilisateurs",
-          note: "4 admins maximum",
+          value: "5 membres d’équipe",
         },
         {
           value: "En autonomie",
@@ -124,10 +125,11 @@ export const pricing: Localized<typeof source> = {
       specs: [
         {
           value: "Illimitées",
+          note: "Marques et entreprises clientes",
         },
         {
-          value: "5 000 / mois",
-          note: "Recharge à tout moment",
+          value: "50 000 / mois",
+          note: "Jusqu’à 10 000 GC inutilisés reportés",
         },
         {
           value: "Illimités",
@@ -142,6 +144,7 @@ export const pricing: Localized<typeof source> = {
       },
       inheritance: "Tout Agency, plus",
       includes: [
+        "Module Ventes inclus",
         "Account manager dédié",
         "Gestion des publicités : création, lancement et optimisation",
         "Rapports de performance pour chaque compte",

@@ -49,7 +49,7 @@ export const pricing = {
     "business": {
       "name": "Business",
       "audience": "For a single brand",
-      "description": "The complete platform for a single brand and a team of up to 5 users.",
+      "description": "The complete platform for a single brand and a team of up to 3 members.",
       "cta": "Start for free",
       "ctaNote": "30-day free trial · No credit card needed",
       "specs": [
@@ -58,11 +58,10 @@ export const pricing = {
         },
         {
           "value": "5,000 / month",
-          "note": "Top up anytime"
+          "note": "Up to 1,000 unused GC carried over"
         },
         {
-          "value": "Up to 5 users",
-          "note": "Max. 2 admins"
+          "value": "3 team members"
         },
         {
           "value": "Self-serve"
@@ -75,10 +74,12 @@ export const pricing = {
       "inheritance": "The full platform",
       "includes": [
         "Company brain in the Knowledge Center",
-        "Marketing and Sales suites",
+        "Marketing suite",
         "Creative Studio and AI Assistant",
         "Insights, funnel and smart reporting",
-        "GA4, Meta, Google Ads and LinkedIn"
+        "GA4, Meta, Google Ads and LinkedIn",
+        "Companies and Leads",
+        "Sales add-on: +€149 a month"
       ]
     },
     "agency": {
@@ -89,15 +90,15 @@ export const pricing = {
       "ctaNote": "30-day free trial · No credit card needed",
       "specs": [
         {
-          "value": "Unlimited"
+          "value": "Unlimited",
+          "note": "Brands and client companies"
         },
         {
-          "value": "5,000 / month",
-          "note": "Shared pool · top up anytime"
+          "value": "10,000 / month",
+          "note": "Up to 2,000 unused GC carried over"
         },
         {
-          "value": "Up to 10 users",
-          "note": "Max. 4 admins"
+          "value": "5 team members"
         },
         {
           "value": "Self-serve"
@@ -124,11 +125,12 @@ export const pricing = {
       "ctaNote": "30-day free trial · No credit card needed",
       "specs": [
         {
-          "value": "Unlimited"
+          "value": "Unlimited",
+          "note": "Brands and client companies"
         },
         {
-          "value": "5,000 / month",
-          "note": "Top up anytime"
+          "value": "50,000 / month",
+          "note": "Up to 10,000 unused GC carried over"
         },
         {
           "value": "Unlimited"
@@ -143,6 +145,7 @@ export const pricing = {
       },
       "inheritance": "Everything in Agency, plus",
       "includes": [
+        "Sales included",
         "Dedicated account manager",
         "Ad management: ads created, launched and optimised",
         "Performance reports for every account",

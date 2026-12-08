@@ -1,5 +1,9 @@
 # Dark website design
 
+## Typography (8 December 2026)
+
+The founder chose variant A from the typography lab (local branch `exp/typography-lab`): **Forum** for headings and display type (its one weight, 400, tracking -0.01em) and **Outfit** for text, sub-headings and controls (text and sub-headings at 300; buttons, names and labels keep their own weights). It replaces Geist everywhere except the product mockups, which show the app in Geist. Fonts: `src/app/fonts.ts` (next/font, self-hosted, latin-ext); rules: the type block in `src/app/globals.css`. Older sections below that mention Geist describe the design before this change.
+
 The 13 September 2026 brief approves a dark version on `feat/dark-website`, using black `#000000`, charcoal `#181818` and raised charcoal `#262526`. These explicit website colours supersede the older light-canvas brand guidance for this branch.
 
 - Canvas: `#000000`; section surfaces: `#181818`; cards and floating panels: `#262526`.

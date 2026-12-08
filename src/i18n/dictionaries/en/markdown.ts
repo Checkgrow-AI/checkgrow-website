@@ -70,7 +70,7 @@ export const markdown = {
   },
   home: {
     intro:
-      "The go-to-market engine that learns your product, buyers, market and channels. Growth shouldn't depend on who's in the room. Checkgrow keeps everything your company knows in one growth operating system: learning, improving, and working for every team. It turns knowledge into customers and recognition.",
+      "The go-to-market engine that learns your product, buyers, market and channels. Growth shouldn't depend on who's in the room. Checkgrow keeps everything your company knows in one single operating system: learning, improving, and working for every team. It turns knowledge into customers and recognition.",
     positioning:
       "Positioning: AI Native Growth Marketing. Built for CMOs, enterprise marketing teams, marketing and sales operations, growth and analytics teams, and founders. Works across OpenAI, Google Gemini, Anthropic Claude and Perplexity, with no model lock-in. Rated 4.4 (Excellent) on Trustpilot from 12 reviews.",
     problemTitle: "The problem: every marketing tool starts from zero",
@@ -163,8 +163,8 @@ export const markdown = {
       "Checkgrow is an AI native growth marketing platform: a go-to-market engine that learns your product, buyers, market and channels. One company brain, structured for marketing and growth, feeds strategy, content, campaigns, sales intelligence and reporting, and every result feeds back in. Plans from {from} per month.",
     facts: [
       "Built for CMOs, enterprise marketing teams, marketing and sales operations, growth teams, agencies and founders.",
-      "Plans: Business €499/month (1 brand, up to 5 users with max. 2 admins), Agency €997/month (unlimited brands, up to 10 users with max. 4 admins), Growth €4,997/month (dedicated growth team, up to 3 ad accounts), Enterprise custom (white-label, self-hosted). Prices exclude VAT.",
-      "Integrates GA4, Google Ads, Meta Ads, Instagram, LinkedIn, Notion, n8n and webhooks; works across OpenAI, Google Gemini, Anthropic Claude and Perplexity with no model lock-in.",
+      "Plans: Business €499/month (1 brand, 3 team members, 5,000 Growth Credits a month, Sales add-on €149/month), Agency €997/month (unlimited brands and client companies, 5 team members, 10,000 Growth Credits a month, Sales add-on €149/month), Growth €4,997/month (dedicated growth team, unlimited team members, 50,000 Growth Credits a month, Sales included, up to 3 ad accounts), Enterprise custom (white-label, self-hosted). Prices exclude VAT.",
+      "Integrates GA4, Google Ads, Meta Ads, Instagram, LinkedIn, X, HubSpot, Zoho CRM, GoHighLevel, Notion, n8n and webhooks; works across OpenAI, Google Gemini, Anthropic Claude and Perplexity with no model lock-in.",
       "Customers own their data; enterprises can self-host for data sovereignty.",
       "Every link below is markdown: each page is available at its URL plus .md ({homeMd} for the homepage), or by requesting the page with Accept: text/markdown.",
     ],

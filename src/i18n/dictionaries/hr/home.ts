@@ -4,9 +4,11 @@ import type { home as source } from "../en/home";
 export const home: Localized<typeof source> = {
   hero: {
     label: "Growth marketing izvorno temeljen na UI-ju",
+    /* the hero heading (replaces the rotating title) */
+    heading: "Vaš growth tim koji nikad ne zaboravlja.",
     title: { before: "Go-to-market pokretač koji upoznaje", after: "." },
     rotatingWords: ["vaš proizvod", "vaše kupce", "vaše tržište", "vaše kanale"],
-    body: "Rast ne bi smio ovisiti o tome tko je u prostoriji. Checkgrow sve što vaša tvrtka zna drži u jednom operativnom sustavu za rast koji uči, napreduje i radi za svaki tim. Znanje pretvara u kupce i prepoznatljivost.",
+    body: "Rast ne bi smio ovisiti o tome tko je u prostoriji. Checkgrow sve što vaša tvrtka zna drži u jednom jedinom operativnom sustavu koji uči, napreduje i radi za svaki tim. Znanje pretvara u kupce i prepoznatljivost.",
     chat: {
       label: "UI asistent",
       model: "Model:",
@@ -19,6 +21,20 @@ export const home: Localized<typeof source> = {
         "Komentirajmo nekoliko objava na LinkedInu.",
         "Koji su najnoviji trendovi za nas ovaj tjedan?",
       ],
+      /* the assistant's reasoning under each prompt, same order */
+      reasoning: [
+        "Uspoređujem rezultate vaših Meta oglasa…",
+        "Čitam podatke iz analitike…",
+        "Provjeravam događaje registracije…",
+        "Pregledavam oglase vaših konkurenata…",
+        "Tražim relevantne objave na LinkedInu…",
+        "Čitam ovotjedne tržišne trendove…",
+      ],
+    },
+    /* the two phrases in the light space after the hero */
+    welcome: {
+      title: "Dobrodošli u Checkgrow",
+      line: "UI koji poznaje vaš proizvod, brend i tržište prije nego što upišete ijednu riječ.",
     },
     onboarding: {
       title: "Započnite onboarding svog brenda.",
@@ -110,6 +126,9 @@ export const home: Localized<typeof source> = {
     noLockIns: "bez vezivanja",
   },
   platformFilm: {
+    /* the heading over the film (light panel) */
+    title: "Ne samo UI agenti. Cjelovit UI operativni sustav za male i srednje tvrtke.",
+    body: "Strategiju, sadržaj, kampanje, prodaju i izvještavanje vodite iz jednog sustava koji poznaje vaše poslovanje.",
     chaptersLabel: "Poglavlja filma",
     chapters: ["Znanje", "Marketing", "Uvidi", "Prodaja", "UI chat"],
     videoLabel: "Obilazak platforme Checkgrow",
@@ -150,6 +169,24 @@ export const home: Localized<typeof source> = {
         state: "Zastarjela do ponedjeljka",
         bullets: ["Istraženo jednom, pa zaboravljeno", "Bez pregleda oglasa konkurenata uživo", "Uvidi nikad ne stignu do kampanja", "Osjećaj umjesto signala"],
       },
+    },
+  },
+  /* the platform's verticals (VerticalsGrid), keyed by id */
+  verticals: {
+    body: "Svaki dio vašeg rasta na jednoj platformi, a sve crpi iz istog mozga tvrtke.",
+    items: {
+      integrations: { title: "Integracije", description: "Povežite sve kanale i alate jednom ili uključite Checkgrow u vlastiti skup alata uz Checkgrow MCP." },
+      projects: { title: "Upravljanje projektima", description: "Vodite zadatke svih timova, raspodijeljene između ljudi i UI agenata, na jednom mjestu." },
+      calendar: { title: "Kalendar", description: "Sve automatizirane objave, kampanje i lansiranja u jednom zajedničkom kalendaru." },
+      campaigns: { title: "Kampanje", description: "Upravljajte oglašavanjem na Meti, Google Adsu i LinkedInu uz pomoć UI-ja." },
+      social: { title: "Društvene mreže", description: "Automatizirajte objave, odgovore i komentare, uvijek u duhu brenda." },
+      content: { title: "Sadržaj", description: "Ne tražite od UI-ja da piše od nule: dobijte članke temeljene na trendovima, spremne za objavu." },
+      website: { title: "Web stranica", description: "Povratne informacije uživo o GEO-u, SEO-u i konverzijama vaše stranice." },
+      sales: { title: "Prodaja", description: "Neka UI pronađe vaše ciljne tvrtke i ocijeni ih." },
+      outreach: { title: "Prospekcija", description: "Prodajni UI mozak koji vašim glasom vodi prospekciju putem LinkedIna i e-pošte." },
+      competitors: { title: "Konkurenti", description: "Praćenje promjena, aktivnih oglasa i lansiranja konkurenata uživo." },
+      insights: { title: "Uvidi", description: "Svi vaši podaci i KPI-jevi na jednom mjestu, već analizirani." },
+      chat: { title: "UI chat", description: "Razgovarajte s Claudeom, GPT-om, Geminijem, Perplexityjem ili Qwenom, uz kontekst svoje tvrtke." },
     },
   },
   shift: {
@@ -244,6 +281,9 @@ export const home: Localized<typeof source> = {
       slack: "Novosti i odobrenja ondje gdje tim razgovara",
       supabase: "Podaci o proizvodu i kupcima, dohvaćeni uživo",
       webhook: "Šaljite leadove i događaje u bilo koji sustav",
+      x: "Zakažite objave na X-u iz Kalendara",
+      hubspot: "Dvosmjerna sinkronizacija leadova s HubSpot kontaktima",
+      leadconnector: "Dvosmjerna sinkronizacija leadova s HighLevel kontaktima",
     },
     research: "Uz to i istraživački sloj preko Google Newsa, Perplexityja i Geminija te vaš izbor OpenAI-ja, Geminija ili Claudea za svaki UI zadatak.",
   },

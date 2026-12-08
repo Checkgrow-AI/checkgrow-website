@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { GeistSans } from "geist/font/sans";
+import { forum, outfit } from "@/app/fonts";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Nav } from "@/components/Nav";
@@ -26,7 +27,7 @@ export default async function GlobalNotFound() {
   const lang = localeFromSegment((await headers()).get("x-cg-lang") ?? "") ?? defaultLocale;
   const dict = getDictionary(lang);
   return (
-    <html lang={localeInfo[lang].tag} className={GeistSans.variable}>
+    <html lang={localeInfo[lang].tag} className={`${forum.variable} ${outfit.variable} ${GeistSans.variable}`}>
       <head>
         <SiteHeadScripts />
       </head>

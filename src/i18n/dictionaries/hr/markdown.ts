@@ -69,7 +69,7 @@ export const markdown: Localized<typeof source> = {
   },
   home: {
     intro:
-      "Go-to-market pokretač koji upoznaje vaš proizvod, kupce, tržište i kanale. Rast ne bi smio ovisiti o tome tko je u prostoriji. Checkgrow sve što vaša tvrtka zna drži u jednom operativnom sustavu za rast koji uči, napreduje i radi za svaki tim. Znanje pretvara u kupce i prepoznatljivost.",
+      "Go-to-market pokretač koji upoznaje vaš proizvod, kupce, tržište i kanale. Rast ne bi smio ovisiti o tome tko je u prostoriji. Checkgrow sve što vaša tvrtka zna drži u jednom jedinom operativnom sustavu koji uči, napreduje i radi za svaki tim. Znanje pretvara u kupce i prepoznatljivost.",
     positioning:
       "Pozicioniranje: growth marketing izvorno temeljen na UI-ju. Stvoren za CMO-e, enterprise marketinške timove, marketinške i prodajne operacije, growth i analitičke timove te osnivače. Radi s modelima OpenAI, Google Gemini, Anthropic Claude i Perplexity, bez vezivanja uz model. Ocjena 4,4 (Odlično) na Trustpilotu na temelju 12 recenzija.",
     problemTitle: "Problem: svaki marketinški alat kreće od nule",
@@ -162,8 +162,8 @@ export const markdown: Localized<typeof source> = {
       "Checkgrow je growth marketing platforma izvorno temeljena na UI-ju: go-to-market pokretač koji upoznaje vaš proizvod, kupce, tržište i kanale. Jedan mozak tvrtke, strukturiran za marketing i rast, hrani strategiju, sadržaj, kampanje, prodajne uvide i izvještavanje, a svaki se rezultat vraća u njega. Paketi od {from} mjesečno.",
     facts: [
       "Namijenjen CMO-ima, enterprise marketinškim timovima, marketinškim i prodajnim operacijama, growth timovima, agencijama i osnivačima.",
-      "Paketi: Business 499 €/mj. (1 brend, do 5 korisnika, od toga najviše 2 administratora), Agency 997 €/mj. (neograničen broj brendova, do 10 korisnika, od toga najviše 4 administratora), Growth 4.997 €/mj. (posvećeni growth tim, do 3 oglasna računa), Enterprise po dogovoru (white-label, vlastiti hosting). Cijene su bez PDV-a.",
-      "Integrira GA4, Google Ads, Meta Ads, Instagram, LinkedIn, Notion, n8n i webhookove; radi s modelima OpenAI, Google Gemini, Anthropic Claude i Perplexity, bez vezivanja uz model.",
+      "Paketi: Business 499 €/mj. (1 brend, 3 člana tima, 5.000 Growth Credits mjesečno, prodajni modul kao dodatak 149 €/mj.), Agency 997 €/mj. (neograničen broj brendova i tvrtki klijenata, 5 članova tima, 10.000 Growth Credits mjesečno, prodajni modul kao dodatak 149 €/mj.), Growth 4.997 €/mj. (posvećeni growth tim, neograničen broj članova tima, 50.000 Growth Credits mjesečno, prodajni modul uključen, do 3 oglasna računa), Enterprise po dogovoru (white-label, vlastiti hosting). Cijene su bez PDV-a.",
+      "Integrira GA4, Google Ads, Meta Ads, Instagram, LinkedIn, X, HubSpot, Zoho CRM, GoHighLevel, Notion, n8n i webhookove; radi s modelima OpenAI, Google Gemini, Anthropic Claude i Perplexity, bez vezivanja uz model.",
       "Korisnici su vlasnici svojih podataka; velike tvrtke mogu Checkgrow hostati same radi suvereniteta nad podacima.",
       "Svaka poveznica u nastavku vodi na markdown: svaka je stranica dostupna na svom URL-u s nastavkom .md ({homeMd} za početnu stranicu) ili zahtjevom stranice uz Accept: text/markdown.",
     ],

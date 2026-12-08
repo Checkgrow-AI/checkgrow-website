@@ -97,7 +97,7 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "which-platforms-does-checkgrow-connect-to",
           "q": "Mit welchen Plattformen verbindet sich Checkgrow?",
-          "a": "Google Analytics 4, Google Ads, Meta Ads, Instagram und LinkedIn für Kanäle und Messung; Google Drive, SharePoint und OneDrive, Confluence und Notion für Unternehmenswissen; HubSpot, Zoho CRM und GoHighLevel für den Import von Sales-Zielen; sowie n8n und Webhooks für Automatisierung und Lead-Übergabe. Checkgrow MCP verbindet Claude, ChatGPT und andere KI-Apps."
+          "a": "Google Analytics 4, Google Ads, Meta Ads, Instagram, LinkedIn und X für Kanäle und Messung; Google Drive, SharePoint und OneDrive, Confluence und Notion für Unternehmenswissen; HubSpot, Zoho CRM und GoHighLevel (LeadConnector) für die Lead-Synchronisierung in beide Richtungen und den Import von Sales-Zielen; sowie n8n und Webhooks für Automatisierung und Lead-Übergabe. Checkgrow MCP verbindet Claude, ChatGPT und andere KI-Apps."
         },
         {
           "anchor": "which-ai-models-does-checkgrow-use",
@@ -156,7 +156,7 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "which-plan-is-right-for-my-team",
           "q": "Welcher Plan passt zu meinem Team?",
-          "a": "Business: Die komplette Plattform für eine Marke und ein Team von bis zu 5 Nutzern. Agency: Jede Marke und jeder Kunde im eigenen Workspace, mit unserem Team an Ihrer Seite. Growth: Unsere Spezialisten übernehmen Anzeigen, Reports und Follow-up – Seite an Seite mit Ihrem Team. Enterprise: Ihre Growth-Plattform, auf Ihrer Infrastruktur, unter Ihrer Marke."
+          "a": "Business: Die komplette Plattform für eine Marke und ein Team von bis zu 3 Personen. Agency: Jede Marke und jeder Kunde im eigenen Workspace, mit unserem Team an Ihrer Seite. Growth: Unsere Spezialisten übernehmen Anzeigen, Reports und Follow-up – Seite an Seite mit Ihrem Team. Enterprise: Ihre Growth-Plattform, auf Ihrer Infrastruktur, unter Ihrer Marke."
         },
         {
           "anchor": "what-is-the-difference-between-the-business-and-agency-plans",
@@ -166,7 +166,7 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "what-does-the-growth-plan-include",
           "q": "Was ist im Growth-Plan enthalten?",
-          "a": "Alles aus Agency, plus: persönlicher Account-Manager; Ad-Management: Anzeigen erstellt, gestartet und optimiert; Performance-Reports für jeden Account; Customer Success für alle Ihre Accounts. Ihr Team umfasst Account-Management, Ad-Management, Creative-Produktion und Customer Success. Betreute Accounts: bis zu 3. Weitere Accounts werden separat abgerechnet."
+          "a": "Alles aus Agency, plus: Sales inklusive; persönlicher Account-Manager; Ad-Management: Anzeigen erstellt, gestartet und optimiert; Performance-Reports für jeden Account; Customer Success für alle Ihre Accounts. Ihr Team umfasst Account-Management, Ad-Management, Creative-Produktion und Customer Success. Betreute Accounts: bis zu 3. Weitere Accounts werden separat abgerechnet."
         },
         {
           "anchor": "what-does-the-enterprise-plan-include",
@@ -176,12 +176,12 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "what-are-growth-credits",
           "q": "Was sind Growth Credits?",
-          "a": "Growth Credits sind das Kontingent für die KI-Arbeit, die Sie in Checkgrow ausführen. Business: 5.000 / Monat (jederzeit aufstockbar). Agency: 5.000 / Monat (gemeinsamer Pool · jederzeit aufstockbar). Growth: 5.000 / Monat (jederzeit aufstockbar). Enterprise: individuell. Sie können in jedem Plan jederzeit aufstocken. Die Volumen für Enterprise werden in Ihrem Vertrag festgelegt."
+          "a": "Growth Credits sind das Kontingent für die KI-Arbeit, die Sie in Checkgrow ausführen. Business: 5.000 / Monat, und bis zu 1.000 ungenutzte Credits nehmen Sie in den nächsten Monat mit. Agency: 10.000 / Monat, davon bis zu 2.000 übertragbar. Growth: 50.000 / Monat, davon bis zu 10.000 übertragbar. Enterprise: individuell. Sie können in jedem Plan jederzeit aufstocken. Die Volumen für Enterprise werden in Ihrem Vertrag festgelegt."
         },
         {
           "anchor": "how-many-people-can-use-checkgrow",
           "q": "Wie viele Personen können Checkgrow nutzen?",
-          "a": "Business: bis zu 5 Nutzer, davon maximal 2 Admins. Agency: bis zu 10 Nutzer, davon maximal 4 Admins. Growth: unbegrenzt viele Team-Plätze. Enterprise: unbegrenzt viele Team-Plätze. Holen Sie Marketing, Vertrieb und Geschäftsführung in dasselbe System."
+          "a": "Business: 3 Teammitglieder. Agency: 5 Teammitglieder. Growth: unbegrenzt viele Teammitglieder. Enterprise: unbegrenzt viele Team-Plätze. Holen Sie Marketing, Vertrieb und Geschäftsführung in dasselbe System."
         },
         {
           "anchor": "how-does-annual-billing-work",

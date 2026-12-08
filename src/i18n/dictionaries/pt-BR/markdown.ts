@@ -69,7 +69,7 @@ export const markdown: Localized<typeof source> = {
   },
   home: {
     intro:
-      "O motor de go-to-market que aprende seu produto, seus compradores, seu mercado e seus canais. Crescer não pode depender de quem está na sala. A Checkgrow reúne tudo o que sua empresa sabe em um só sistema operacional de growth, que aprende, melhora e trabalha para cada equipe. Ela transforma conhecimento em clientes e reconhecimento.",
+      "O motor de go-to-market que aprende seu produto, seus compradores, seu mercado e seus canais. Crescer não pode depender de quem está na sala. A Checkgrow reúne tudo o que sua empresa sabe em um único sistema operacional, que aprende, melhora e trabalha para cada equipe. Ela transforma conhecimento em clientes e reconhecimento.",
     positioning:
       "Posicionamento: growth marketing nativo em IA. Feito para CMOs, equipes de marketing enterprise, operações de marketing e vendas, equipes de growth e analytics, e founders. Funciona com OpenAI, Google Gemini, Anthropic Claude e Perplexity, sem ficar preso a um modelo. Nota 4,4 (Excelente) no Trustpilot, com 12 avaliações.",
     problemTitle: "O problema: toda ferramenta de marketing começa do zero",
@@ -162,8 +162,8 @@ export const markdown: Localized<typeof source> = {
       "A Checkgrow é uma plataforma de growth marketing nativa em IA: um motor de go-to-market que aprende seu produto, seus compradores, seu mercado e seus canais. Um só cérebro da empresa, estruturado para marketing e growth, alimenta estratégia, conteúdo, campanhas, inteligência de vendas e relatórios, e cada resultado volta para ele. Planos a partir de {from} por mês.",
     facts: [
       "Feita para CMOs, equipes de marketing enterprise, operações de marketing e vendas, equipes de growth, agências e founders.",
-      "Planos: Business € 499/mês (1 marca, até 5 usuários com no máximo 2 admins), Agency € 997/mês (marcas ilimitadas, até 10 usuários com no máximo 4 admins), Growth € 4.997/mês (time de growth dedicado, até 3 contas de anúncios), Enterprise sob consulta (white-label, self-hosted). Preços sem IVA.",
-      "Integra GA4, Google Ads, Meta Ads, Instagram, LinkedIn, Notion, n8n e webhooks; funciona com OpenAI, Google Gemini, Anthropic Claude e Perplexity, sem ficar preso a um modelo.",
+      "Planos: Business € 499/mês (1 marca, 3 membros da equipe, 5.000 Growth Credits por mês, add-on de Vendas por € 149/mês), Agency € 997/mês (marcas e empresas clientes ilimitadas, 5 membros da equipe, 10.000 Growth Credits por mês, add-on de Vendas por € 149/mês), Growth € 4.997/mês (time de growth dedicado, membros ilimitados, 50.000 Growth Credits por mês, suíte de Vendas incluída, até 3 contas de anúncios), Enterprise sob consulta (white-label, self-hosted). Preços sem IVA.",
+      "Integra GA4, Google Ads, Meta Ads, Instagram, LinkedIn, X, HubSpot, Zoho CRM, GoHighLevel, Notion, n8n e webhooks; funciona com OpenAI, Google Gemini, Anthropic Claude e Perplexity, sem ficar preso a um modelo.",
       "Os dados pertencem aos clientes; grandes empresas podem hospedar a plataforma por conta própria para garantir a soberania de dados.",
       "Todos os links abaixo levam a versões em markdown: cada página está disponível na sua URL com .md no final ({homeMd} para a página inicial) ou ao solicitar a página com Accept: text/markdown.",
     ],

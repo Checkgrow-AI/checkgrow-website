@@ -5,7 +5,7 @@
 Checkgrow marketing website (waitlist launch page). Built and maintained under `>>website-builder` rules.
 
 - **Dev URL:** http://localhost:8030 (`pnpm dev`; port registered in `../.ports.json` — user-specified 8030, an approved exception to the 8100–8999 range)
-- **Design system:** bound to the Checkgrow Brand Pack at `~/developing-ai/Projects/brand/checkgrow` (tokens mapped in `src/app/globals.css`; never invent colours, type or icons — the pack wins). Docs in Obsidian: `Knowledge Projects/Projects/website-developer/checkgrow-site/`.
+- **Design system:** bound to the Checkgrow Brand Pack at `~/developing-ai/Projects/brand/checkgrow` (tokens mapped in `src/app/globals.css`; never invent colours, type or icons — the pack wins). Exception, decided by the founder on 2026-12-08: the website type is Forum (headings) + Outfit 300 (text), see `docs/dark-design.md` → Typography; the Brand Pack still lists Geist until it is updated. Docs in Obsidian: `Knowledge Projects/Projects/website-developer/checkgrow-site/`.
 - **Stack:** Next.js App Router + TypeScript + Tailwind v4 + motion (motion.dev), pnpm.
 - **Primary conversion:** Join the waitlist (form posts to `/api/waitlist`, stored in `.data/waitlist.jsonl` locally — swap for a real store before production).
 - **Feature stories:** the homepage "In practice" section and `/features` play three-step animated feature screens from `src/lib/features.ts` (copy in `src/i18n/dictionaries/<lang>/features.ts`) + generated `src/lib/featureScreens.ts` (see `docs/features.md`). `public/mockups/dashboard.svg` remains only for `HeroV1`.

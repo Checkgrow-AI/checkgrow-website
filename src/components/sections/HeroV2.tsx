@@ -23,12 +23,11 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { HERO_SCROLL_SCREENS, heroStoryProgress, platformLocalProgress, platformWordFrame, platformDetailFrame, platformIconOpacity } from "@/lib/heroTimeline";
+import { HERO_SCROLL_SCREENS, heroOutroProgress, heroStoryProgress, platformLocalProgress, platformWordFrame, platformDetailFrame, platformIconOpacity } from "@/lib/heroTimeline";
 import { createPlatformConstellation } from "@/lib/platformConstellation";
 import { useStableVh } from "@/lib/useStableVh";
 import { createTeamOrbit, teamOrbitPoint, teamPortraitScale } from "@/lib/teamOrbit";
 import { Trustpilot } from "@/components/Trustpilot";
-import { RotatingWord } from "@/components/RotatingWord";
 import { CheckLoader } from "@/components/CheckLoader";
 import { useT } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
@@ -244,10 +243,17 @@ function HeroChat() {
   const prompts = copy.prompts;
   const [text, setText] = useState("");
   const [model, setModel] = useState(0);
+  /* the prompt on screen, and whether it is fully typed (its reasoning
+     line then shows underneath) */
+  const [step, setStep] = useState(0);
+  const [thinking, setThinking] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const raf = requestAnimationFrame(() => setText(prompts[0]));
+      const raf = requestAnimationFrame(() => {
+        setText(prompts[0]);
+        setThinking(true);
+      });
       return () => cancelAnimationFrame(raf);
     }
     let prompt = 0;
@@ -260,13 +266,16 @@ function HeroChat() {
         setText(full.slice(0, chars));
         timer = setTimeout(tick, 42);
       } else {
+        setThinking(true);
         timer = setTimeout(() => {
           prompt = (prompt + 1) % prompts.length;
           chars = 0;
+          setThinking(false);
           setText("");
+          setStep(prompt);
           setModel(prompt % CHAT_MODELS.length);
           timer = setTimeout(tick, 260);
-        }, 1600);
+        }, 2200);
       }
     };
     timer = setTimeout(tick, 700);
@@ -276,12 +285,18 @@ function HeroChat() {
   return (
     <div className="rounded-card bg-raised/95 p-4 shadow-raised ring-1 ring-line backdrop-blur-sm">
       <div className="flex items-start gap-3">
-        <CheckLoader dotColor="var(--color-foreground)" className="mt-0.5 shrink-0" />
+        <CheckLoader size="sm" dotColor="var(--color-foreground)" className="mt-0.5 shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="text-label text-muted">{copy.label}</p>
           <p className="mt-1.5 min-h-6 text-[15px] font-medium leading-snug">
             {text}
             <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse rounded bg-accent align-middle" />
+          </p>
+          {/* what the assistant does with the prompt, once it is typed */}
+          <p
+            className={`hero-chat-reasoning mt-1 min-h-4 text-[11px] leading-4 tracking-[0.01em] text-muted transition-opacity duration-300 ${thinking ? "opacity-100" : "opacity-0"}`}
+          >
+            {copy.reasoning[step] ?? ""}
           </p>
         </div>
       </div>
@@ -365,6 +380,7 @@ export function HeroV2() {
   const introCopyRef = useRef<HTMLDivElement>(null);
   const teamCopyRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const glRef = useRef<HTMLCanvasElement>(null);
   const typedRef = useRef<HTMLSpanElement>(null);
   const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const ctxPhraseRef = useRef<HTMLDivElement>(null);
@@ -456,6 +472,173 @@ export function HeroV2() {
       spd: 0.5 + Math.random() * 0.8,
       c: tint(true),
     }));
+    /* the outro (light-sections test): the ring converges into one point
+       of light, crisp points take the screen over from it, and they grow
+       into the light page. No blur anywhere: every mark is a sharp dot. */
+    const LIGHT = "243,243,241"; // the light sections' canvas, #F3F3F1
+    /* the takeover, on the GPU: generations of crisp light particles.
+       Generation 0 flies out of the core to a coarse grid over the whole
+       screen. Every later generation is a finer grid: part of it keeps
+       streaming out of the core, the rest hops out of its parent (the
+       nearest point one level coarser). Arrivals follow the distance from
+       the core, so the light thickens outward like a wave instead of
+       everywhere at once. The finest generation then swells just enough
+       to close the screen. The canvas also reaches up behind the header
+       (glBand), so no dark strip is left above the stage. */
+    const glCanvas = glRef.current;
+    const gl = glCanvas ? glCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false }) : null;
+    let glCount = 0;
+    let glCover = 6;
+    let glDraw: ((q: number) => void) | null = null;
+    let glBand = 0;
+    let glCore = [0, 0, 1];
+    if (gl && glCanvas) {
+      const compile = (type: number, src: string) => {
+        const sh = gl.createShader(type)!;
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return sh;
+      };
+      const prog = gl.createProgram()!;
+      // i18n-allow: GLSL shader source, not copy
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, `
+        attribute vec2 aStart; attribute vec2 aTarget; attribute vec3 aTime;
+        uniform vec2 uRes; uniform float uQ; uniform float uCover; uniform float uDpr; uniform float uOffY;
+        uniform vec2 uCore; uniform float uFar;
+        varying float vA; varying float vPx;
+        void main() {
+          float k = clamp((uQ - aTime.x) / aTime.y, 0.0, 1.0);
+          float e = 1.0 - pow(1.0 - k, 3.0);
+          vec2 p = mix(aStart, aTarget, e);
+          vec2 c = (p + vec2(0.0, uOffY)) / uRes * 2.0 - 1.0;
+          gl_Position = vec4(c.x, -c.y, 0.0, 1.0);
+          /* the closing swell leans centre-first, with a per-dot jitter so it
+             never reads as one growing circle */
+          float reach = clamp(length(aTarget - uCore) / uFar, 0.0, 1.0);
+          float jitter = fract(sin(dot(aTarget, vec2(12.9898, 78.233))) * 43758.5453);
+          float cover = smoothstep(0.82 + 0.07 * reach + 0.03 * jitter, 0.95 + 0.025 * reach, uQ);
+          float r = aTime.z * (0.55 + 0.45 * k) + uCover * cover;
+          vPx = max(1.0, r * 2.0 * uDpr + 1.0);
+          gl_PointSize = vPx;
+          vA = k > 0.0 ? 0.4 + 0.6 * k : 0.0;
+        }`));
+      // i18n-allow: GLSL shader source, not copy
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        uniform vec3 uColor; varying float vA; varying float vPx;
+        void main() {
+          if (vA <= 0.0) discard;
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          float a = (1.0 - smoothstep(1.0 - 2.0 / vPx, 1.0, d)) * vA;
+          if (a <= 0.0) discard;
+          gl_FragColor = vec4(uColor * a, a);
+        }`));
+      gl.linkProgram(prog);
+      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        const buf = gl.createBuffer();
+        const loc = (n: string) => gl.getAttribLocation(prog, n);
+        const uni = (n: string) => gl.getUniformLocation(prog, n);
+        const [lr, lg, lb] = LIGHT.split(",").map((v) => Number(v) / 255);
+        glDraw = (q: number) => {
+          gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          if (q <= 0 || !glCount) return;
+          gl.useProgram(prog);
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          const stride = 7 * 4;
+          gl.enableVertexAttribArray(loc("aStart"));
+          gl.vertexAttribPointer(loc("aStart"), 2, gl.FLOAT, false, stride, 0);
+          gl.enableVertexAttribArray(loc("aTarget"));
+          gl.vertexAttribPointer(loc("aTarget"), 2, gl.FLOAT, false, stride, 8);
+          gl.enableVertexAttribArray(loc("aTime"));
+          gl.vertexAttribPointer(loc("aTime"), 3, gl.FLOAT, false, stride, 16);
+          gl.uniform2f(uni("uRes"), w, h + glBand);
+          gl.uniform1f(uni("uOffY"), glBand);
+          gl.uniform2f(uni("uCore"), glCore[0], glCore[1]);
+          gl.uniform1f(uni("uFar"), glCore[2]);
+          gl.uniform1f(uni("uQ"), q);
+          gl.uniform1f(uni("uCover"), glCover);
+          gl.uniform1f(uni("uDpr"), dpr);
+          gl.uniform3f(uni("uColor"), lr, lg, lb);
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          gl.drawArrays(gl.POINTS, 0, glCount);
+        };
+        /* the generations, built for the current layout */
+        (glDraw as unknown as { build: (ocx: number, ocy: number) => void }).build = (ocx: number, ocy: number) => {
+          const cells = isMobile ? [48, 24, 12, 7] : [64, 32, 16, 8];
+          /* [first arrival, spread] per generation */
+          const windows = [[0.36, 0.12], [0.44, 0.2], [0.52, 0.22], [0.6, 0.24]];
+          const durs = [0.13, 0.08, 0.075, 0.07];
+          const sizes = [1.7, 1.5, 1.3, 1.1];
+          /* share of each generation that streams out of the core */
+          const fromCore = [1, 0.8, 0.65, 0.5];
+          const top = -glBand;
+          const far = Math.hypot(Math.max(ocx, w - ocx), Math.max(ocy - top, h - ocy)) || 1;
+          glCore = [ocx, ocy, far];
+          type Pt = { x: number; y: number; born: number; dur: number };
+          const levels: Pt[][] = [];
+          const grids: Map<string, Pt>[] = [];
+          const data: number[] = [];
+          let seed = 1;
+          cells.forEach((c, li) => {
+            const pts: Pt[] = [];
+            const grid = new Map<string, Pt>();
+            for (let gy = Math.floor(top / c) - 1; gy * c < h + c; gy++) {
+              for (let gx = -1; gx * c < w + c; gx++) {
+                seed++;
+                const x = (gx + 0.5) * c + (rand01(seed * 12.9898) - 0.5) * c * 0.7;
+                const y = (gy + 0.5) * c + (rand01(seed * 78.233) - 0.5) * c * 0.7;
+                const reach = Math.min(1, Math.hypot(x - ocx, y - ocy) / far);
+                let sx = ocx + (rand01(seed * 37.7) - 0.5) * 6;
+                let sy = ocy + (rand01(seed * 93.9) - 0.5) * 6;
+                let dur = durs[li];
+                let born: number;
+                if (li === 0) {
+                  born = windows[0][0] + windows[0][1] * reach + 0.02 * rand01(seed * 5.3);
+                } else {
+                  /* when this point should land: nearer the core, sooner */
+                  const arrive = windows[li][0] + windows[li][1] * (0.85 * reach + 0.15 * rand01(seed * 5.3));
+                  if (rand01(seed * 7.7) < fromCore[li]) {
+                    /* a stream out of the core: a soft source, never a single pixel,
+                       and a longer flight for a longer way */
+                    const a = rand01(seed * 4.1) * Math.PI * 2;
+                    const r = Math.sqrt(rand01(seed * 6.3)) * far * 0.035;
+                    sx = ocx + Math.cos(a) * r;
+                    sy = ocy + Math.sin(a) * r;
+                    dur = durs[li] + 0.07 * reach;
+                    born = Math.max(windows[li][0] - 0.1, arrive - dur);
+                  } else {
+                    const pc = cells[li - 1];
+                    const parent = grids[li - 1].get(`${Math.floor(x / pc)},${Math.floor(y / pc)}`)
+                      ?? levels[li - 1][Math.floor(rand01(seed * 3.1) * levels[li - 1].length)];
+                    sx = parent.x;
+                    sy = parent.y;
+                    born = Math.max(arrive - dur, parent.born + parent.dur * 0.7);
+                  }
+                  born = Math.min(born, 0.97 - dur);
+                }
+                const pt = { x, y, born, dur };
+                pts.push(pt);
+                grid.set(`${gx},${gy}`, pt);
+                data.push(sx, sy, x, y, born, dur, sizes[li]);
+              }
+            }
+            levels.push(pts);
+            grids.push(grid);
+          });
+          glCover = cells[cells.length - 1] * 0.92;
+          glCount = data.length / 7;
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+        };
+      }
+    }
+    const buildTakeover = (ocx: number, ocy: number) => {
+      const b = glDraw as unknown as { build?: (x: number, y: number) => void } | null;
+      b?.build?.(ocx, ocy);
+    };
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = 0, h = 0, S = 0, headerClearance = 88;
     let cxA = 0, cyA = 0, cxB = 0, cyB = 0;
@@ -521,6 +704,15 @@ export function HeroV2() {
       cyB = h * 0.5;
       updateTeamOrbit();
       updatePlatformLayout();
+      if (glCanvas) {
+        glBand = staticHero ? 0 : headerClearance;
+        glCanvas.width = w * dpr;
+        glCanvas.height = (h + glBand) * dpr;
+        glCanvas.style.width = w + "px";
+        glCanvas.style.height = h + glBand + "px";
+        glCanvas.style.top = -glBand + "px";
+      }
+      if (teamOrbit) buildTakeover(teamOrbit.centerX, teamOrbit.centerY);
     };
     resize();
     window.addEventListener("resize", resize);
@@ -564,6 +756,10 @@ export function HeroV2() {
       const bounds = wrap.getBoundingClientRect();
       const rawProgress = clamp01((headerClearance - bounds.top) / Math.max(1, bounds.height - h));
       const p = staticHero ? 0 : heroStoryProgress(rawProgress);
+      /* outro phases: converge into a core · the core glows · light
+         multiplies outward · the light page settles */
+      const q = staticHero ? 0 : heroOutroProgress(rawProgress);
+      const fadeBack = 1 - ramp(q, 0.02, 0.3);
 
       /* ease the cursor towards its smoothed position */
       const hasPtr = mouse.x > -999;
@@ -617,7 +813,7 @@ export function HeroV2() {
           : am.solid
             ? 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * (0.7 + (am.ph % 1)) + am.ph))
             : 0.55 + 0.45 * Math.sin(t * 1.3 + am.ph);
-        const a = Math.min(1, am.a * tw * (isMobile && !am.solid ? 0.6 : 1) * tintBoost[am.c]);
+        const a = Math.min(1, am.a * tw * (isMobile && !am.solid ? 0.6 : 1) * tintBoost[am.c]) * fadeBack;
         ctx.globalAlpha = a;
         if (am.sharp) {
           ctx.fillStyle = palette[am.c];
@@ -638,7 +834,7 @@ export function HeroV2() {
         const blink = prefersReduced
           ? 0.8
           : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * st.spd + st.ph));
-        ctx.globalAlpha = blink;
+        ctx.globalAlpha = blink * fadeBack;
         ctx.fillStyle = palette[st.c];
         ctx.beginPath();
         ctx.arc(sx, sy, st.sz, 0, Math.PI * 2);
@@ -728,12 +924,36 @@ export function HeroV2() {
         x += pt.ox;
         y += pt.oy;
 
+        /* outro: each ring particle spirals into the core, at its own pace,
+           whitening as it arrives */
+        let whiten = 0;
+        if (q > 0 && !prefersReduced) {
+          const conv = smooth(clamp01((q - 0.04 - pt.delay * 0.12) / 0.34));
+          if (conv > 0) {
+            const ocx = teamOrbit!.centerX, ocy = teamOrbit!.centerY;
+            const dx = x - ocx, dy = y - ocy;
+            const turn = conv * 1.9 * (pt.sw1 >= 0 ? 1 : -1);
+            const shrink = 1 - conv * (0.96 - 0.05 * pt.delay);
+            const cs = Math.cos(turn), sn = Math.sin(turn);
+            x = ocx + (dx * cs - dy * sn) * shrink;
+            y = ocy + (dx * sn + dy * cs) * shrink;
+            whiten = conv;
+          }
+        }
+
         const depth = e1 < 0.5 ? persp : 1;
         const tw = prefersReduced || pt.solid
           ? 0.93 + 0.07 * Math.sin(t * 2 + pt.phase)
           : 0.78 + 0.22 * Math.sin(t * 2 + pt.phase);
-        const mobileDim = isMobile && e1 < 0.5 ? 0.35 : 1;
-        if (pt.sharp) {
+        const mobileDim = (isMobile && e1 < 0.5 ? 0.35 : 1) * (1 - ramp(q, 0.5, 0.62));
+        if (whiten > 0.02) {
+          /* converging: the particle becomes a crisp point of white light */
+          ctx.globalAlpha = Math.min(1, (0.55 + 0.45 * whiten) * mobileDim);
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(x, y, 0.8 + 0.6 * pt.delay, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pt.sharp) {
           ctx.globalAlpha = Math.min(1, pt.alpha * tw * mobileDim * tintBoost[pt.c]);
           ctx.fillStyle = palette[pt.c];
           ctx.beginPath();
@@ -746,6 +966,22 @@ export function HeroV2() {
         }
       }
       ctx.globalAlpha = 1;
+
+      /* outro: crisp points fly out of the core to every part of the
+         screen, then grow in place until they close into the light page */
+      if (q > 0) {
+        if (!prefersReduced) glDraw?.(q);
+        const settle = prefersReduced ? ramp(q, 0.15, 0.9) : ramp(q, 0.96, 0.998);
+        if (settle > 0) {
+          ctx.fillStyle = `rgba(${LIGHT},${settle})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+        /* the strip above the pinned stage (behind the header) follows */
+        wrap.style.backgroundColor = settle > 0 ? `rgba(${LIGHT},${settle})` : "";
+      } else {
+        if (wrap.style.backgroundColor) wrap.style.backgroundColor = "";
+        if (glCount) glDraw?.(0);
+      }
 
       /* scroll-scrubbed typing */
       if (typedRef.current) {
@@ -773,7 +1009,7 @@ export function HeroV2() {
         l3Ref.current.style.opacity = String(ramp(p, 0.525, 0.54) * (1 - ramp(p, 0.91, 0.925)));
       }
       if (l4Ref.current) {
-        const o = ramp(p, 0.93, 0.975);
+        const o = ramp(p, 0.93, 0.975) * (1 - ramp(q, 0, 0.14));
         l4Ref.current.style.opacity = String(o);
         l4Ref.current.style.pointerEvents = o > 0.5 ? "auto" : "none";
       }
@@ -871,9 +1107,13 @@ export function HeroV2() {
         /* Keep the full group visible before the scene finishes, even
            when more portraits are added to the ring. */
         const revealDelay = (i / Math.max(team.length - 1, 1)) * 0.03;
-        const o = ramp(p, 0.925 + revealDelay, 0.955 + revealDelay);
-        const { x, y } = teamOrbitPoint(orbit, i, t, prefersReduced);
-        const scale = teamPortraitScale(orbit, i, t, prefersReduced);
+        /* in the outro the portraits drift into the core with the ring */
+        const leave = prefersReduced ? ramp(q, 0, 0.14) : ramp(q, 0.02, 0.26);
+        const o = ramp(p, 0.925 + revealDelay, 0.955 + revealDelay) * (1 - leave);
+        const ring = teamOrbitPoint(orbit, i, t, prefersReduced);
+        const x = ring.x + (orbit.centerX - ring.x) * leave * 0.85;
+        const y = ring.y + (orbit.centerY - ring.y) * leave * 0.85;
+        const scale = teamPortraitScale(orbit, i, t, prefersReduced) * (1 - 0.5 * leave);
         el.style.opacity = String(o);
         el.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${(0.6 + 0.4 * smooth(o)) * scale})`;
       });
@@ -902,12 +1142,14 @@ export function HeroV2() {
     >
       <div
         ref={stageRef}
-        className="hero-stage overflow-hidden"
+        className="hero-stage"
         onClick={() => {
           if (pointerType.current !== "mouse" && tipState.current.i >= 0) setTip(-1);
         }}
       >
         <canvas ref={canvasRef} className="absolute inset-0" aria-hidden />
+        {/* the light takeover at the end of the story (WebGL) */}
+        <canvas ref={glRef} className="pointer-events-none absolute inset-0" aria-hidden />
 
         {/* Scene 1 · the brain and the USP */}
         <div ref={l1Ref} className="hero-intro absolute inset-0 flex items-center">
@@ -917,11 +1159,7 @@ export function HeroV2() {
                 {copy.label}
               </p>
               <h1 className="hero-intro-title text-display mt-6 text-balance">
-                {copy.title.before}{" "}
-                <span className="relative whitespace-nowrap">
-                  <RotatingWord />
-                </span>
-                {copy.title.after}
+                {copy.heading}
               </h1>
               <p className="hero-intro-body mt-7 max-w-xl text-lg leading-relaxed text-muted">
                 {copy.body}

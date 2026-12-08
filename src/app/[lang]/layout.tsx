@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
+import { forum, outfit } from "@/app/fonts";
 import "../globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import {
@@ -88,7 +89,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!lang) notFound();
   const dict = getDictionary(lang);
   return (
-    <html lang={localeInfo[lang].tag} className={GeistSans.variable}>
+    <html lang={localeInfo[lang].tag} className={`${forum.variable} ${outfit.variable} ${GeistSans.variable}`}>
       <head>
         <SiteHeadScripts />
       </head>

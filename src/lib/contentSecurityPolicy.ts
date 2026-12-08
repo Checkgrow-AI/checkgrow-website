@@ -51,6 +51,18 @@ const googleBeacons = [
   "https://pagead2.googlesyndication.com",
 ];
 
+/* GTM Preview mode (Tag Assistant): the debugger script, its badge styles,
+   icon font and images. Without them the badge renders unstyled and the
+   connection to the Tag Assistant window times out. Google-owned hosts;
+   the site's own fonts stay self-hosted. Source: the CSP guide above,
+   "Preview Mode". */
+const gtmPreview = {
+  script: ["https://tagmanager.google.com"],
+  style: ["https://www.googletagmanager.com", "https://tagmanager.google.com", "https://fonts.googleapis.com"],
+  img: ["https://ssl.gstatic.com", "https://www.gstatic.com"],
+  font: ["https://fonts.gstatic.com", "data:"],
+};
+
 const socialBeacons = [
   "https://www.facebook.com",
   "https://px.ads.linkedin.com",
@@ -69,16 +81,18 @@ export const contentSecurityPolicy = Object.entries({
     "https://googleads.g.doubleclick.net",
     "https://connect.facebook.net",
     "https://snap.licdn.com",
+    ...gtmPreview.script,
   ],
-  "style-src": ["'self'", "'unsafe-inline'"],
+  "style-src": ["'self'", "'unsafe-inline'", ...gtmPreview.style],
   "img-src": [
     "'self'", "data:", "blob:",
     "https://*.usercentrics.eu",
     "https://*.google-analytics.com",
     "https://www.googletagmanager.com",
+    ...gtmPreview.img,
     ...googleBeacons, ...socialBeacons,
   ],
-  "font-src": ["'self'", "https://*.usercentrics.eu"],
+  "font-src": ["'self'", "https://*.usercentrics.eu", ...gtmPreview.font],
   "media-src": ["'self'"],
   "connect-src": [
     "'self'",

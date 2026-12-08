@@ -39,8 +39,11 @@
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system,
+  /* Outfit for text and controls, Forum for headings (src/app/fonts.ts);
+     Geist (--font-geist-sans) only inside the product mockups */
+  --font-sans: var(--font-outfit), system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-forum), Georgia, "Times New Roman", serif;
 }
 
 :root {
@@ -85,6 +88,7 @@ body {
   background: var(--color-canvas);
   color: var(--color-foreground);
   font-family: var(--font-sans);
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -93,20 +97,30 @@ body {
 .text-display {
   font-size: clamp(2.6rem, 6.4vw, 4.5rem);
   line-height: 0.94;
-  font-weight: 600;
-  letter-spacing: -0.055em;
 }
 .text-h1 {
   font-size: clamp(2.25rem, 4.8vw, 3.5rem);
   line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.045em;
 }
 .text-h2 {
   font-size: clamp(1.75rem, 3.4vw, 2.5rem);
   line-height: 1.08;
-  font-weight: 600;
-  letter-spacing: -0.035em;
+}
+
+/* Headings in Forum (one weight, 400), sub-headings in Outfit 300, on
+   every page. Components still carry Geist-era weight and tracking
+   utilities on their headings (font-semibold, tracking-[-0.05em]…), so
+   this block wins with !important rather than editing each one; buttons,
+   names and labels keep their own Outfit weights. */
+:is(h1, h2, .text-display, .text-h1, .text-h2, .hero-platform-word, .hero-platform-centre, .hero-team-title) {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+}
+:is(h3, h4, h5) {
+  font-family: var(--font-sans) !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.005em !important;
 }
 .text-label {
   font-size: 0.75rem;
@@ -135,6 +149,10 @@ body {
   position: sticky;
   top: var(--header-clearance);
   height: calc(var(--hero-viewport) - var(--header-clearance));
+  /* clipped like overflow: hidden, except for the strip behind the header,
+     where the light takeover canvas has to paint too */
+  overflow-x: clip;
+  clip-path: inset(calc(-1 * var(--header-clearance)) 0 0 0);
 }
 
 .hero-intro {
@@ -145,6 +163,8 @@ body {
 .hero-static .hero-stage {
   position: relative;
   top: 0;
+  overflow: hidden;
+  clip-path: none;
   height: auto;
   min-height: calc(var(--hero-viewport) - var(--header-clearance));
 }
@@ -587,3 +607,70 @@ body {
 :lang(de) :is(h1, h2, h3, h4) {
   hyphens: auto;
 }
+
+/* ------------------------------------------------------------------ */
+/* Light sections (test). Inside .theme-light every colour token flips
+   to the light palette, so the sections inside render light with no
+   change to their components. Sections are separated by rounded edges:
+   the light zone after the hero ends in rounded corners over the dark
+   section below; a single light panel (.light-panel) sits inset with
+   rounded corners on the dark page. */
+.theme-light {
+  --color-canvas: #f3f3f1;
+  --color-surface: #eaeae7;
+  --color-raised: #ffffff;
+  --color-line: #dad9d5;
+  --color-control-line: #9c9aa0;
+  --color-foreground: #121212;
+  --color-muted: #55535a;
+  --color-accent: #4b57d6;
+  --shadow-soft: 0 12px 40px rgba(20, 20, 30, 0.08);
+  --shadow-raised: 0 24px 72px rgba(20, 20, 30, 0.12);
+  color-scheme: light;
+  background: var(--color-canvas);
+  color: var(--color-foreground);
+}
+/* client logos and monochrome marks are forced white on dark; dark here */
+.theme-light img[style*="invert(1)"] { filter: brightness(0) !important; }
+.theme-light img[src^="/brand/icons/"],
+.theme-light img[src="/brand-icons/openai.svg"] { filter: none; }
+
+.light-zone {
+  border-bottom-left-radius: 48px;
+  border-bottom-right-radius: 48px;
+  position: relative;
+  z-index: 1;
+}
+.light-panel {
+  margin: 24px 12px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .light-zone { border-bottom-left-radius: 64px; border-bottom-right-radius: 64px; }
+  .light-panel { margin: 32px 16px; border-radius: 40px; }
+}
+/* reduced motion: the particle stretch becomes a plain fade */
+@media (prefers-reduced-motion: reduce) {
+  .light-transition { background: linear-gradient(to bottom, #000 0%, #f3f3f1 100%); }
+}
+
+/* the assistant's reasoning line in the hero chat: a soft shimmer, as
+   in the product while it works */
+.hero-chat-reasoning {
+  background: linear-gradient(90deg, var(--color-muted) 0%, var(--color-muted) 35%, var(--color-foreground) 50%, var(--color-muted) 65%, var(--color-muted) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: reasoning-shimmer 1.8s linear infinite;
+}
+@keyframes reasoning-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-chat-reasoning { animation: none; background: none; color: var(--color-muted); }
+}
+/* the logos sit close under the welcome phrases */
+.light-welcome + section { padding-top: 0.5rem; }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { heroStoryProgress, platformLocalProgress, platformWordFrame, platformDetailFrame, platformIconOpacity, HERO_SCROLL_SCREENS, PLATFORM_START, PLATFORM_END, OPENING_SCROLL_SCREENS, PLATFORM_SCROLL_SCREENS, ENDING_SCROLL_SCREENS } from '../src/lib/heroTimeline.ts';
+import { heroStoryProgress, heroOutroProgress, STORY_SCROLL_SCREENS, OUTRO_SCROLL_SCREENS, platformLocalProgress, platformWordFrame, platformDetailFrame, platformIconOpacity, HERO_SCROLL_SCREENS, PLATFORM_START, PLATFORM_END, OPENING_SCROLL_SCREENS, PLATFORM_SCROLL_SCREENS, ENDING_SCROLL_SCREENS } from '../src/lib/heroTimeline.ts';
 
 test('the shorter story preserves the opening and final scene scroll pace', () => {
   assert.equal(heroStoryProgress(0), 0);
@@ -8,7 +8,10 @@ test('the shorter story preserves the opening and final scene scroll pace', () =
   assert.ok(Math.abs(OPENING_SCROLL_SCREENS - 7.2 * 0.39) < 1e-10);
   assert.ok(Math.abs(ENDING_SCROLL_SCREENS - 7.2 * 0.075) < 1e-10);
   assert.ok(PLATFORM_SCROLL_SCREENS < 7.2 * 0.535 * 0.42);
-  assert.ok(HERO_SCROLL_SCREENS < 5);
+  /* the story itself stays under five screens; the light outro follows it */
+  assert.ok(STORY_SCROLL_SCREENS < 5);
+  assert.ok(Math.abs(HERO_SCROLL_SCREENS - STORY_SCROLL_SCREENS - OUTRO_SCROLL_SCREENS) < 1e-10);
+  assert.ok(Math.abs(heroStoryProgress(STORY_SCROLL_SCREENS / HERO_SCROLL_SCREENS) - 1) < 1e-10);
   assert.ok(Math.abs(heroStoryProgress(OPENING_SCROLL_SCREENS / HERO_SCROLL_SCREENS) - PLATFORM_START) < 1e-10);
   assert.ok(Math.abs(heroStoryProgress((OPENING_SCROLL_SCREENS + PLATFORM_SCROLL_SCREENS) / HERO_SCROLL_SCREENS) - PLATFORM_END) < 1e-10);
   let previous = 0;
@@ -52,4 +55,19 @@ test('reverse scrolling is deterministic and nothing spills into the team', () =
   assert.equal(platformLocalProgress(-1), 0);
   assert.equal(platformLocalProgress(2), 1);
   assert.equal(platformWordFrame(platformLocalProgress(0.925), 0).opacity, 0);
+});
+
+test('the light outro starts only when the story has finished, and runs to its end', () => {
+  const storyEnd = STORY_SCROLL_SCREENS / HERO_SCROLL_SCREENS;
+  assert.equal(heroOutroProgress(0), 0);
+  assert.equal(heroOutroProgress(storyEnd - 0.01), 0);
+  assert.ok(Math.abs(heroOutroProgress(storyEnd)) < 1e-10);
+  assert.equal(heroOutroProgress(1), 1);
+  let previous = 0;
+  for (let raw = 0; raw <= 1; raw += 0.001) {
+    const next = heroOutroProgress(raw);
+    assert.ok(next >= previous);
+    previous = next;
+    if (raw > storyEnd) assert.ok(Math.abs(heroStoryProgress(raw) - 1) < 1e-10);
+  }
 });

@@ -41,14 +41,14 @@ export const pricing: Localized<typeof source> = {
   "specLabels": [
     "Marcas",
     "Growth Credits",
-    "Usuários",
+    "Membros da equipe",
     "Contas gerenciadas"
   ],
   "plans": {
     "business": {
       "name": "Business",
       "audience": "Para uma única marca",
-      "description": "A plataforma completa para uma única marca e uma equipe de até 5 usuários.",
+      "description": "A plataforma completa para uma única marca e uma equipe de até 3 membros.",
       "cta": "Comece grátis",
       "ctaNote": "30 dias grátis · Sem cartão de crédito",
       "specs": [
@@ -57,11 +57,10 @@ export const pricing: Localized<typeof source> = {
         },
         {
           "value": "5.000 / mês",
-          "note": "Recarregue quando quiser"
+          "note": "Até 1.000 GC não usados passam para o mês seguinte"
         },
         {
-          "value": "Até 5 usuários",
-          "note": "Máx. 2 admins"
+          "value": "3 membros da equipe"
         },
         {
           "value": "Autoatendimento"
@@ -74,10 +73,12 @@ export const pricing: Localized<typeof source> = {
       "inheritance": "A plataforma completa",
       "includes": [
         "Cérebro da empresa no Centro de conhecimento",
-        "Suítes de Marketing e Vendas",
+        "Suíte de Marketing",
         "Creative Studio e Assistente de IA",
         "Insights, funil e relatórios inteligentes",
-        "GA4, Meta, Google Ads e LinkedIn"
+        "GA4, Meta, Google Ads e LinkedIn",
+        "Empresas e Leads",
+        "Add-on de Vendas: +€ 149 por mês"
       ]
     },
     "agency": {
@@ -88,15 +89,15 @@ export const pricing: Localized<typeof source> = {
       "ctaNote": "30 dias grátis · Sem cartão de crédito",
       "specs": [
         {
-          "value": "Ilimitadas"
+          "value": "Ilimitadas",
+          "note": "Marcas e empresas clientes"
         },
         {
-          "value": "5.000 / mês",
-          "note": "Saldo compartilhado · recarregue quando quiser"
+          "value": "10.000 / mês",
+          "note": "Até 2.000 GC não usados passam para o mês seguinte"
         },
         {
-          "value": "Até 10 usuários",
-          "note": "Máx. 4 admins"
+          "value": "5 membros da equipe"
         },
         {
           "value": "Autoatendimento"
@@ -123,11 +124,12 @@ export const pricing: Localized<typeof source> = {
       "ctaNote": "30 dias grátis · Sem cartão de crédito",
       "specs": [
         {
-          "value": "Ilimitadas"
+          "value": "Ilimitadas",
+          "note": "Marcas e empresas clientes"
         },
         {
-          "value": "5.000 / mês",
-          "note": "Recarregue quando quiser"
+          "value": "50.000 / mês",
+          "note": "Até 10.000 GC não usados passam para o mês seguinte"
         },
         {
           "value": "Ilimitados"
@@ -142,6 +144,7 @@ export const pricing: Localized<typeof source> = {
       },
       "inheritance": "Tudo do Agency, e mais",
       "includes": [
+        "Suíte de Vendas incluída",
         "Gerente de contas dedicado",
         "Gestão de anúncios: criação, lançamento e otimização",
         "Relatórios de desempenho para cada conta",

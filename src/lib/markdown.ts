@@ -20,11 +20,11 @@ import type { Testimonial } from "./testimonials";
 import { ANNUAL_DISCOUNT, buildPlans, comparisonRowsOf, comparisonTotal, lowestMonthly } from "./pricing";
 import { differentiators as differentiatorsOf } from "./differentiators";
 import { problemTools as problemToolsOf } from "./problemCards";
-import { shiftBenefits as shiftBenefitsOf } from "./shiftStory";
 import { SITE_URL } from "./seo";
 import { homeFaqItems, pricingQuestions } from "./faq";
 import { salesTeamImage } from "./sales";
 import { integrations } from "@/components/sections/Integrations";
+import { VERTICALS } from "@/components/sections/VerticalsGrid";
 import { localeInfo, localePath, locales, markdownUrl, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { fmt } from "@/i18n/format";
@@ -89,7 +89,6 @@ function build(lang: Locale): MarkdownSite {
   const differentiators = differentiatorsOf(d.home.difference.items);
   const testimonials: readonly Testimonial[] = d.testimonials.items;
   const problemTools = problemToolsOf(d.home.problem.tools);
-  const shiftBenefits = shiftBenefitsOf(d.home.shift.benefits);
   const { hero: salesHero, modules: salesModules, pillars: salesPillars, controls: salesControls, faq: salesFaq } = d.sales;
   const salesCompany = { ...d.sales.team, image: { ...salesTeamImage, alt: d.sales.team.imageAlt } };
 
@@ -139,7 +138,8 @@ function build(lang: Locale): MarkdownSite {
       h.problemBody,
       problemTools.map((t) => `- **${t.name}** (${t.state}): ${t.bullets.join("; ")}.`).join("\n"),
       `## ${h.shiftTitle}`,
-      shiftBenefits.map((b) => `- **${b.title}** ${b.description} ${b.label}: ${b.stat} ${b.body}`).join("\n"),
+      d.home.verticals.body,
+      list(VERTICALS.map((id) => `**${d.home.verticals.items[id].title}**: ${d.home.verticals.items[id].description}`)),
       `## ${h.whyTitle}`,
       differentiators.map((x) => `### ${x.label}\n\n**${x.title}** ${x.body}`).join("\n\n"),
       `## ${h.featuresTitle}`,

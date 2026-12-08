@@ -4,10 +4,12 @@ import type { home as source } from "../en/home";
 export const home: Localized<typeof source> = {
   hero: {
     label: "Le growth marketing nativement IA",
+    /* the hero heading (replaces the rotating title) */
+    heading: "Votre équipe growth qui n’oublie jamais.",
     /* the rotating word sits between `before` and `after` */
     title: { before: "Le moteur go-to-market qui apprend de", after: "." },
     rotatingWords: ["votre produit", "vos acheteurs", "votre marché", "vos canaux"],
-    body: "La croissance ne devrait pas dépendre de qui est autour de la table. Checkgrow réunit tout ce que votre entreprise sait dans un seul système d’exploitation de la croissance, qui apprend, s’améliore et travaille pour chaque équipe. Il transforme vos connaissances en clients et en notoriété.",
+    body: "La croissance ne devrait pas dépendre de qui est autour de la table. Checkgrow réunit tout ce que votre entreprise sait dans un seul et unique système d’exploitation, qui apprend, s’améliore et travaille pour chaque équipe. Il transforme vos connaissances en clients et en notoriété.",
     chat: {
       label: "Assistant IA",
       model: "Modèle :",
@@ -20,6 +22,20 @@ export const home: Localized<typeof source> = {
         "Commentons quelques posts LinkedIn.",
         "Quelles sont les dernières tendances pour nous cette semaine ?",
       ],
+      /* the assistant's reasoning under each prompt, same order */
+      reasoning: [
+        "Comparaison de vos résultats Meta Ads…",
+        "Lecture des données analytics…",
+        "Vérification des inscriptions…",
+        "Analyse des publicités de vos concurrents…",
+        "Recherche de posts LinkedIn pertinents…",
+        "Lecture des tendances de la semaine…",
+      ],
+    },
+    /* the two phrases in the light space after the hero */
+    welcome: {
+      title: "Bienvenue sur Checkgrow",
+      line: "Une IA qui connaît votre produit, votre marque et votre marché avant même que vous tapiez un mot.",
     },
     onboarding: {
       title: "Lancez l’onboarding de votre marque.",
@@ -115,6 +131,9 @@ export const home: Localized<typeof source> = {
     noLockIns: "sans dépendance",
   },
   platformFilm: {
+    /* the heading over the film (light panel) */
+    title: "Bien plus que des agents IA. Un système d’exploitation IA complet pour les PME.",
+    body: "Stratégie, contenus, campagnes, ventes et reporting, pilotés depuis un seul système qui connaît votre activité.",
     chaptersLabel: "Chapitres du film",
     /* same order as the chapter timestamps in PlatformFilm */
     chapters: ["Connaissances", "Marketing", "Insights", "Ventes", "Chat IA"],
@@ -157,6 +176,24 @@ export const home: Localized<typeof source> = {
         state: "Périmé dès lundi",
         bullets: ["Une étude faite une fois, puis oubliée", "Aucune vue en direct des pubs concurrentes", "Des insights qui n’atteignent jamais les campagnes", "L’intuition à la place des signaux"],
       },
+    },
+  },
+  /* the platform's verticals (VerticalsGrid), keyed by id */
+  verticals: {
+    body: "Tous les leviers de votre croissance sur une seule plateforme, alimentés par le même cerveau de l’entreprise.",
+    items: {
+      integrations: { title: "Intégrations", description: "Connectez une fois tous vos canaux et outils, ou branchez Checkgrow sur votre propre stack avec le Checkgrow MCP." },
+      projects: { title: "Gestion de projets", description: "Coordonnez au même endroit les tâches transverses entre vos équipes et les agents IA." },
+      calendar: { title: "Calendrier", description: "Tous vos posts automatisés, campagnes et lancements dans un seul calendrier partagé." },
+      campaigns: { title: "Campagnes", description: "Gérez vos publicités Meta, Google Ads et LinkedIn avec l’IA." },
+      social: { title: "Réseaux sociaux", description: "Automatisez publications, réponses et commentaires, toujours dans le ton de votre marque." },
+      content: { title: "Contenus", description: "Ne demandez plus à l’IA de partir d’une page blanche : recevez des articles inspirés des tendances, prêts à publier." },
+      website: { title: "Site web", description: "Des retours GEO, SEO et conversion en direct sur votre site." },
+      sales: { title: "Ventes", description: "Laissez l’IA trouver et noter vos comptes cibles." },
+      outreach: { title: "Prospection commerciale", description: "Un cerveau commercial IA qui mène votre prospection LinkedIn et e-mail avec votre voix." },
+      competitors: { title: "Concurrents", description: "Suivez en direct les changements, les publicités actives et les lancements de vos concurrents." },
+      insights: { title: "Insights", description: "Toutes vos données et vos KPI au même endroit, déjà analysés." },
+      chat: { title: "Chat IA", description: "Discutez avec Claude, GPT, Gemini, Perplexity ou Qwen, nourris du contexte de votre entreprise." },
     },
   },
   shift: {
@@ -257,6 +294,9 @@ export const home: Localized<typeof source> = {
       slack: "Mises à jour et validations là où l’équipe échange",
       supabase: "Données produit et clients, interrogées en direct",
       webhook: "Envoyez leads et événements vers n’importe quel système",
+      x: "Planifiez vos posts X depuis le Calendrier",
+      hubspot: "Leads synchronisés dans les deux sens avec les contacts HubSpot",
+      leadconnector: "Leads synchronisés dans les deux sens avec les contacts HighLevel",
     },
     research: "Avec en plus une couche de recherche sur Google News, Perplexity et Gemini, et le choix entre OpenAI, Gemini ou Claude pour chaque tâche d’IA.",
   },

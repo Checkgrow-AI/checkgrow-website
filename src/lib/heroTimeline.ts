@@ -8,11 +8,21 @@ export const PLATFORM_END = 0.91;
 export const OPENING_SCROLL_SCREENS = 2.808;
 export const PLATFORM_SCROLL_SCREENS = 1.6;
 export const ENDING_SCROLL_SCREENS = 0.54;
-export const HERO_SCROLL_SCREENS = OPENING_SCROLL_SCREENS + PLATFORM_SCROLL_SCREENS + ENDING_SCROLL_SCREENS;
+export const STORY_SCROLL_SCREENS = OPENING_SCROLL_SCREENS + PLATFORM_SCROLL_SCREENS + ENDING_SCROLL_SCREENS;
+/* the outro: the team ring converges into one core of light that blooms
+   into the light page after the hero (light-sections test) */
+export const OUTRO_SCROLL_SCREENS = 1.6;
+export const HERO_SCROLL_SCREENS = STORY_SCROLL_SCREENS + OUTRO_SCROLL_SCREENS;
+
+/** 0 → 1 over the outro, after the story has finished. */
+export function heroOutroProgress(progress: number) {
+  const distance = clamp01(progress) * HERO_SCROLL_SCREENS;
+  return clamp01((distance - STORY_SCROLL_SCREENS) / OUTRO_SCROLL_SCREENS);
+}
 
 /** One shared platform scene; retain the intro and team scene's scroll pace. */
 export function heroStoryProgress(progress: number) {
-  const distance = clamp01(progress) * HERO_SCROLL_SCREENS;
+  const distance = Math.min(clamp01(progress) * HERO_SCROLL_SCREENS, STORY_SCROLL_SCREENS);
   if (distance < OPENING_SCROLL_SCREENS) return distance / OPENING_SCROLL_SCREENS * PLATFORM_START;
   if (distance < OPENING_SCROLL_SCREENS + PLATFORM_SCROLL_SCREENS) {
     return PLATFORM_START + (distance - OPENING_SCROLL_SCREENS) / PLATFORM_SCROLL_SCREENS * (PLATFORM_END - PLATFORM_START);

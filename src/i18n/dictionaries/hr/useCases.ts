@@ -204,7 +204,7 @@ export const useCases: Localized<typeof source> = {
         },
         {
           q: "Zamjenjuje li Checkgrow naš CRM?",
-          a: "Ne. Checkgrow nije CRM i zasad se ne sinkronizira s HubSpotom ni Salesforceom. Leadovi se prikupljaju u Checkgrowu, a webhookovi ili n8n mogu ih proslijediti u CRM koji koristite.",
+          a: "Ne. Checkgrow nije CRM, ali vaše leadove dvosmjerno sinkronizira s HubSpotom, Zoho CRM-om i GoHighLevelom (LeadConnector). Za svaki drugi CRM, poput Salesforcea, webhookovi ili n8n prosljeđuju vaše leadove.",
         },
       ],
       keywords: [

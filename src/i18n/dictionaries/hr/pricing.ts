@@ -48,7 +48,7 @@ export const pricing: Localized<typeof source> = {
     "business": {
       "name": "Business",
       "audience": "Za jedan brend",
-      "description": "Cijela platforma za jedan brend i tim od najviše 5 korisnika.",
+      "description": "Cijela platforma za jedan brend i tim od najviše 3 člana.",
       "cta": "Započnite besplatno",
       "ctaNote": "30 dana besplatno · Bez kreditne kartice",
       "specs": [
@@ -57,11 +57,10 @@ export const pricing: Localized<typeof source> = {
         },
         {
           "value": "5.000 / mj.",
-          "note": "Dopuna u bilo kojem trenutku"
+          "note": "Prijenos do 1.000 neiskorištenih GC"
         },
         {
-          "value": "Do 5 korisnika",
-          "note": "Najviše 2 administratora"
+          "value": "3 člana tima"
         },
         {
           "value": "Samostalno korištenje"
@@ -74,10 +73,12 @@ export const pricing: Localized<typeof source> = {
       "inheritance": "Cijela platforma",
       "includes": [
         "Mozak tvrtke u Centru znanja",
-        "Marketinški i prodajni moduli",
+        "Marketinški modul",
         "Creative Studio i UI asistent",
         "Uvidi, lijevak i pametno izvještavanje",
-        "GA4, Meta, Google Ads i LinkedIn"
+        "GA4, Meta, Google Ads i LinkedIn",
+        "Tvrtke i Leadovi",
+        "Prodajni modul kao dodatak: +149 € mjesečno"
       ]
     },
     "agency": {
@@ -88,15 +89,15 @@ export const pricing: Localized<typeof source> = {
       "ctaNote": "30 dana besplatno · Bez kreditne kartice",
       "specs": [
         {
-          "value": "Neograničeno"
+          "value": "Neograničeno",
+          "note": "Brendovi i tvrtke klijenata"
         },
         {
-          "value": "5.000 / mj.",
-          "note": "Zajednički fond · dopuna u bilo kojem trenutku"
+          "value": "10.000 / mj.",
+          "note": "Prijenos do 2.000 neiskorištenih GC"
         },
         {
-          "value": "Do 10 korisnika",
-          "note": "Najviše 4 administratora"
+          "value": "5 članova tima"
         },
         {
           "value": "Samostalno korištenje"
@@ -123,11 +124,12 @@ export const pricing: Localized<typeof source> = {
       "ctaNote": "30 dana besplatno · Bez kreditne kartice",
       "specs": [
         {
-          "value": "Neograničeno"
+          "value": "Neograničeno",
+          "note": "Brendovi i tvrtke klijenata"
         },
         {
-          "value": "5.000 / mj.",
-          "note": "Dopuna u bilo kojem trenutku"
+          "value": "50.000 / mj.",
+          "note": "Prijenos do 10.000 neiskorištenih GC"
         },
         {
           "value": "Neograničeno"
@@ -142,6 +144,7 @@ export const pricing: Localized<typeof source> = {
       },
       "inheritance": "Sve iz paketa Agency, plus",
       "includes": [
+        "Prodajni modul uključen",
         "Osobni voditelj klijenta",
         "Upravljanje oglasima: izrada, pokretanje i optimizacija",
         "Izvještaji o rezultatima za svaki račun",

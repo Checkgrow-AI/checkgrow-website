@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { LocalLink as Link, useLang, useT } from "@/i18n/client";
 import { fmt, plural } from "@/i18n/format";
 import { ANNUAL_DISCOUNT, buildPlans, comparisonRowsOf, comparisonTotal, lowestMonthly, planPrice, type Billing } from "@/lib/pricing";
-import { displayPrice, rateDateLabel, type Currency } from "@/lib/pricingCurrency";
+import { displayPrice, type Currency } from "@/lib/pricingCurrency";
 import { usePricingCurrency } from "@/lib/usePricingCurrency";
 import { CurrencySelect } from "@/components/pricing/CurrencySelect";
 import { StartFreeLink } from "@/components/StartFreeLink";
@@ -183,7 +183,7 @@ const ctaClass = (featured: boolean) =>
 export function Pricing({ standalone = false }: { standalone?: boolean }) {
   const [billing, setBilling] = useState<Billing>("monthly");
   const [comparisonOpen, setComparisonOpen] = useState(false);
-  const { currency, rate, snapshot, status, selectCurrency, retry } = usePricingCurrency();
+  const { currency, rate, status, selectCurrency, retry } = usePricingCurrency();
   const lang = useLang();
   const t = useT("pricing");
   const plans = buildPlans(t);
@@ -335,13 +335,23 @@ export function Pricing({ standalone = false }: { standalone?: boolean }) {
                       {plan.service.team ? (
                         <>
                           <p className="mt-1 text-xs text-muted">{plural(lang, t.growthTeam.length, t.card.specialistRoles)}</p>
-                          <ul role="list" className="mt-3 grid gap-2">
+                          {/* one row of initials; the role shows on hover or focus */}
+                          <ul role="list" className="mt-3 flex items-center gap-1.5">
                             {t.growthTeam.map((m) => (
-                              <li key={m.role} className="flex items-center gap-2.5 text-xs">
-                                <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-strong text-[10px] font-semibold tracking-wide text-white">
+                              <li key={m.role} className="group relative">
+                                <button
+                                  type="button"
+                                  aria-label={m.role}
+                                  className="flex size-8 items-center justify-center rounded-full bg-brand-strong text-[10px] font-semibold tracking-wide text-white ring-2 ring-transparent transition focus-visible:outline-none focus-visible:ring-accent"
+                                >
                                   {m.initials}
+                                </button>
+                                <span
+                                  aria-hidden
+                                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1.5 text-[11px] font-medium text-canvas opacity-0 shadow-soft transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+                                >
+                                  {m.role}
                                 </span>
-                                <span className="text-foreground">{m.role}</span>
                               </li>
                             ))}
                           </ul>
@@ -380,9 +390,7 @@ export function Pricing({ standalone = false }: { standalone?: boolean }) {
             <p>{t.notes.loading}</p>
           ) : status === "error" ? (
             <p>{t.notes.error} <button type="button" onClick={retry} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-accent">{t.notes.retry}</button></p>
-          ) : snapshot && (
-            <p><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">{t.notes.ratesLink}</a> {fmt(t.notes.ratesAfter, { date: rateDateLabel(snapshot.date, lang) })}</p>
-          )}
+          ) : null}
         </div>
 
         <Reveal delay={0.1}>

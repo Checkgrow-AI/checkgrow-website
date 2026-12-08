@@ -1,0 +1,25 @@
+<svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4204_1290)">
+<rect width="300" height="300" rx="150" fill="white"/>
+<g clip-path="url(#clip1_4204_1290)">
+<path d="M149 321C242.888 321 319 244.888 319 151C319 57.1116 242.888 -19 149 -19C55.1116 -19 -21 57.1116 -21 151C-21 244.888 55.1116 321 149 321Z" fill="#07223D"/>
+<path d="M101.132 94.8037H73.1191V244.563H101.132V94.8037Z" fill="#FDC400"/>
+<path d="M73.1191 103.038L101.132 129.614V103.038H73.1191Z" fill="#92792D"/>
+<path d="M87.1266 56.7363L41.1572 104.859H133.217L87.1266 56.7363Z" fill="#FDC400"/>
+<path d="M164.879 162.45H132.795V244.563H164.879V162.45Z" fill="#2896FB"/>
+<path d="M131.359 170.685L164.879 199.646V170.685H131.359Z" fill="#1B6198"/>
+<path d="M103.716 172.507L149.687 124.383L195.775 172.507L103.716 172.507Z" fill="#2896FB"/>
+<path d="M224.742 94.828H196.729V244.586H224.742V94.828Z" fill="#4ACF27"/>
+<path d="M196.73 103.061L224.743 129.637V103.061H196.73Z" fill="#327F3E"/>
+<path d="M164.768 104.883H256.827L210.737 56.7583L164.768 104.883Z" fill="#4ACF27"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_4204_1290">
+<rect width="300" height="300" rx="150" fill="white"/>
+</clipPath>
+<clipPath id="clip1_4204_1290">
+<rect width="302" height="302" fill="white" transform="translate(-2)"/>
+</clipPath>
+</defs>
+</svg>

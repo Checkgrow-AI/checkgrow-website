@@ -69,7 +69,7 @@ export const markdown: Localized<typeof source> = {
   },
   home: {
     intro:
-      "Le moteur go-to-market qui apprend de votre produit, de vos acheteurs, de votre marché et de vos canaux. La croissance ne devrait pas dépendre de qui est autour de la table. Checkgrow réunit tout ce que votre entreprise sait dans un seul système d’exploitation de la croissance, qui apprend, s’améliore et travaille pour chaque équipe. Il transforme vos connaissances en clients et en notoriété.",
+      "Le moteur go-to-market qui apprend de votre produit, de vos acheteurs, de votre marché et de vos canaux. La croissance ne devrait pas dépendre de qui est autour de la table. Checkgrow réunit tout ce que votre entreprise sait dans un seul et unique système d’exploitation, qui apprend, s’améliore et travaille pour chaque équipe. Il transforme vos connaissances en clients et en notoriété.",
     positioning:
       "Positionnement : le growth marketing nativement IA. Conçu pour les CMO, les équipes marketing grands comptes, les opérations marketing et commerciales, les équipes growth et data, et les fondateurs. Compatible avec OpenAI, Google Gemini, Anthropic Claude et Perplexity, sans dépendance à un modèle. Noté 4,4 (Excellent) sur Trustpilot, sur la base de 12 avis.",
     problemTitle: "Le problème : chaque outil marketing repart de zéro",
@@ -162,8 +162,8 @@ export const markdown: Localized<typeof source> = {
       "Checkgrow est une plateforme de growth marketing nativement IA : un moteur go-to-market qui apprend de votre produit, de vos acheteurs, de votre marché et de vos canaux. Un seul cerveau de l’entreprise, structuré pour le marketing et la croissance, alimente la stratégie, les contenus, les campagnes, l’intelligence commerciale et le reporting, et chaque résultat vient l’enrichir. Offres à partir de {from} par mois.",
     facts: [
       "Conçu pour les CMO, les équipes marketing grands comptes, les opérations marketing et commerciales, les équipes growth, les agences et les fondateurs.",
-      "Offres : Business 499 €/mois (1 marque, jusqu’à 5 utilisateurs dont 2 admins maximum), Agency 997 €/mois (marques illimitées, jusqu’à 10 utilisateurs dont 4 admins maximum), Growth 4 997 €/mois (équipe growth dédiée, jusqu’à 3 comptes publicitaires), Enterprise sur devis (marque blanche, auto-hébergé). Prix hors TVA.",
-      "S’intègre à GA4, Google Ads, Meta Ads, Instagram, LinkedIn, Notion, n8n et aux webhooks ; compatible avec OpenAI, Google Gemini, Anthropic Claude et Perplexity, sans dépendance à un modèle.",
+      "Offres : Business 499 €/mois (1 marque, 3 membres d’équipe, 5 000 Growth Credits par mois, module Ventes en option à 149 €/mois), Agency 997 €/mois (marques et entreprises clientes illimitées, 5 membres d’équipe, 10 000 Growth Credits par mois, module Ventes en option à 149 €/mois), Growth 4 997 €/mois (équipe growth dédiée, membres illimités, 50 000 Growth Credits par mois, module Ventes inclus, jusqu’à 3 comptes publicitaires), Enterprise sur devis (marque blanche, auto-hébergé). Prix hors TVA.",
+      "S’intègre à GA4, Google Ads, Meta Ads, Instagram, LinkedIn, X, HubSpot, Zoho CRM, GoHighLevel, Notion, n8n et aux webhooks ; compatible avec OpenAI, Google Gemini, Anthropic Claude et Perplexity, sans dépendance à un modèle.",
       "Les clients restent propriétaires de leurs données ; les grandes entreprises peuvent auto-héberger Checkgrow pour garantir leur souveraineté des données.",
       "Chaque lien ci-dessous pointe vers une version markdown : chaque page est disponible à son URL suivie de .md ({homeMd} pour la page d’accueil), ou en demandant la page avec l’en-tête HTTP Accept défini sur text/markdown.",
     ],

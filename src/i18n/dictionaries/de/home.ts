@@ -4,9 +4,11 @@ import type { home as source } from "../en/home";
 export const home: Localized<typeof source> = {
   hero: {
     label: "KI-natives Growth-Marketing",
+    /* the hero heading (replaces the rotating title) */
+    heading: "Ihr Growth-Team, das nie vergisst.",
     title: { before: "Die Go-to-Market-Engine, die", after: " kennenlernt." },
     rotatingWords: ["Ihr Produkt", "Ihre Kunden", "Ihren Markt", "Ihre Kanäle"],
-    body: "Wachstum sollte nicht davon abhängen, wer gerade im Raum sitzt. Checkgrow bündelt alles, was Ihr Unternehmen weiß, in einem Betriebssystem für Wachstum: Es lernt, wird besser und arbeitet für jedes Team. So werden aus Wissen Kunden und Bekanntheit.",
+    body: "Wachstum sollte nicht davon abhängen, wer gerade im Raum sitzt. Checkgrow bündelt alles, was Ihr Unternehmen weiß, in einem einzigen Betriebssystem: Es lernt, wird besser und arbeitet für jedes Team. So werden aus Wissen Kunden und Bekanntheit.",
     chat: {
       label: "KI-Assistent",
       model: "Modell:",
@@ -19,6 +21,20 @@ export const home: Localized<typeof source> = {
         "Kommentieren wir ein paar LinkedIn-Beiträge.",
         "Welche Trends sind diese Woche für uns wichtig?",
       ],
+      /* the assistant's reasoning under each prompt, same order */
+      reasoning: [
+        "Vergleiche Ihre Meta-Ads-Ergebnisse…",
+        "Lese Analytics-Daten…",
+        "Prüfe Anmelde-Events…",
+        "Durchsuche die Anzeigen Ihrer Wettbewerber…",
+        "Suche passende LinkedIn-Beiträge…",
+        "Lese die Markttrends dieser Woche…",
+      ],
+    },
+    /* the two phrases in the light space after the hero */
+    welcome: {
+      title: "Willkommen bei Checkgrow",
+      line: "KI, die Ihr Produkt, Ihre Marke und Ihren Markt kennt, bevor Sie ein Wort tippen.",
     },
     onboarding: {
       title: "Starten Sie das Onboarding Ihrer Marke.",
@@ -110,6 +126,9 @@ export const home: Localized<typeof source> = {
     noLockIns: "kein Lock-in",
   },
   platformFilm: {
+    /* the heading over the film (light panel) */
+    title: "Nicht nur KI-Agenten. Ein komplettes KI-Betriebssystem für KMU.",
+    body: "Strategie, Inhalte, Kampagnen, Vertrieb und Reporting, gesteuert aus einem System, das Ihr Unternehmen kennt.",
     chaptersLabel: "Filmkapitel",
     chapters: ["Wissen", "Marketing", "Insights", "Vertrieb", "KI-Chat"],
     videoLabel: "Checkgrow-Plattformtour",
@@ -150,6 +169,24 @@ export const home: Localized<typeof source> = {
         state: "Montags schon veraltet",
         bullets: ["Einmal recherchiert, dann vergessen", "Kein Live-Blick auf Anzeigen der Konkurrenz", "Erkenntnisse erreichen nie die Kampagnen", "Bauchgefühl statt Signale"],
       },
+    },
+  },
+  /* the platform's verticals (VerticalsGrid), keyed by id */
+  verticals: {
+    body: "Ihr ganzes Wachstum auf einer Plattform: Jeder Bereich greift auf dasselbe Firmen-Brain zu.",
+    items: {
+      integrations: { title: "Integrationen", description: "Verbinden Sie jeden Kanal und jedes Tool ein einziges Mal oder binden Sie Checkgrow über Checkgrow MCP in Ihren eigenen Stack ein." },
+      projects: { title: "Projektmanagement", description: "Organisieren Sie teamübergreifende Aufgaben zwischen Menschen und KI-Agenten an einem Ort." },
+      calendar: { title: "Kalender", description: "Jeder automatisierte Beitrag, jede Kampagne und jeder Launch in einem gemeinsamen Kalender." },
+      campaigns: { title: "Kampagnen", description: "Steuern Sie Ihre Werbung auf Meta, Google Ads und LinkedIn mit KI." },
+      social: { title: "Social Media", description: "Automatisieren Sie Beiträge, Antworten und Kommentare, immer markengerecht." },
+      content: { title: "Inhalte", description: "Lassen Sie die KI nicht bei null anfangen: Sie bekommen trendbasierte Artikel, fertig zur Veröffentlichung." },
+      website: { title: "Website-Audit", description: "Live-Feedback zu GEO, SEO und Conversion auf Ihrer Website." },
+      sales: { title: "Vertrieb", description: "Lassen Sie die KI Ihre Zielaccounts finden und bewerten." },
+      outreach: { title: "Sales-Outreach", description: "Ein KI-Sales-Brain, das LinkedIn- und E-Mail-Outreach in Ihrer Stimme übernimmt." },
+      competitors: { title: "Wettbewerber", description: "Behalten Sie Änderungen, aktive Anzeigen und Launches Ihrer Wettbewerber live im Blick." },
+      insights: { title: "Insights", description: "Alle Ihre Daten und KPIs an einem Ort, bereits ausgewertet." },
+      chat: { title: "KI-Chat", description: "Chatten Sie mit Claude, GPT, Gemini, Perplexity oder Qwen, immer mit dem Kontext Ihres Unternehmens." },
     },
   },
   shift: {
@@ -245,6 +282,9 @@ export const home: Localized<typeof source> = {
       slack: "Updates und Freigaben dort, wo das Team spricht",
       supabase: "Produkt- und Kundendaten, live abgefragt",
       webhook: "Leads und Events an jedes System senden",
+      x: "Posts auf X im Kalender planen",
+      hubspot: "Leads in beide Richtungen mit HubSpot-Kontakten synchron",
+      leadconnector: "Leads in beide Richtungen mit HighLevel-Kontakten synchron",
     },
     research: "Dazu eine Recherche-Ebene über Google News, Perplexity und Gemini – und für jede KI-Aufgabe Ihre Wahl zwischen OpenAI, Gemini und Claude.",
   },

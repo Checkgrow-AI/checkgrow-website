@@ -5,7 +5,7 @@ import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { Credibility } from "@/components/sections/Credibility";
 import { PlatformFilm } from "@/components/sections/PlatformFilm";
 import { Problem } from "@/components/sections/Problem";
-import { Shift } from "@/components/sections/Shift";
+import { VerticalsGrid } from "@/components/sections/VerticalsGrid";
 import { Difference } from "@/components/sections/Difference";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { UseCases } from "@/components/sections/UseCases";
@@ -15,6 +15,7 @@ import { Integrations } from "@/components/sections/Integrations";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/sections/Footer";
+import { LightWelcome } from "@/components/sections/LightWelcome";
 import { softwareJsonLd, faqJsonLd, videosJsonLd } from "@/lib/seo";
 import { homeFaqItems } from "@/lib/faq";
 import { LocalLink as Link, Messages } from "@/i18n/client";
@@ -39,15 +40,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <MobileScrollRail />
       <main id="top">
         <HeroV2 />
-        <LogoMarquee />
-        <Credibility />
-        <PlatformFilm />
-        <Problem />
-        <Shift />
+        {/* light sections test: the hero's outro blooms into this light
+            zone, which ends in rounded corners over the dark Shift */}
+        <div className="theme-light light-zone">
+          <LightWelcome />
+          <LogoMarquee />
+          <Credibility />
+          <PlatformFilm />
+          <Problem />
+        </div>
+        <VerticalsGrid />
         <Difference />
         <CaseStudies copy={dict.home.caseStudies} items={dict.testimonials.items} />
         <UseCases />
-        <Integrations />
+        <div className="theme-light light-panel">
+          <Integrations />
+        </div>
         <Roles />
         <Pricing />
         <Faq items={faqItems} title={dict.faq.homeTitle}>

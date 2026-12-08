@@ -97,7 +97,7 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "which-platforms-does-checkgrow-connect-to",
           "q": "S kojim se platformama Checkgrow povezuje?",
-          "a": "Google Analytics 4, Google Ads, Meta Ads, Instagram i LinkedIn za kanale i mjerenje; Google Drive, SharePoint i OneDrive, Confluence i Notion za znanje tvrtke; HubSpot, Zoho CRM i GoHighLevel za uvoz prodajnih meta; te n8n i webhookovi za automatizaciju i prosljeđivanje leadova. Checkgrow MCP povezuje Claude, ChatGPT i druge UI aplikacije."
+          "a": "Google Analytics 4, Google Ads, Meta Ads, Instagram, LinkedIn i X za kanale i mjerenje; Google Drive, SharePoint i OneDrive, Confluence i Notion za znanje tvrtke; HubSpot, Zoho CRM i GoHighLevel (LeadConnector) za dvosmjernu sinkronizaciju leadova i uvoz prodajnih meta; te n8n i webhookovi za automatizaciju i prosljeđivanje leadova. Checkgrow MCP povezuje Claude, ChatGPT i druge UI aplikacije."
         },
         {
           "anchor": "which-ai-models-does-checkgrow-use",
@@ -156,7 +156,7 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "which-plan-is-right-for-my-team",
           "q": "Koji je paket pravi za moj tim?",
-          "a": "Business: cijela platforma za jedan brend i tim od najviše 5 korisnika. Agency: svaki brend i klijent u vlastitom radnom prostoru, a naš tim uz vas. Growth: naši stručnjaci vode vaše oglase, izvještaje i daljnje korake, zajedno s vašim timom. Enterprise: vaša platforma za rast, na vašoj infrastrukturi, pod vašim brendom."
+          "a": "Business: cijela platforma za jedan brend i tim od najviše 3 člana. Agency: svaki brend i klijent u vlastitom radnom prostoru, a naš tim uz vas. Growth: naši stručnjaci vode vaše oglase, izvještaje i daljnje korake, zajedno s vašim timom. Enterprise: vaša platforma za rast, na vašoj infrastrukturi, pod vašim brendom."
         },
         {
           "anchor": "what-is-the-difference-between-the-business-and-agency-plans",
@@ -166,7 +166,7 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "what-does-the-growth-plan-include",
           "q": "Što uključuje paket Growth?",
-          "a": "Sve iz paketa Agency, plus: osobni voditelj klijenta; upravljanje oglasima: izrada, pokretanje i optimizacija; izvještaji o rezultatima za svaki račun; customer success za sve vaše račune. Vaš tim pokriva voditelja klijenta, upravljanje oglasima, kreativnu produkciju i customer success. Upravljani računi: do 3. Dodatni računi naplaćuju se zasebno."
+          "a": "Sve iz paketa Agency, plus: prodajni modul uključen; osobni voditelj klijenta; upravljanje oglasima: izrada, pokretanje i optimizacija; izvještaji o rezultatima za svaki račun; customer success za sve vaše račune. Vaš tim pokriva voditelja klijenta, upravljanje oglasima, kreativnu produkciju i customer success. Upravljani računi: do 3. Dodatni računi naplaćuju se zasebno."
         },
         {
           "anchor": "what-does-the-enterprise-plan-include",
@@ -176,12 +176,12 @@ export const faq: Localized<typeof source> = {
         {
           "anchor": "what-are-growth-credits",
           "q": "Što su Growth Credits?",
-          "a": "Growth Credits su kvota za UI rad koji pokrećete u Checkgrowu. Business: 5.000 / mj. (dopuna u bilo kojem trenutku). Agency: 5.000 / mj. (zajednički fond · dopuna u bilo kojem trenutku). Growth: 5.000 / mj. (dopuna u bilo kojem trenutku). Enterprise: po dogovoru. Kredite možete dopuniti u bilo kojem trenutku, u svakom paketu. Količine za Enterprise utvrđuju se ugovorom."
+          "a": "Growth Credits su kvota za UI rad koji pokrećete u Checkgrowu. Business: 5.000 / mj., uz prijenos do 1.000 neiskorištenih kredita. Agency: 10.000 / mj., uz prijenos do 2.000. Growth: 50.000 / mj., uz prijenos do 10.000. Enterprise: po dogovoru. Kredite možete dopuniti u bilo kojem trenutku, u svakom paketu. Količine za Enterprise utvrđuju se ugovorom."
         },
         {
           "anchor": "how-many-people-can-use-checkgrow",
           "q": "Koliko ljudi može koristiti Checkgrow?",
-          "a": "Business: do 5 korisnika, od toga najviše 2 administratora. Agency: do 10 korisnika, od toga najviše 4 administratora. Growth: neograničen broj korisničkih mjesta. Enterprise: neograničen broj korisničkih mjesta. Okupite marketing, prodaju i upravu u istom sustavu."
+          "a": "Business: 3 člana tima. Agency: 5 članova tima. Growth: neograničen broj članova tima. Enterprise: neograničen broj korisničkih mjesta. Okupite marketing, prodaju i upravu u istom sustavu."
         },
         {
           "anchor": "how-does-annual-billing-work",

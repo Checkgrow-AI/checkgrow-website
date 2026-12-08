@@ -101,7 +101,7 @@ export const faq = {
         {
           "anchor": "which-platforms-does-checkgrow-connect-to",
           "q": "Which platforms does Checkgrow connect to?",
-          "a": "Google Analytics 4, Google Ads, Meta Ads, Instagram and LinkedIn for channels and measurement; Google Drive, SharePoint and OneDrive, Confluence and Notion for company knowledge; HubSpot, Zoho CRM and GoHighLevel for importing sales targets; and n8n and webhooks for automation and lead hand-off. Checkgrow MCP connects Claude, ChatGPT and other AI apps."
+          "a": "Google Analytics 4, Google Ads, Meta Ads, Instagram, LinkedIn and X for channels and measurement; Google Drive, SharePoint and OneDrive, Confluence and Notion for company knowledge; HubSpot, Zoho CRM and GoHighLevel (LeadConnector) for two-way lead sync and importing sales targets; and n8n and webhooks for automation and lead hand-off. Checkgrow MCP connects Claude, ChatGPT and other AI apps."
         },
         {
           "anchor": "which-ai-models-does-checkgrow-use",
@@ -160,7 +160,7 @@ export const faq = {
         {
           "anchor": "which-plan-is-right-for-my-team",
           "q": "Which plan is right for my team?",
-          "a": "Business: The complete platform for a single brand and a team of up to 5 users. Agency: Every brand and client in its own workspace, with our team in your corner. Growth: Our specialists run your ads, reports and follow-up, alongside your team. Enterprise: Your growth platform, on your infrastructure, under your brand."
+          "a": "Business: The complete platform for a single brand and a team of up to 3 members. Agency: Every brand and client in its own workspace, with our team in your corner. Growth: Our specialists run your ads, reports and follow-up, alongside your team. Enterprise: Your growth platform, on your infrastructure, under your brand."
         },
         {
           "anchor": "what-is-the-difference-between-the-business-and-agency-plans",
@@ -170,7 +170,7 @@ export const faq = {
         {
           "anchor": "what-does-the-growth-plan-include",
           "q": "What does the Growth plan include?",
-          "a": "everything in agency, plus: Dedicated account manager; Ad management: ads created, launched and optimised; Performance reports for every account; Customer success across your accounts. Your team covers account manager, ad management, creative production, customer success. Managed accounts: up to 3. Extra accounts billed separately."
+          "a": "everything in agency, plus: Sales included; Dedicated account manager; Ad management: ads created, launched and optimised; Performance reports for every account; Customer success across your accounts. Your team covers account manager, ad management, creative production, customer success. Managed accounts: up to 3. Extra accounts billed separately."
         },
         {
           "anchor": "what-does-the-enterprise-plan-include",
@@ -180,12 +180,12 @@ export const faq = {
         {
           "anchor": "what-are-growth-credits",
           "q": "What are Growth Credits?",
-          "a": "Growth Credits are the allowance for the AI work you run in Checkgrow. Business: 5,000 / month (top up anytime). Agency: 5,000 / month (shared pool · top up anytime). Growth: 5,000 / month (top up anytime). Enterprise: custom. You can top up anytime on any plan. Enterprise volumes are set in your agreement."
+          "a": "Growth Credits are the allowance for the AI work you run in Checkgrow. Business: 5,000 / month, with up to 1,000 unused credits carried over. Agency: 10,000 / month, with up to 2,000 carried over. Growth: 50,000 / month, with up to 10,000 carried over. Enterprise: custom. You can top up anytime on any plan. Enterprise volumes are set in your agreement."
         },
         {
           "anchor": "how-many-people-can-use-checkgrow",
           "q": "How many people can use Checkgrow?",
-          "a": "Business: up to 5 users, with a maximum of 2 admins. Agency: up to 10 users, with a maximum of 4 admins. Growth: unlimited team seats. Enterprise: unlimited team seats. Bring marketing, sales and leadership into the same system."
+          "a": "Business: 3 team members. Agency: 5 team members. Growth: unlimited team members. Enterprise: unlimited team seats. Bring marketing, sales and leadership into the same system."
         },
         {
           "anchor": "how-does-annual-billing-work",

@@ -61,6 +61,21 @@ export const integrations = [
     name: "Webhook",
     icon: "/brand-icons/webhook.svg",
   },
+  {
+    id: "x",
+    name: "X",
+    icon: "/brand-icons/x.svg",
+  },
+  {
+    id: "hubspot",
+    name: "HubSpot",
+    icon: "/brand-icons/hubspot.svg",
+  },
+  {
+    id: "leadconnector",
+    name: "LeadConnector",
+    icon: "/brand-icons/leadconnector.svg",
+  },
 ] as const;
 
 export function Integrations() {

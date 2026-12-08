@@ -9,18 +9,22 @@ const CHECK = new Set([7, 8, 10, 13]);
 export function CheckLoader({
   className = "",
   dotColor = "#FFFFFF",
+  size = "md",
 }: {
   className?: string;
   dotColor?: string;
+  /* md: 40px (dots 6px) · sm: 28px (dots 4px) */
+  size?: "md" | "sm";
 }) {
+  const dot = size === "sm" ? "size-[4px]" : "size-[6px]";
   return (
-    <span className={`relative block size-10 ${className}`} aria-hidden>
+    <span className={`relative block ${size === "sm" ? "size-7" : "size-10"} ${className}`} aria-hidden>
       {/* wave layer */}
       <span className="ck-wave absolute inset-0 grid grid-cols-4 grid-rows-4 place-items-center">
         {DELAYS.map((d, i) => (
           <span
             key={i}
-            className="ck-dot size-[6px] rounded-full"
+            className={`ck-dot ${dot} rounded-full`}
             style={{ backgroundColor: dotColor, animationDelay: `-${d}s` }}
           />
         ))}
@@ -30,7 +34,7 @@ export function CheckLoader({
         {DELAYS.map((_, i) => (
           <span
             key={i}
-            className="size-[6px] rounded-full"
+            className={`${dot} rounded-full`}
             style={{ backgroundColor: dotColor, opacity: CHECK.has(i) ? 1 : 0.14 }}
           />
         ))}

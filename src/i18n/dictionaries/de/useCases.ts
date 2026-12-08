@@ -201,7 +201,7 @@ export const useCases: Localized<typeof source> = {
         },
         {
           q: "Ersetzt Checkgrow unser CRM?",
-          a: "Nein. Checkgrow ist kein CRM und synchronisiert sich derzeit nicht mit HubSpot oder Salesforce. Leads werden in Checkgrow gesammelt, und Webhooks oder n8n können sie an das CRM weitergeben, das Sie nutzen.",
+          a: "Nein. Checkgrow ist kein CRM, hält Ihre Leads aber in beide Richtungen synchron mit HubSpot, Zoho CRM und GoHighLevel (LeadConnector). Für jedes andere CRM, etwa Salesforce, geben Webhooks oder n8n Ihre Leads weiter.",
         },
       ],
       keywords: [

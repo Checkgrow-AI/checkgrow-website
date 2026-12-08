@@ -69,7 +69,7 @@ export const markdown: Localized<typeof source> = {
   },
   home: {
     intro:
-      "Die Go-to-Market-Engine, die Ihr Produkt, Ihre Kunden, Ihren Markt und Ihre Kanäle kennenlernt. Wachstum sollte nicht davon abhängen, wer gerade im Raum sitzt. Checkgrow bündelt alles, was Ihr Unternehmen weiß, in einem Betriebssystem für Wachstum: Es lernt, wird besser und arbeitet für jedes Team. So werden aus Wissen Kunden und Bekanntheit.",
+      "Die Go-to-Market-Engine, die Ihr Produkt, Ihre Kunden, Ihren Markt und Ihre Kanäle kennenlernt. Wachstum sollte nicht davon abhängen, wer gerade im Raum sitzt. Checkgrow bündelt alles, was Ihr Unternehmen weiß, in einem einzigen Betriebssystem: Es lernt, wird besser und arbeitet für jedes Team. So werden aus Wissen Kunden und Bekanntheit.",
     positioning:
       "Positionierung: KI-natives Growth-Marketing. Gebaut für CMOs, Marketing-Teams in Großunternehmen, Marketing- und Sales-Operations, Growth- und Analytics-Teams sowie Gründer. Funktioniert mit OpenAI, Google Gemini, Anthropic Claude und Perplexity, ohne Lock-in bei einem Modell. Auf Trustpilot mit 4,4 („Hervorragend“) bewertet, basierend auf 12 Bewertungen.",
     problemTitle: "Das Problem: Jedes Marketing-Tool fängt bei null an",
@@ -162,8 +162,8 @@ export const markdown: Localized<typeof source> = {
       "Checkgrow ist eine KI-native Growth-Marketing-Plattform: eine Go-to-Market-Engine, die Ihr Produkt, Ihre Kunden, Ihren Markt und Ihre Kanäle kennenlernt. Ein Firmen-Brain, strukturiert für Marketing und Wachstum, speist Strategie, Inhalte, Kampagnen, Sales Intelligence und Reporting – und jedes Ergebnis fließt dorthin zurück. Pläne ab {from} pro Monat.",
     facts: [
       "Gebaut für CMOs, Marketing-Teams in Großunternehmen, Marketing- und Sales-Operations, Growth-Teams, Agenturen und Gründer.",
-      "Pläne: Business 499 €/Monat (1 Marke, bis zu 5 Nutzer, davon max. 2 Admins), Agency 997 €/Monat (unbegrenzt viele Marken, bis zu 10 Nutzer, davon max. 4 Admins), Growth 4.997 €/Monat (eigenes Growth-Team, bis zu 3 Werbekonten), Enterprise individuell (White-Label, selbst gehostet). Alle Preise zzgl. MwSt.",
-      "Integriert GA4, Google Ads, Meta Ads, Instagram, LinkedIn, Notion, n8n und Webhooks; funktioniert mit OpenAI, Google Gemini, Anthropic Claude und Perplexity, ohne Lock-in bei einem Modell.",
+      "Pläne: Business 499 €/Monat (1 Marke, 3 Teammitglieder, 5.000 Growth Credits pro Monat, Sales-Add-on 149 €/Monat), Agency 997 €/Monat (unbegrenzt viele Marken und Kundenunternehmen, 5 Teammitglieder, 10.000 Growth Credits pro Monat, Sales-Add-on 149 €/Monat), Growth 4.997 €/Monat (eigenes Growth-Team, unbegrenzt viele Teammitglieder, 50.000 Growth Credits pro Monat, Sales inklusive, bis zu 3 Werbekonten), Enterprise individuell (White-Label, selbst gehostet). Alle Preise zzgl. MwSt.",
+      "Integriert GA4, Google Ads, Meta Ads, Instagram, LinkedIn, X, HubSpot, Zoho CRM, GoHighLevel, Notion, n8n und Webhooks; funktioniert mit OpenAI, Google Gemini, Anthropic Claude und Perplexity, ohne Lock-in bei einem Modell.",
       "Die Daten gehören den Kunden; Großunternehmen können Checkgrow für ihre Datensouveränität selbst hosten.",
       "Jeder Link unten führt zu Markdown: Jede Seite ist unter ihrer URL mit angehängtem .md erreichbar ({homeMd} für die Startseite) oder wenn Sie die Seite mit Accept: text/markdown anfordern.",
     ],
