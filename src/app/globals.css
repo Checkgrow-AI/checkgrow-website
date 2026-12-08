@@ -149,12 +149,24 @@ body {
   position: sticky;
   top: var(--header-clearance);
   height: calc(var(--hero-viewport) - var(--header-clearance));
-  /* clipped like overflow: hidden, except for the strip behind the header
-     and, while the light takes over, the overscan below the stage on
-     phones (--hero-overscan, set by HeroV2), where the takeover canvas
-     has to paint too */
-  overflow-x: clip;
-  clip-path: inset(calc(-1 * var(--header-clearance)) 0 calc(-1 * var(--hero-overscan, 0px)) 0);
+  /* above the light zone that follows (z-index 1), so the screen-pinned
+     takeover inside it is never covered by the section rising from below;
+     still under the mobile rail (40) and the header (50) */
+  z-index: 2;
+}
+
+/* The light takeover at the end of the hero is pinned to the screen, not
+   to the stage, and is as tall as the screen can get: 100lvh covers phones
+   whose browser toolbar collapses mid-scroll (100vh where lvh is unknown).
+   HeroV2 shows it only while the takeover runs. */
+.hero-takeover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  visibility: hidden;
 }
 
 .hero-intro {
@@ -165,8 +177,6 @@ body {
 .hero-static .hero-stage {
   position: relative;
   top: 0;
-  overflow: hidden;
-  clip-path: none;
   height: auto;
   min-height: calc(var(--hero-viewport) - var(--header-clearance));
 }

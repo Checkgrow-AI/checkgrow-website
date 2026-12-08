@@ -483,26 +483,30 @@ export function HeroV2() {
        nearest point one level coarser). Arrivals follow the distance from
        the core, so the light thickens outward like a wave instead of
        everywhere at once. The finest generation then swells just enough
-       to close the screen. The canvas also reaches up behind the header
-       (glBand), so no dark strip is left above the stage. */
+       to close the screen.
+       The canvas is pinned to the screen itself (position: fixed, 100lvh
+       tall, see .hero-takeover), not to the stage: on phones the stage
+       keeps the height it had with the browser toolbar showing, and the
+       screen grows when the toolbar collapses mid-scroll. Pinned to the
+       screen, the light fills it on every device, behind the header too.
+       It shows only while the takeover runs, and once the story under it
+       has faded it lays its own dark backdrop, so nothing below the hero
+       (the light section rising from the bottom) can show through. */
     const glCanvas = glRef.current;
     const gl = glCanvas ? glCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false }) : null;
     let glCount = 0;
     let glCover = 6;
-    let glDraw: ((q: number) => void) | null = null;
-    let glBand = 0;
-    /* overscan below the stage. On phones the hero keeps the height it had
-       with the browser toolbar showing (useStableVh); once the toolbar
-       collapses the screen is taller than the stage, so the takeover
-       reaches down to the tallest viewport the device can show (100lvh,
-       or the live innerHeight where lvh is unknown) and the light is
-       always full screen. */
-    let glBottom = 0;
-    let overscanOn = false;
-    const lvhProbe = document.createElement("div");
-    lvhProbe.setAttribute("aria-hidden", "true");
-    lvhProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none";
-    document.body.appendChild(lvhProbe);
+    let glDraw: ((q: number, stageTop: number) => void) | null = null;
+    /* the screen the canvas covers, and how far it reaches above (glBand)
+       and below (glBottom) the pinned stage, in CSS pixels */
+    let glW = 1, glH = 1, glBand = 0, glBottom = 0;
+    let takeoverOn = false;
+    /* the hero's dark canvas, for the backdrop */
+    const DARK = (() => {
+      const hex = getComputedStyle(wrap).getPropertyValue("--color-canvas").trim().replace("#", "");
+      const n = /^[0-9a-f]{6}$/i.test(hex) ? parseInt(hex, 16) : 0;
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255);
+    })();
     let glCore = [0, 0, 1];
     if (gl && glCanvas) {
       const compile = (type: number, src: string) => {
@@ -551,9 +555,13 @@ export function HeroV2() {
         const loc = (n: string) => gl.getAttribLocation(prog, n);
         const uni = (n: string) => gl.getUniformLocation(prog, n);
         const [lr, lg, lb] = LIGHT.split(",").map((v) => Number(v) / 255);
-        glDraw = (q: number) => {
+        glDraw = (q: number, stageTop: number) => {
           gl.viewport(0, 0, glCanvas.width, glCanvas.height);
-          gl.clearColor(0, 0, 0, 0);
+          /* the dark backdrop arrives once the story beneath has faded
+             (its last arcs leave by 0.62), well before anything below the
+             hero can rise into view; premultiplied, like the points */
+          const back = ramp(q, 0.62, 0.72);
+          gl.clearColor(DARK[0] * back, DARK[1] * back, DARK[2] * back, back);
           gl.clear(gl.COLOR_BUFFER_BIT);
           if (q <= 0 || !glCount) return;
           gl.useProgram(prog);
@@ -565,8 +573,8 @@ export function HeroV2() {
           gl.vertexAttribPointer(loc("aTarget"), 2, gl.FLOAT, false, stride, 8);
           gl.enableVertexAttribArray(loc("aTime"));
           gl.vertexAttribPointer(loc("aTime"), 3, gl.FLOAT, false, stride, 16);
-          gl.uniform2f(uni("uRes"), w, h + glBand + glBottom);
-          gl.uniform1f(uni("uOffY"), glBand);
+          gl.uniform2f(uni("uRes"), glW, glH);
+          gl.uniform1f(uni("uOffY"), stageTop);
           gl.uniform2f(uni("uCore"), glCore[0], glCore[1]);
           gl.uniform1f(uni("uFar"), glCore[2]);
           gl.uniform1f(uni("uQ"), q);
@@ -718,15 +726,16 @@ export function HeroV2() {
       updateTeamOrbit();
       updatePlatformLayout();
       if (glCanvas) {
-        glBand = staticHero ? 0 : headerClearance;
-        const pinnedVh = stableVhRef.current || window.innerHeight;
-        const largeVh = Math.max(lvhProbe.offsetHeight, window.innerHeight, pinnedVh);
-        glBottom = staticHero ? 0 : Math.ceil(largeVh - pinnedVh);
-        glCanvas.width = w * dpr;
-        glCanvas.height = (h + glBand + glBottom) * dpr;
-        glCanvas.style.width = w + "px";
-        glCanvas.style.height = h + glBand + glBottom + "px";
-        glCanvas.style.top = -glBand + "px";
+        /* the canvas measures the screen itself (100lvh, or 100vh where
+           lvh is unknown); the live innerHeight is a floor */
+        glW = glCanvas.clientWidth || w;
+        glH = Math.max(glCanvas.clientHeight, window.innerHeight);
+        /* the stage is pinned headerClearance below the top while the
+           takeover runs, so the points cover from there up and down */
+        glBand = headerClearance;
+        glBottom = Math.max(0, glH - glBand - h);
+        glCanvas.width = Math.round(glW * dpr);
+        glCanvas.height = Math.round(glH * dpr);
       }
       if (teamOrbit) buildTakeover(teamOrbit.centerX, teamOrbit.centerY);
     };
@@ -985,15 +994,16 @@ export function HeroV2() {
 
       /* outro: crisp points fly out of the core to every part of the
          screen, then grow in place until they close into the light page */
-      /* the stage clip opens below only while the light takes over, so the
-         story scenes above keep their exact frame */
-      const overscan = q > 0 && glBottom > 0;
-      if (overscan !== overscanOn) {
-        overscanOn = overscan;
-        stageRef.current?.style.setProperty("--hero-overscan", overscan ? `${glBottom}px` : "0px");
+      /* the screen-pinned light shows only while it takes over; at q = 1
+         everything beneath is already light (stage, section, next zone) */
+      const takeover = q > 0 && q < 1 && !prefersReduced && !!glDraw;
+      if (glCanvas && takeover !== takeoverOn) {
+        takeoverOn = takeover;
+        glCanvas.style.visibility = takeover ? "visible" : "hidden";
       }
       if (q > 0) {
-        if (!prefersReduced) glDraw?.(q);
+        /* where the sticky stage sits on screen right now */
+        if (takeover) glDraw?.(q, Math.min(Math.max(bounds.top, headerClearance), bounds.bottom - h));
         const settle = prefersReduced ? ramp(q, 0.15, 0.9) : ramp(q, 0.96, 0.998);
         if (settle > 0) {
           ctx.fillStyle = `rgba(${LIGHT},${settle})`;
@@ -1003,7 +1013,7 @@ export function HeroV2() {
         wrap.style.backgroundColor = settle > 0 ? `rgba(${LIGHT},${settle})` : "";
       } else {
         if (wrap.style.backgroundColor) wrap.style.backgroundColor = "";
-        if (glCount) glDraw?.(0);
+        if (glCount) glDraw?.(0, headerClearance);
       }
 
       /* scroll-scrubbed typing */
@@ -1148,7 +1158,6 @@ export function HeroV2() {
       io.disconnect();
       layoutObserver.disconnect();
       window.removeEventListener("resize", resize);
-      lvhProbe.remove();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerleave", onLeave);
     };
@@ -1166,14 +1175,14 @@ export function HeroV2() {
     >
       <div
         ref={stageRef}
-        className="hero-stage"
+        className="hero-stage overflow-hidden"
         onClick={() => {
           if (pointerType.current !== "mouse" && tipState.current.i >= 0) setTip(-1);
         }}
       >
         <canvas ref={canvasRef} className="absolute inset-0" aria-hidden />
         {/* the light takeover at the end of the story (WebGL) */}
-        <canvas ref={glRef} className="pointer-events-none absolute inset-0" aria-hidden />
+        <canvas ref={glRef} className="hero-takeover pointer-events-none" aria-hidden />
 
         {/* Scene 1 · the brain and the USP */}
         <div ref={l1Ref} className="hero-intro absolute inset-0 flex items-center">
