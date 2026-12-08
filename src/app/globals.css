@@ -149,10 +149,12 @@ body {
   position: sticky;
   top: var(--header-clearance);
   height: calc(var(--hero-viewport) - var(--header-clearance));
-  /* clipped like overflow: hidden, except for the strip behind the header,
-     where the light takeover canvas has to paint too */
+  /* clipped like overflow: hidden, except for the strip behind the header
+     and, while the light takes over, the overscan below the stage on
+     phones (--hero-overscan, set by HeroV2), where the takeover canvas
+     has to paint too */
   overflow-x: clip;
-  clip-path: inset(calc(-1 * var(--header-clearance)) 0 0 0);
+  clip-path: inset(calc(-1 * var(--header-clearance)) 0 calc(-1 * var(--hero-overscan, 0px)) 0);
 }
 
 .hero-intro {

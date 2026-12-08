@@ -491,6 +491,18 @@ export function HeroV2() {
     let glCover = 6;
     let glDraw: ((q: number) => void) | null = null;
     let glBand = 0;
+    /* overscan below the stage. On phones the hero keeps the height it had
+       with the browser toolbar showing (useStableVh); once the toolbar
+       collapses the screen is taller than the stage, so the takeover
+       reaches down to the tallest viewport the device can show (100lvh,
+       or the live innerHeight where lvh is unknown) and the light is
+       always full screen. */
+    let glBottom = 0;
+    let overscanOn = false;
+    const lvhProbe = document.createElement("div");
+    lvhProbe.setAttribute("aria-hidden", "true");
+    lvhProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none";
+    document.body.appendChild(lvhProbe);
     let glCore = [0, 0, 1];
     if (gl && glCanvas) {
       const compile = (type: number, src: string) => {
@@ -553,7 +565,7 @@ export function HeroV2() {
           gl.vertexAttribPointer(loc("aTarget"), 2, gl.FLOAT, false, stride, 8);
           gl.enableVertexAttribArray(loc("aTime"));
           gl.vertexAttribPointer(loc("aTime"), 3, gl.FLOAT, false, stride, 16);
-          gl.uniform2f(uni("uRes"), w, h + glBand);
+          gl.uniform2f(uni("uRes"), w, h + glBand + glBottom);
           gl.uniform1f(uni("uOffY"), glBand);
           gl.uniform2f(uni("uCore"), glCore[0], glCore[1]);
           gl.uniform1f(uni("uFar"), glCore[2]);
@@ -575,7 +587,8 @@ export function HeroV2() {
           /* share of each generation that streams out of the core */
           const fromCore = [1, 0.8, 0.65, 0.5];
           const top = -glBand;
-          const far = Math.hypot(Math.max(ocx, w - ocx), Math.max(ocy - top, h - ocy)) || 1;
+          const bottom = h + glBottom;
+          const far = Math.hypot(Math.max(ocx, w - ocx), Math.max(ocy - top, bottom - ocy)) || 1;
           glCore = [ocx, ocy, far];
           type Pt = { x: number; y: number; born: number; dur: number };
           const levels: Pt[][] = [];
@@ -585,7 +598,7 @@ export function HeroV2() {
           cells.forEach((c, li) => {
             const pts: Pt[] = [];
             const grid = new Map<string, Pt>();
-            for (let gy = Math.floor(top / c) - 1; gy * c < h + c; gy++) {
+            for (let gy = Math.floor(top / c) - 1; gy * c < bottom + c; gy++) {
               for (let gx = -1; gx * c < w + c; gx++) {
                 seed++;
                 const x = (gx + 0.5) * c + (rand01(seed * 12.9898) - 0.5) * c * 0.7;
@@ -706,10 +719,13 @@ export function HeroV2() {
       updatePlatformLayout();
       if (glCanvas) {
         glBand = staticHero ? 0 : headerClearance;
+        const pinnedVh = stableVhRef.current || window.innerHeight;
+        const largeVh = Math.max(lvhProbe.offsetHeight, window.innerHeight, pinnedVh);
+        glBottom = staticHero ? 0 : Math.ceil(largeVh - pinnedVh);
         glCanvas.width = w * dpr;
-        glCanvas.height = (h + glBand) * dpr;
+        glCanvas.height = (h + glBand + glBottom) * dpr;
         glCanvas.style.width = w + "px";
-        glCanvas.style.height = h + glBand + "px";
+        glCanvas.style.height = h + glBand + glBottom + "px";
         glCanvas.style.top = -glBand + "px";
       }
       if (teamOrbit) buildTakeover(teamOrbit.centerX, teamOrbit.centerY);
@@ -969,6 +985,13 @@ export function HeroV2() {
 
       /* outro: crisp points fly out of the core to every part of the
          screen, then grow in place until they close into the light page */
+      /* the stage clip opens below only while the light takes over, so the
+         story scenes above keep their exact frame */
+      const overscan = q > 0 && glBottom > 0;
+      if (overscan !== overscanOn) {
+        overscanOn = overscan;
+        stageRef.current?.style.setProperty("--hero-overscan", overscan ? `${glBottom}px` : "0px");
+      }
       if (q > 0) {
         if (!prefersReduced) glDraw?.(q);
         const settle = prefersReduced ? ramp(q, 0.15, 0.9) : ramp(q, 0.96, 0.998);
@@ -1125,6 +1148,7 @@ export function HeroV2() {
       io.disconnect();
       layoutObserver.disconnect();
       window.removeEventListener("resize", resize);
+      lvhProbe.remove();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerleave", onLeave);
     };
