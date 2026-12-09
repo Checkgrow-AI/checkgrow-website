@@ -132,7 +132,7 @@ export const home: Localized<typeof source> = {
   },
   platformFilm: {
     /* the heading over the film (light panel) */
-    title: "Bien plus que des agents IA. Un système d’exploitation IA complet pour les PME.",
+    title: "Bien plus que des agents IA. Un système d’exploitation IA complet pour votre entreprise.",
     body: "Stratégie, contenus, campagnes, ventes et reporting, pilotés depuis un seul système qui connaît votre activité.",
     chaptersLabel: "Chapitres du film",
     /* same order as the chapter timestamps in PlatformFilm */
@@ -282,7 +282,10 @@ export const home: Localized<typeof source> = {
     body: "Connectez une fois vos outils d’analytics, de publicité et de réseaux sociaux. Chaque module lit les mêmes données en direct, et ce que vous apprenez nourrit la campagne suivante.",
     logoAlt: "Logo {name}",
     /* what each integration brings, keyed by the ids in Integrations.tsx */
+    /* screen-reader note on links that open in a new tab */
+    newTab: "(s’ouvre dans un nouvel onglet)",
     roles: {
+      mcp: "Connectez Claude, ChatGPT et vos autres apps d’IA à Checkgrow",
       "google-analytics": "Événements, sessions et données de funnel GA4",
       "google-ads": "Dépenses et performances payantes dans un seul rapport",
       "meta-ads": "Les campagnes, plus la bibliothèque publicitaire Meta",

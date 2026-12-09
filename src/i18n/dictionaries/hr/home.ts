@@ -127,7 +127,7 @@ export const home: Localized<typeof source> = {
   },
   platformFilm: {
     /* the heading over the film (light panel) */
-    title: "Ne samo UI agenti. Cjelovit UI operativni sustav za male i srednje tvrtke.",
+    title: "Ne samo UI agenti. Cjelovit UI operativni sustav za vašu tvrtku.",
     body: "Strategiju, sadržaj, kampanje, prodaju i izvještavanje vodite iz jednog sustava koji poznaje vaše poslovanje.",
     chaptersLabel: "Poglavlja filma",
     chapters: ["Znanje", "Marketing", "Uvidi", "Prodaja", "UI chat"],
@@ -269,7 +269,10 @@ export const home: Localized<typeof source> = {
     title: "Spaja se s kanalima koje već koristite.",
     body: "Analitiku, plaćene kanale i društvene mreže povežite jednom. Svaki modul čita iste podatke uživo, a ono što naučite vraća se u sljedeću kampanju.",
     logoAlt: "Logotip {name}",
+    /* screen-reader note on links that open in a new tab */
+    newTab: "(otvara se u novoj kartici)",
     roles: {
+      mcp: "Povežite Claude, ChatGPT i druge UI aplikacije s Checkgrowom",
       "google-analytics": "GA4 događaji, sesije i podaci o lijevku",
       "google-ads": "Potrošnja i rezultati oglasa u jednom izvještaju",
       "meta-ads": "Kampanje i Meta biblioteka oglasa",

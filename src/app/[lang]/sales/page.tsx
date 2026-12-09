@@ -39,9 +39,9 @@ const noBreak = (text: string, phrase: string) =>
   phrase ? text.split(phrase).flatMap((part, i) => (i ? [<span key={i} className="whitespace-nowrap">{phrase}</span>, part] : [part])) : [text];
 
 const primaryCta =
-  "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-foreground px-8 text-base font-medium text-canvas transition-colors duration-200 hover:bg-accent";
+  "cta cta-solid whitespace-nowrap";
 const secondaryCta =
-  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-base text-muted ring-1 ring-line transition-colors duration-200 hover:text-foreground hover:ring-foreground/40";
+  "cta cta-quiet gap-2 whitespace-nowrap";
 
 export default async function SalesPage({ params }: PageProps<"/[lang]/sales">) {
   const lang = langOf((await params).lang);

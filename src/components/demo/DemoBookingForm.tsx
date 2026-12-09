@@ -330,7 +330,7 @@ export function DemoBookingForm() {
 
   /* ---------- render ---------- */
   const primaryBtn =
-    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-foreground px-7 text-base font-medium text-canvas transition-colors duration-200 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-foreground";
+    "cta cta-solid gap-2";
 
   const phase = inQuestions ? 1 : 2;
 

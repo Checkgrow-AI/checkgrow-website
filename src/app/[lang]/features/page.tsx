@@ -102,7 +102,7 @@ export default async function FeaturesPage({ params }: PageProps<"/[lang]/featur
           {t.page.ctaBody}
         </p>
         <div className={styles.ctaActions}>
-          <StartFreeLink location="features-final" className={styles.primary} />
+          <StartFreeLink location="features-final" className="cta cta-solid" />
           <Link href="/news" className={styles.secondary}>{t.page.explore} <span aria-hidden>↗</span></Link>
         </div>
       </section>

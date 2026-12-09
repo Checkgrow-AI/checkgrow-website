@@ -37,7 +37,7 @@ export function Difference() {
         <Reveal className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
           <StartFreeLink
             location="why-checkgrow"
-            className="inline-flex min-h-12 items-center rounded-full bg-foreground px-7 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent"
+            className="cta cta-solid"
           />
           <a href="#pricing" className="text-sm text-muted transition-colors duration-200 hover:text-foreground">
             {t.compare} <span aria-hidden>→</span>

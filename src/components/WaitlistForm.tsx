@@ -102,7 +102,7 @@ export function WaitlistForm({
       ? "bg-transparent text-foreground placeholder:text-muted max-sm:bg-raised max-sm:ring-accent/70"
       : "bg-transparent text-foreground placeholder:text-muted max-sm:bg-raised max-sm:shadow-soft max-sm:ring-control-line"
   }`;
-  const buttonCls = "min-h-12 shrink-0 rounded-full bg-foreground px-7 text-base font-medium text-canvas transition-colors duration-200 hover:bg-accent disabled:opacity-60 max-sm:w-full";
+  const buttonCls = "cta cta-solid shrink-0 max-sm:w-full";
   const pillCls = `sm:flex sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5 ${
     ink
       ? "sm:bg-raised sm:ring-1 sm:ring-accent/70"

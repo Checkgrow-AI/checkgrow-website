@@ -32,7 +32,7 @@ export function UseCases() {
         <Reveal className="mt-20 flex flex-col items-center gap-4 text-center md:mt-28">
           <Link
             href={featurePath()}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-control-line px-7 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-muted hover:bg-raised"
+            className="cta cta-quiet gap-2"
           >
             {t.seeAll} <span aria-hidden>→</span>
           </Link>

@@ -476,27 +476,28 @@ export function HeroV2() {
        of light, crisp points take the screen over from it, and they grow
        into the light page. No blur anywhere: every mark is a sharp dot. */
     const LIGHT = "243,243,241"; // the light sections' canvas, #F3F3F1
-    /* the takeover, on the GPU: generations of crisp light particles.
+    /* the takeover, on the GPU: generations of micro particles of light.
        Generation 0 flies out of the core to a coarse grid over the whole
-       screen. Every later generation is a finer grid: part of it keeps
-       streaming out of the core, the rest hops out of its parent (the
-       nearest point one level coarser). Arrivals follow the distance from
-       the core, so the light thickens outward like a wave instead of
-       everywhere at once. The finest generation then swells just enough
-       to close the screen.
+       screen. Every later generation is a finer grid of smaller points:
+       part of it keeps streaming out of the core, the rest hops out of its
+       parent (the nearest point one level coarser). Arrivals follow the
+       distance from the core, so the light thickens outward like a wave.
+       The points never swell: the finest generations are dense enough to
+       read as light, and a soft fill, leaning centre-first, closes the
+       screen beneath them.
        The canvas is pinned to the screen itself (position: fixed, 100lvh
-       tall, see .hero-takeover), not to the stage: on phones the stage
+       tall, see .hero-takeover) and lives outside the pinned stage, so no
+       sticky or clipping ancestor can hold it back: on phones the stage
        keeps the height it had with the browser toolbar showing, and the
-       screen grows when the toolbar collapses mid-scroll. Pinned to the
-       screen, the light fills it on every device, behind the header too.
-       It shows only while the takeover runs, and once the story under it
-       has faded it lays its own dark backdrop, so nothing below the hero
-       (the light section rising from the bottom) can show through. */
+       screen grows when the toolbar collapses mid-scroll. It shows only
+       while the takeover runs, and once the story beneath has faded it
+       lays its own dark backdrop, so nothing below the hero (the light
+       section rising from the bottom) can show through. */
     const glCanvas = glRef.current;
     const gl = glCanvas ? glCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false }) : null;
     let glCount = 0;
-    let glCover = 6;
     let glDraw: ((q: number, stageTop: number) => void) | null = null;
+    let glBuild: ((ocx: number, ocy: number) => void) | null = null;
     /* the screen the canvas covers, and how far it reaches above (glBand)
        and below (glBottom) the pinned stage, in CSS pixels */
     let glW = 1, glH = 1, glBand = 0, glBottom = 0;
@@ -507,20 +508,22 @@ export function HeroV2() {
       const n = /^[0-9a-f]{6}$/i.test(hex) ? parseInt(hex, 16) : 0;
       return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255);
     })();
-    let glCore = [0, 0, 1];
     if (gl && glCanvas) {
-      const compile = (type: number, src: string) => {
-        const sh = gl.createShader(type)!;
-        gl.shaderSource(sh, src);
-        gl.compileShader(sh);
-        return sh;
+      const link = (vs: string, fs: string) => {
+        const program = gl.createProgram()!;
+        for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as const) {
+          const sh = gl.createShader(type)!;
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          gl.attachShader(program, sh);
+        }
+        gl.linkProgram(program);
+        return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
       };
-      const prog = gl.createProgram()!;
       // i18n-allow: GLSL shader source, not copy
-      gl.attachShader(prog, compile(gl.VERTEX_SHADER, `
+      const POINT_VS = `
         attribute vec2 aStart; attribute vec2 aTarget; attribute vec3 aTime;
-        uniform vec2 uRes; uniform float uQ; uniform float uCover; uniform float uDpr; uniform float uOffY;
-        uniform vec2 uCore; uniform float uFar;
+        uniform vec2 uRes; uniform float uQ; uniform float uDpr; uniform float uOffY;
         varying float vA; varying float vPx;
         void main() {
           float k = clamp((uQ - aTime.x) / aTime.y, 0.0, 1.0);
@@ -528,18 +531,13 @@ export function HeroV2() {
           vec2 p = mix(aStart, aTarget, e);
           vec2 c = (p + vec2(0.0, uOffY)) / uRes * 2.0 - 1.0;
           gl_Position = vec4(c.x, -c.y, 0.0, 1.0);
-          /* the closing swell leans centre-first, with a per-dot jitter so it
-             never reads as one growing circle */
-          float reach = clamp(length(aTarget - uCore) / uFar, 0.0, 1.0);
-          float jitter = fract(sin(dot(aTarget, vec2(12.9898, 78.233))) * 43758.5453);
-          float cover = smoothstep(0.82 + 0.07 * reach + 0.03 * jitter, 0.95 + 0.025 * reach, uQ);
-          float r = aTime.z * (0.55 + 0.45 * k) + uCover * cover;
+          float r = aTime.z * (0.6 + 0.4 * k);
           vPx = max(1.0, r * 2.0 * uDpr + 1.0);
           gl_PointSize = vPx;
-          vA = k > 0.0 ? 0.4 + 0.6 * k : 0.0;
-        }`));
+          vA = k > 0.0 ? 0.35 + 0.65 * k : 0.0;
+        }`;
       // i18n-allow: GLSL shader source, not copy
-      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, `
+      const POINT_FS = `
         precision mediump float;
         uniform vec3 uColor; varying float vA; varying float vPx;
         void main() {
@@ -548,13 +546,41 @@ export function HeroV2() {
           float a = (1.0 - smoothstep(1.0 - 2.0 / vPx, 1.0, d)) * vA;
           if (a <= 0.0) discard;
           gl_FragColor = vec4(uColor * a, a);
-        }`));
-      gl.linkProgram(prog);
-      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        }`;
+      // i18n-allow: GLSL shader source, not copy
+      const FILL_VS = `
+        attribute vec2 aPos; varying vec2 vPos;
+        void main() { vPos = aPos; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+      /* the closing fill leans centre-first but is wide and soft: the
+         points carry the wave, the fill only settles the light */
+      // i18n-allow: GLSL shader source, not copy
+      const FILL_FS = `
+        precision mediump float;
+        uniform vec2 uRes; uniform float uOffY; uniform vec2 uCore; uniform float uFar; uniform float uQ; uniform vec3 uColor;
+        varying vec2 vPos;
+        void main() {
+          vec2 px = vec2((vPos.x * 0.5 + 0.5) * uRes.x, (0.5 - vPos.y * 0.5) * uRes.y - uOffY);
+          float reach = clamp(length(px - uCore) / uFar, 0.0, 1.0);
+          float a = smoothstep(0.87 + 0.05 * reach, 0.965 + 0.025 * reach, uQ);
+          gl_FragColor = vec4(uColor * a, a);
+        }`;
+      const prog = link(POINT_VS, POINT_FS);
+      const fillProg = link(FILL_VS, FILL_FS);
+      if (prog && fillProg) {
         const buf = gl.createBuffer();
-        const loc = (n: string) => gl.getAttribLocation(prog, n);
-        const uni = (n: string) => gl.getUniformLocation(prog, n);
+        const quad = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const at = { start: gl.getAttribLocation(prog, "aStart"), target: gl.getAttribLocation(prog, "aTarget"), time: gl.getAttribLocation(prog, "aTime"), pos: gl.getAttribLocation(fillProg, "aPos") };
+        const pu = (n: string) => gl.getUniformLocation(prog, n);
+        const fu = (n: string) => gl.getUniformLocation(fillProg, n);
+        const U = {
+          res: pu("uRes"), q: pu("uQ"), dpr: pu("uDpr"), offY: pu("uOffY"), color: pu("uColor"),
+          fRes: fu("uRes"), fOffY: fu("uOffY"), fCore: fu("uCore"), fFar: fu("uFar"), fQ: fu("uQ"), fColor: fu("uColor"),
+        };
         const [lr, lg, lb] = LIGHT.split(",").map((v) => Number(v) / 255);
+        let core = [0, 0, 1];
+        let built = "";
         glDraw = (q: number, stageTop: number) => {
           gl.viewport(0, 0, glCanvas.width, glCanvas.height);
           /* the dark backdrop arrives once the story beneath has faded
@@ -564,50 +590,80 @@ export function HeroV2() {
           gl.clearColor(DARK[0] * back, DARK[1] * back, DARK[2] * back, back);
           gl.clear(gl.COLOR_BUFFER_BIT);
           if (q <= 0 || !glCount) return;
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          if (q > 0.87) {
+            gl.useProgram(fillProg);
+            gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+            gl.enableVertexAttribArray(at.pos);
+            gl.vertexAttribPointer(at.pos, 2, gl.FLOAT, false, 0, 0);
+            gl.uniform2f(U.fRes, glW, glH);
+            gl.uniform1f(U.fOffY, stageTop);
+            gl.uniform2f(U.fCore, core[0], core[1]);
+            gl.uniform1f(U.fFar, core[2]);
+            gl.uniform1f(U.fQ, q);
+            gl.uniform3f(U.fColor, lr, lg, lb);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            gl.disableVertexAttribArray(at.pos);
+          }
           gl.useProgram(prog);
           gl.bindBuffer(gl.ARRAY_BUFFER, buf);
           const stride = 7 * 4;
-          gl.enableVertexAttribArray(loc("aStart"));
-          gl.vertexAttribPointer(loc("aStart"), 2, gl.FLOAT, false, stride, 0);
-          gl.enableVertexAttribArray(loc("aTarget"));
-          gl.vertexAttribPointer(loc("aTarget"), 2, gl.FLOAT, false, stride, 8);
-          gl.enableVertexAttribArray(loc("aTime"));
-          gl.vertexAttribPointer(loc("aTime"), 3, gl.FLOAT, false, stride, 16);
-          gl.uniform2f(uni("uRes"), glW, glH);
-          gl.uniform1f(uni("uOffY"), stageTop);
-          gl.uniform2f(uni("uCore"), glCore[0], glCore[1]);
-          gl.uniform1f(uni("uFar"), glCore[2]);
-          gl.uniform1f(uni("uQ"), q);
-          gl.uniform1f(uni("uCover"), glCover);
-          gl.uniform1f(uni("uDpr"), dpr);
-          gl.uniform3f(uni("uColor"), lr, lg, lb);
-          gl.enable(gl.BLEND);
-          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          gl.enableVertexAttribArray(at.start);
+          gl.vertexAttribPointer(at.start, 2, gl.FLOAT, false, stride, 0);
+          gl.enableVertexAttribArray(at.target);
+          gl.vertexAttribPointer(at.target, 2, gl.FLOAT, false, stride, 8);
+          gl.enableVertexAttribArray(at.time);
+          gl.vertexAttribPointer(at.time, 3, gl.FLOAT, false, stride, 16);
+          gl.uniform2f(U.res, glW, glH);
+          gl.uniform1f(U.q, q);
+          gl.uniform1f(U.dpr, dpr);
+          gl.uniform1f(U.offY, stageTop);
+          gl.uniform3f(U.color, lr, lg, lb);
           gl.drawArrays(gl.POINTS, 0, glCount);
+          gl.disableVertexAttribArray(at.start);
+          gl.disableVertexAttribArray(at.target);
+          gl.disableVertexAttribArray(at.time);
         };
-        /* the generations, built for the current layout */
-        (glDraw as unknown as { build: (ocx: number, ocy: number) => void }).build = (ocx: number, ocy: number) => {
-          const cells = isMobile ? [48, 24, 12, 7] : [64, 32, 16, 8];
+        /* the generations, built for the current layout; skipped when the
+           layout has not really changed (a phone toolbar sliding away
+           fires resize but leaves the screen-pinned canvas as it was) */
+        glBuild = (ocx: number, ocy: number) => {
+          const key = [w, h, glW, glH, glBand, Math.round(ocx), Math.round(ocy), isMobile].join("|");
+          if (key === built) return;
+          built = key;
+          const cells = isMobile ? [36, 18, 9, 4.5, 2.6] : [44, 22, 11, 5.5, 2.75];
           /* [first arrival, spread] per generation */
-          const windows = [[0.36, 0.12], [0.44, 0.2], [0.52, 0.22], [0.6, 0.24]];
-          const durs = [0.13, 0.08, 0.075, 0.07];
-          const sizes = [1.7, 1.5, 1.3, 1.1];
+          const windows = [[0.36, 0.12], [0.42, 0.2], [0.5, 0.24], [0.56, 0.26], [0.62, 0.26]];
+          const durs = [0.13, 0.08, 0.075, 0.07, 0.065];
+          /* point radius in CSS pixels: micro, and smaller every generation */
+          const sizes = [1, 0.85, 0.7, 0.6, 0.5];
           /* share of each generation that streams out of the core */
-          const fromCore = [1, 0.8, 0.65, 0.5];
+          const fromCore = [1, 0.8, 0.65, 0.5, 0.4];
           const top = -glBand;
           const bottom = h + glBottom;
           const far = Math.hypot(Math.max(ocx, w - ocx), Math.max(ocy - top, bottom - ocy)) || 1;
-          glCore = [ocx, ocy, far];
-          type Pt = { x: number; y: number; born: number; dur: number };
-          const levels: Pt[][] = [];
-          const grids: Map<string, Pt>[] = [];
-          const data: number[] = [];
+          core = [ocx, ocy, far];
+          const grids = cells.map((c) => {
+            const gy0 = Math.floor(top / c) - 1;
+            const cols = Math.ceil((w + c) / c) + 1;
+            const rows = Math.ceil((bottom + c) / c) - gy0;
+            return { c, gy0, cols, rows };
+          });
+          const total = grids.reduce((n, g) => n + g.cols * g.rows, 0);
+          const data = new Float32Array(total * 7);
+          let prev: { x: Float32Array; y: Float32Array; born: Float32Array; dur: Float32Array } | null = null;
+          let o = 0;
           let seed = 1;
-          cells.forEach((c, li) => {
-            const pts: Pt[] = [];
-            const grid = new Map<string, Pt>();
-            for (let gy = Math.floor(top / c) - 1; gy * c < bottom + c; gy++) {
-              for (let gx = -1; gx * c < w + c; gx++) {
+          grids.forEach(({ c, gy0, cols, rows }, li) => {
+            const n = cols * rows;
+            const cur = { x: new Float32Array(n), y: new Float32Array(n), born: new Float32Array(n), dur: new Float32Array(n) };
+            const pg = li > 0 ? grids[li - 1] : null;
+            for (let row = 0; row < rows; row++) {
+              const gy = gy0 + row;
+              for (let col = 0; col < cols; col++) {
+                const gx = col - 1;
+                const i = row * cols + col;
                 seed++;
                 const x = (gx + 0.5) * c + (rand01(seed * 12.9898) - 0.5) * c * 0.7;
                 const y = (gy + 0.5) * c + (rand01(seed * 78.233) - 0.5) * c * 0.7;
@@ -616,14 +672,14 @@ export function HeroV2() {
                 let sy = ocy + (rand01(seed * 93.9) - 0.5) * 6;
                 let dur = durs[li];
                 let born: number;
-                if (li === 0) {
+                if (li === 0 || !prev || !pg) {
                   born = windows[0][0] + windows[0][1] * reach + 0.02 * rand01(seed * 5.3);
                 } else {
                   /* when this point should land: nearer the core, sooner */
-                  const arrive = windows[li][0] + windows[li][1] * (0.85 * reach + 0.15 * rand01(seed * 5.3));
+                  const arrive = windows[li][0] + windows[li][1] * (0.92 * reach + 0.08 * rand01(seed * 5.3));
                   if (rand01(seed * 7.7) < fromCore[li]) {
-                    /* a stream out of the core: a soft source, never a single pixel,
-                       and a longer flight for a longer way */
+                    /* a stream out of the core: a soft source, never a single
+                       pixel, and a longer flight for a longer way */
                     const a = rand01(seed * 4.1) * Math.PI * 2;
                     const r = Math.sqrt(rand01(seed * 6.3)) * far * 0.035;
                     sx = ocx + Math.cos(a) * r;
@@ -631,35 +687,31 @@ export function HeroV2() {
                     dur = durs[li] + 0.07 * reach;
                     born = Math.max(windows[li][0] - 0.1, arrive - dur);
                   } else {
-                    const pc = cells[li - 1];
-                    const parent = grids[li - 1].get(`${Math.floor(x / pc)},${Math.floor(y / pc)}`)
-                      ?? levels[li - 1][Math.floor(rand01(seed * 3.1) * levels[li - 1].length)];
-                    sx = parent.x;
-                    sy = parent.y;
-                    born = Math.max(arrive - dur, parent.born + parent.dur * 0.7);
+                    const pcol = Math.floor(x / pg.c) + 1;
+                    const prow = Math.floor(y / pg.c) - pg.gy0;
+                    const pi = pcol >= 0 && pcol < pg.cols && prow >= 0 && prow < pg.rows
+                      ? prow * pg.cols + pcol
+                      : Math.floor(rand01(seed * 3.1) * prev.x.length);
+                    sx = prev.x[pi];
+                    sy = prev.y[pi];
+                    born = Math.max(arrive - dur, prev.born[pi] + prev.dur[pi] * 0.7);
                   }
                   born = Math.min(born, 0.97 - dur);
                 }
-                const pt = { x, y, born, dur };
-                pts.push(pt);
-                grid.set(`${gx},${gy}`, pt);
-                data.push(sx, sy, x, y, born, dur, sizes[li]);
+                cur.x[i] = x; cur.y[i] = y; cur.born[i] = born; cur.dur[i] = dur;
+                data[o++] = sx; data[o++] = sy; data[o++] = x; data[o++] = y;
+                data[o++] = born; data[o++] = dur; data[o++] = sizes[li];
               }
             }
-            levels.push(pts);
-            grids.push(grid);
+            prev = cur;
           });
-          glCover = cells[cells.length - 1] * 0.92;
-          glCount = data.length / 7;
+          glCount = total;
           gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+          gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
         };
       }
     }
-    const buildTakeover = (ocx: number, ocy: number) => {
-      const b = glDraw as unknown as { build?: (x: number, y: number) => void } | null;
-      b?.build?.(ocx, ocy);
-    };
+    const buildTakeover = (ocx: number, ocy: number) => glBuild?.(ocx, ocy);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = 0, h = 0, S = 0, headerClearance = 88;
     let cxA = 0, cyA = 0, cxB = 0, cyB = 0;
@@ -1173,6 +1225,9 @@ export function HeroV2() {
         height: staticHero ? "auto" : `calc(var(--hero-viewport) * ${HERO_SCROLL_SCREENS + 1} - var(--header-clearance))`,
       } as CSSProperties}
     >
+      {/* the light takeover at the end of the story (WebGL), pinned to the
+          screen outside the stage */}
+      <canvas ref={glRef} className="hero-takeover pointer-events-none" aria-hidden />
       <div
         ref={stageRef}
         className="hero-stage overflow-hidden"
@@ -1181,8 +1236,6 @@ export function HeroV2() {
         }}
       >
         <canvas ref={canvasRef} className="absolute inset-0" aria-hidden />
-        {/* the light takeover at the end of the story (WebGL) */}
-        <canvas ref={glRef} className="hero-takeover pointer-events-none" aria-hidden />
 
         {/* Scene 1 · the brain and the USP */}
         <div ref={l1Ref} className="hero-intro absolute inset-0 flex items-center">
@@ -1204,7 +1257,7 @@ export function HeroV2() {
                 <StartFreeLink
                   location="hero"
                   note
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-foreground px-7 text-base font-medium text-canvas transition-colors duration-200 hover:bg-accent max-sm:w-full"
+                  className="cta cta-solid max-sm:w-full"
                 />
               </div>
             </div>
@@ -1339,7 +1392,7 @@ export function HeroV2() {
                   </h2>
                   <StartFreeLink
                     location="hero-team"
-                    className="mt-5 inline-flex min-h-12 max-w-full items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent max-[374px]:px-3 max-[374px]:text-xs"
+                    className="cta cta-solid mt-5 max-w-full max-[374px]:px-3 max-[374px]:text-xs"
                   />
                 </div>
               </div>

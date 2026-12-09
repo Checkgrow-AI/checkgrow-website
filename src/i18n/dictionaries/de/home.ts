@@ -127,7 +127,7 @@ export const home: Localized<typeof source> = {
   },
   platformFilm: {
     /* the heading over the film (light panel) */
-    title: "Nicht nur KI-Agenten. Ein komplettes KI-Betriebssystem für KMU.",
+    title: "Nicht nur KI-Agenten. Ein komplettes KI-Betriebssystem für Ihr Unternehmen.",
     body: "Strategie, Inhalte, Kampagnen, Vertrieb und Reporting, gesteuert aus einem System, das Ihr Unternehmen kennt.",
     chaptersLabel: "Filmkapitel",
     chapters: ["Wissen", "Marketing", "Insights", "Vertrieb", "KI-Chat"],
@@ -270,7 +270,10 @@ export const home: Localized<typeof source> = {
     title: "Verbindet sich mit den Kanälen, die Sie schon nutzen.",
     body: "Verbinden Sie Analytics, Paid und Social ein einziges Mal. Jedes Modul liest dieselben Live-Daten, und was Sie lernen, fließt in die nächste Kampagne zurück.",
     logoAlt: "Logo von {name}",
+    /* screen-reader note on links that open in a new tab */
+    newTab: "(öffnet in einem neuen Tab)",
     roles: {
+      mcp: "Verbinden Sie Claude, ChatGPT und andere KI-Apps mit Checkgrow",
       "google-analytics": "GA4-Events, Sitzungen und Funnel-Daten",
       "google-ads": "Werbeausgaben und Performance in einem Report",
       "meta-ads": "Kampagnen plus die Meta-Werbebibliothek",

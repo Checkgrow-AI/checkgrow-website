@@ -161,7 +161,7 @@ function ComparisonModal({ open, onClose, currency, rate }: { open: boolean; onC
               <StartFreeLink
                 location="pricing-comparison"
                 onClick={onClose}
-                className="mt-5 inline-flex min-h-11 items-center rounded-full bg-foreground px-6 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-accent"
+                className="cta cta-solid mt-5"
               />
             </div>
           </div>
@@ -175,10 +175,7 @@ function ComparisonModal({ open, onClose, currency, rate }: { open: boolean; onC
   );
 }
 
-const ctaClass = (featured: boolean) =>
-  `inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors duration-200 ${
-    featured ? "bg-brand-strong text-white hover:bg-brand-hover" : "border border-brand text-accent hover:bg-brand-strong hover:text-white"
-  }`;
+const ctaClass = (featured: boolean) => (featured ? "cta cta-brand w-full" : "cta cta-outline w-full");
 
 export function Pricing({ standalone = false }: { standalone?: boolean }) {
   const [billing, setBilling] = useState<Billing>("monthly");
@@ -204,7 +201,7 @@ export function Pricing({ standalone = false }: { standalone?: boolean }) {
               {t.section.intro}
             </p>
             {standalone && (
-              <StartFreeLink location="pricing-top" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-foreground px-6 text-sm font-medium text-canvas transition-colors hover:bg-accent sm:hidden" />
+              <StartFreeLink location="pricing-top" className="cta cta-solid mt-6 sm:hidden" />
             )}
           </Reveal>
 
@@ -409,7 +406,7 @@ export function Pricing({ standalone = false }: { standalone?: boolean }) {
             <button
               type="button"
               onClick={() => setComparisonOpen(true)}
-              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full border border-control-line px-7 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-muted hover:bg-raised lg:self-auto"
+              className="cta cta-quiet shrink-0 gap-2 self-start lg:self-auto"
             >
               {t.compare.button}
               <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden>

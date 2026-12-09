@@ -295,7 +295,7 @@ function DemoCard({ copy, showBookCta = true }: { copy: CaseStudiesCopy["demo"];
               type="button"
               onClick={() => setOpen(!open)}
               aria-expanded={open}
-              className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-foreground px-7 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-accent"
+              className="cta cta-solid gap-2.5"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
                 {open ? (
@@ -309,7 +309,7 @@ function DemoCard({ copy, showBookCta = true }: { copy: CaseStudiesCopy["demo"];
             {showBookCta && (
               <StartFreeLink
                 location="demo-card"
-                className="inline-flex min-h-12 items-center rounded-full border border-accent/50 bg-transparent px-7 text-sm font-semibold text-accent transition-colors duration-200 hover:bg-brand-strong hover:text-white"
+                className="cta cta-outline"
               />
             )}
           </div>
@@ -384,7 +384,7 @@ export function CaseStudies({ afterBooking = false, copy, items }: {
           <div className="mt-12 flex justify-center">
             <Link
               href={STORIES_PATH}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-7 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-accent hover:text-accent"
+              className="cta cta-quiet gap-2"
             >
               {copy.readStories} <span aria-hidden>→</span>
             </Link>

@@ -117,7 +117,7 @@ export default async function UseCasePage({ params }: Props) {
             {item.builtFor.map((b) => <span key={b} className={styles.pill}>{b}</span>)}
           </div>
           <div className={styles.ctaRow}>
-            <StartFreeLink location="use-case-hero" className={styles.primary} />
+            <StartFreeLink location="use-case-hero" className="cta cta-solid" />
             <a href="#how-it-works" className={styles.secondary}>{t.seeHow} <span aria-hidden>↓</span></a>
           </div>
         </div>
@@ -249,7 +249,7 @@ export default async function UseCasePage({ params }: Props) {
           <div className={styles.band}>
             <Image src="/features/backgrounds/13-brand-indigo-bloom.webp" alt="" fill sizes="(max-width: 1199px) 100vw, 900px" />
             <h2>{t.bandTitle}</h2>
-            <StartFreeLink location="use-case-band" className={styles.primary} />
+            <StartFreeLink location="use-case-band" className="cta cta-solid" />
           </div>
           <p className={styles.updated}>{fmt(t.updated, { date: longDate(lang, item.updatedAt) })}</p>
         </div>

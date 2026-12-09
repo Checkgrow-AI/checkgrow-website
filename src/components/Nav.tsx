@@ -183,7 +183,7 @@ export function Nav({ homePage = true, overLight = false }: { homePage?: boolean
           <StartFreeLink
             location="nav-menu"
             onClick={() => setOpen(false)}
-            className="mb-4 flex min-h-12 items-center justify-center rounded-full border border-[#6373FF] bg-transparent text-sm font-medium text-accent transition-colors duration-200 hover:bg-brand-strong hover:text-white active:bg-brand-strong active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6373FF] focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            className="cta cta-outline mb-4 flex"
           />
           <div className="flex flex-col">
             {links.map((l) => (

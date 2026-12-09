@@ -329,7 +329,7 @@ export function PlatformFilm() {
         <div className="relative z-10 mt-9 flex justify-center">
           <StartFreeLink
             location="platform-film"
-            className="inline-flex min-h-12 items-center rounded-full bg-foreground px-8 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-accent"
+            className="cta cta-solid"
           />
         </div>
         </div>

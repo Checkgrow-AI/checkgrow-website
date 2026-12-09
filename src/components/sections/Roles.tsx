@@ -72,7 +72,7 @@ export function Roles() {
                 </p>
                 <Link
                   href="/book-a-demo"
-                  className="mt-8 inline-flex min-h-12 items-center rounded-full bg-foreground px-7 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent"
+                  className="cta cta-solid mt-8"
                 >
                   {getT("common").cta.contactSales}
                 </Link>

@@ -83,7 +83,7 @@ export function LanguageSuggestion({ copy }: { copy: Record<Locale, Copy> }) {
           dismissedThisVisit = true;
           router.push(localePath(target, path) + window.location.search + window.location.hash);
         }}
-        className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-foreground px-4 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent"
+        className="cta cta-solid shrink-0 whitespace-nowrap"
       >
         {c.switchTo}
       </a>

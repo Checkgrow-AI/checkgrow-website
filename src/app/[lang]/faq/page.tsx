@@ -107,7 +107,7 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <StartFreeLink
               location="faq-still"
-              className="inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-foreground px-7 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent"
+              className="cta cta-solid whitespace-nowrap"
             />
             <Link href="/book-a-demo" className="text-sm text-accent underline underline-offset-4 transition-colors hover:text-foreground">
               {getDictionary(lang).common.cta.contactSales}

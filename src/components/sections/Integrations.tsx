@@ -5,6 +5,13 @@ import { getT } from "@/i18n/server";
 /* the integrations in display order; what each one brings is copy
    (`home` dictionary: integrations.roles, keyed by id) */
 export const integrations = [
+  /* Checkgrow's own MCP server: highlighted, and it opens its docs */
+  {
+    id: "mcp",
+    name: "Checkgrow MCP",
+    icon: "/brand-icons/checkgrow-mcp.svg",
+    href: "https://doc.checkgrow.com/docs/mcp",
+  },
   {
     id: "google-analytics",
     name: "Google Analytics",
@@ -95,27 +102,53 @@ export function Integrations() {
           </p>
         </Reveal>
         <RevealStagger className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3" gap={0.06}>
-          {integrations.map((i) => (
-            <RevealItem key={i.name}>
-              <article className="flex h-full flex-col items-start gap-3 rounded-card bg-raised p-4 ring-1 ring-line sm:flex-row sm:gap-4 sm:p-5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={i.icon}
-                  alt={fmt(t.logoAlt, { name: i.name })}
-                  width={36}
-                  height={36}
-                  loading="lazy"
-                  className="size-9 shrink-0"
-                />
-                <div>
-                  <h3 className="text-sm font-semibold">{i.name}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted max-sm:hidden">
-                    {t.roles[i.id]}
-                  </p>
-                </div>
-              </article>
-            </RevealItem>
-          ))}
+          {integrations.map((i) => {
+            const logo = (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={i.icon}
+                alt={fmt(t.logoAlt, { name: i.name })}
+                width={36}
+                height={36}
+                loading="lazy"
+                className="size-9 shrink-0"
+              />
+            );
+            return (
+              <RevealItem key={i.name}>
+                {"href" in i ? (
+                  /* the highlighted card: black, and a link to the MCP docs */
+                  <a
+                    href={i.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-full flex-col items-start gap-3 rounded-card bg-black p-4 text-white ring-1 ring-black transition-colors duration-200 hover:bg-brand-strong hover:ring-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:flex-row sm:gap-4 sm:p-5"
+                  >
+                    {logo}
+                    <div>
+                      <h3 className="text-sm font-semibold">
+                        {i.name} <span aria-hidden>↗</span>
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-white/70 max-sm:hidden">
+                        {t.roles[i.id]}
+                      </p>
+                      <span className="sr-only">{t.newTab}</span>
+                    </div>
+                  </a>
+                ) : (
+                  <article className="flex h-full flex-col items-start gap-3 rounded-card bg-raised p-4 ring-1 ring-line sm:flex-row sm:gap-4 sm:p-5">
+                    {logo}
+                    <div>
+                      <h3 className="text-sm font-semibold">{i.name}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted max-sm:hidden">
+                        {t.roles[i.id]}
+                      </p>
+                    </div>
+                  </article>
+                )}
+              </RevealItem>
+            );
+          })}
         </RevealStagger>
         <Reveal delay={0.1}>
           <p className="mt-8 text-sm leading-relaxed text-muted">

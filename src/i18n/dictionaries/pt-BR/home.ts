@@ -127,7 +127,7 @@ export const home: Localized<typeof source> = {
   },
   platformFilm: {
     /* the heading over the film (light panel) */
-    title: "Mais do que agentes de IA. Um sistema operacional de IA completo para PMEs.",
+    title: "Mais do que agentes de IA. Um sistema operacional de IA completo para a sua empresa.",
     body: "Estratégia, conteúdo, campanhas, vendas e relatórios, tudo rodando em um só sistema que conhece o seu negócio.",
     chaptersLabel: "Capítulos do filme",
     chapters: ["Conhecimento", "Marketing", "Insights", "Vendas", "Chat de IA"],
@@ -269,7 +269,10 @@ export const home: Localized<typeof source> = {
     title: "Conecta-se aos canais que você já usa.",
     body: "Conecte analytics, mídia paga e redes sociais uma única vez. Todos os módulos leem os mesmos dados ao vivo, e o que você aprende volta para a próxima campanha.",
     logoAlt: "Logo {name}",
+    /* screen-reader note on links that open in a new tab */
+    newTab: "(abre em uma nova aba)",
     roles: {
+      mcp: "Conecte o Claude, o ChatGPT e outros apps de IA à Checkgrow",
       "google-analytics": "Eventos, sessões e dados de funil do GA4",
       "google-ads": "Investimento e desempenho de mídia paga em um só relatório",
       "meta-ads": "Campanhas e a biblioteca de anúncios da Meta",

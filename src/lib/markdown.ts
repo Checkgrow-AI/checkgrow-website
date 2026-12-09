@@ -153,7 +153,7 @@ function build(lang: Locale): MarkdownSite {
       `## ${h.useCasesTitle}`,
       useCases.map((u) => `- ${mdLink(u.title, pathToUseCase(u.slug))}: ${u.description}`).join("\n"),
       `## ${h.integrationsTitle}`,
-      list(integrations.map((i) => `${i.name}: ${d.home.integrations.roles[i.id]}`)),
+      list(integrations.map((i) => `${i.name}: ${d.home.integrations.roles[i.id]}${"href" in i ? ` (${i.href})` : ""}`)),
       `## ${h.whoTitle}`,
       list(h.who),
       `## ${h.pricingTitle}`,

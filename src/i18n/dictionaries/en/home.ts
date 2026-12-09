@@ -137,7 +137,7 @@ export const home = {
   },
   platformFilm: {
     /* the heading over the film (light panel) */
-    title: "Not just AI agents. A full AI operating system for SMEs.",
+    title: "Not just AI agents. A full AI operating system for your company.",
     body: "Strategy, content, campaigns, sales and reporting, run from one system that knows your business.",
     chaptersLabel: "Film chapters",
     /* same order as the chapter timestamps in PlatformFilm */
@@ -287,7 +287,10 @@ export const home = {
     body: "Connect analytics, paid and social once. Every module reads the same live data, and what you learn flows back into the next campaign.",
     logoAlt: "{name} logo",
     /* what each integration brings, keyed by the ids in Integrations.tsx */
+    /* screen-reader note on links that open in a new tab */
+    newTab: "(opens in a new tab)",
     roles: {
+      mcp: "Connect Claude, ChatGPT and other AI apps to Checkgrow",
       "google-analytics": "GA4 events, sessions and funnel data",
       "google-ads": "Paid spend and performance in one report",
       "meta-ads": "Campaigns plus the Meta ad library",

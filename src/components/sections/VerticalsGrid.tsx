@@ -62,7 +62,7 @@ export function VerticalsGrid() {
         <div className="mt-12 flex justify-center">
           <StartFreeLink
             location="verticals"
-            className="inline-flex min-h-12 items-center rounded-full bg-foreground px-8 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-accent"
+            className="cta cta-solid"
           />
         </div>
       </div>

@@ -85,7 +85,7 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
       <CustomerProof />
       <Faq items={pricingFaqItems} title={t.page.faqTitle} id="pricing-questions">
         <p className="mt-6 max-w-sm text-base leading-relaxed text-muted">{t.page.faqIntro}</p>
-        <Link href="/book-a-demo" className="mt-6 inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border border-brand px-6 text-sm font-medium text-accent transition-colors hover:bg-brand-strong hover:text-white">{t.page.helpChoose}</Link>
+        <Link href="/book-a-demo" className="cta cta-outline mt-6 whitespace-nowrap">{t.page.helpChoose}</Link>
         <div className="mt-10 max-w-sm">
           <h3 className="text-base font-medium">{t.page.diligenceTitle}</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted">{t.page.diligenceBody}</p>

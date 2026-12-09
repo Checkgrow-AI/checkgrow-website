@@ -35,7 +35,7 @@ export function FinalCta() {
               location="final-cta"
               note
               noteClassName="self-center"
-              className="inline-flex min-h-12 items-center justify-center self-center rounded-full bg-foreground px-8 text-base font-medium text-canvas transition-colors duration-200 hover:bg-accent max-sm:w-full"
+              className="cta cta-solid self-center max-sm:w-full"
             />
           </div>
         </ArriveOnView>

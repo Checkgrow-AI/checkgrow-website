@@ -10,10 +10,10 @@ export function NotFoundContent() {
       <h1 className="text-h1 mt-6">{t.title}</h1>
       <p className="mt-6 max-w-xl text-lg text-muted">{t.body}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <LocalLink href="/" className="inline-flex min-h-12 items-center rounded-full bg-foreground px-7 text-canvas transition-colors duration-200 hover:bg-accent">
+        <LocalLink href="/" className="cta cta-solid">
           {t.home}
         </LocalLink>
-        <LocalLink href="/news" className="inline-flex min-h-12 items-center rounded-full px-6 text-muted ring-1 ring-line transition-colors duration-200 hover:text-foreground">
+        <LocalLink href="/news" className="cta cta-quiet">
           {t.browseNews}
         </LocalLink>
       </div>

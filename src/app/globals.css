@@ -69,6 +69,70 @@ input {
   caret-color: var(--color-accent);
 }
 
+/* Calls to action: one size and one hover across the site, taken from the
+   header's "Start for free" (44px tall, 24px sides, 14px medium text).
+   Default looks: .cta-solid (white on dark sections, black on light ones),
+   .cta-outline (the header's purple outline), .cta-quiet (a neutral
+   outline for secondary actions) and .cta-brand (already purple, for the
+   featured plan). Every one turns the brand purple with white text on
+   hover, focus and press. In the components layer, so a layout utility
+   (w-full, margins, a narrow-screen padding) can still adjust one. */
+@layer components {
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    transition: background-color 200ms, border-color 200ms, color 200ms;
+  }
+  .cta:hover,
+  .cta:active {
+    background-color: var(--color-brand-strong);
+    border-color: var(--color-brand-strong);
+    color: #fff;
+  }
+  .cta:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  .cta-solid {
+    background-color: var(--color-foreground);
+    color: var(--color-canvas);
+  }
+  .cta-outline {
+    border-color: var(--color-brand);
+    color: var(--color-accent);
+  }
+  .cta-quiet {
+    border-color: var(--color-control-line);
+    color: var(--color-foreground);
+  }
+  .cta-brand {
+    background-color: var(--color-brand-strong);
+    color: #fff;
+  }
+  .cta-brand:hover,
+  .cta-brand:active {
+    background-color: var(--color-brand-hover);
+    border-color: var(--color-brand-hover);
+  }
+  .cta:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .cta-solid:disabled:hover {
+    background-color: var(--color-foreground);
+    border-color: transparent;
+    color: var(--color-canvas);
+  }
+}
+
 input:autofill {
   box-shadow: 0 0 0 1000px var(--color-raised) inset;
   -webkit-text-fill-color: var(--color-foreground);
@@ -149,20 +213,19 @@ body {
   position: sticky;
   top: var(--header-clearance);
   height: calc(var(--hero-viewport) - var(--header-clearance));
-  /* above the light zone that follows (z-index 1), so the screen-pinned
-     takeover inside it is never covered by the section rising from below;
-     still under the mobile rail (40) and the header (50) */
-  z-index: 2;
 }
 
 /* The light takeover at the end of the hero is pinned to the screen, not
    to the stage, and is as tall as the screen can get: 100lvh covers phones
    whose browser toolbar collapses mid-scroll (100vh where lvh is unknown).
-   HeroV2 shows it only while the takeover runs. */
+   It sits outside the stage, above the light zone that follows (z-index 1)
+   and under the mobile rail (40) and the header (50). HeroV2 shows it only
+   while the takeover runs. */
 .hero-takeover {
   position: fixed;
   top: 0;
   left: 0;
+  z-index: 30;
   width: 100%;
   height: 100vh;
   height: 100lvh;

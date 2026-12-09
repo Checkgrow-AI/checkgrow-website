@@ -26,13 +26,19 @@ export function LightWelcome() {
   const firstY = useTransform(p, (v) => (1 - ramp(v, 0.12, 0.34)) * move - ramp(v, 0.58, 0.68) * move);
   const secondOpacity = useTransform(p, (v) => ramp(v, 0.66, 0.8));
   const secondY = useTransform(p, (v) => (1 - ramp(v, 0.66, 0.8)) * move);
+  /* on phones the brand gets its own line ("Welcome to / Checkgrow"); the
+     brand is the last word in every language */
+  const cut = t.title.lastIndexOf(" ");
+  const titleHead = cut > 0 ? t.title.slice(0, cut) : t.title;
+  const titleTail = cut > 0 ? t.title.slice(cut + 1) : "";
   return (
     /* the pinned stage is 40% of the screen, centred, so when it lets go
        the logos follow close below the last phrase */
     <div ref={ref} className="light-welcome relative h-[190vh]">
       <div className="sticky top-[30svh] grid h-[40svh] place-items-center px-6 text-center">
         <motion.h2 style={{ opacity: firstOpacity, y: firstY }} className="text-display col-start-1 row-start-1 text-balance">
-          {t.title}
+          {titleHead}
+          {titleTail ? <>{" "}<br className="sm:hidden" />{titleTail}</> : null}
         </motion.h2>
         <motion.p style={{ opacity: secondOpacity, y: secondY }} className="text-h1 col-start-1 row-start-1 mx-auto max-w-4xl text-balance">
           {t.line}
