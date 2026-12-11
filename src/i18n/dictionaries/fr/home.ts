@@ -5,7 +5,7 @@ export const home: Localized<typeof source> = {
   hero: {
     label: "Le growth marketing nativement IA",
     /* the hero heading (replaces the rotating title) */
-    heading: "Votre équipe growth qui n’oublie jamais.",
+    heading: "L’infrastructure qui transforme vos opérations en revenus",
     /* the rotating word sits between `before` and `after` */
     title: { before: "Le moteur go-to-market qui apprend de", after: "." },
     rotatingWords: ["votre produit", "vos acheteurs", "votre marché", "vos canaux"],

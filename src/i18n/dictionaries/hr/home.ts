@@ -5,7 +5,7 @@ export const home: Localized<typeof source> = {
   hero: {
     label: "Growth marketing izvorno temeljen na UI-ju",
     /* the hero heading (replaces the rotating title) */
-    heading: "Vaš growth tim koji nikad ne zaboravlja.",
+    heading: "Infrastruktura koja operacije pretvara u prihod",
     title: { before: "Go-to-market pokretač koji upoznaje", after: "." },
     rotatingWords: ["vaš proizvod", "vaše kupce", "vaše tržište", "vaše kanale"],
     body: "Rast ne bi smio ovisiti o tome tko je u prostoriji. Checkgrow sve što vaša tvrtka zna drži u jednom jedinom operativnom sustavu koji uči, napreduje i radi za svaki tim. Znanje pretvara u kupce i prepoznatljivost.",

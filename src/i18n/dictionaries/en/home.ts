@@ -8,7 +8,7 @@ export const home = {
   hero: {
     label: "AI Native Growth Marketing",
     /* the hero heading (replaces the rotating title) */
-    heading: "Your growth team that never forgets.",
+    heading: "Infrastructure that turns operations into revenue",
     /* the rotating word sits between `before` and `after` */
     title: { before: "The go-to-market engine that learns your", after: "." },
     rotatingWords: ["product", "buyers", "market", "channels"],

@@ -5,7 +5,7 @@ export const home: Localized<typeof source> = {
   hero: {
     label: "Growth marketing nativo em IA",
     /* the hero heading (replaces the rotating title) */
-    heading: "Seu time de growth que nunca esquece.",
+    heading: "Infraestrutura que transforma operações em receita",
     title: { before: "O motor de go-to-market que aprende", after: "." },
     rotatingWords: ["seu produto", "seus compradores", "seu mercado", "seus canais"],
     body: "Crescer não pode depender de quem está na sala. A Checkgrow reúne tudo o que sua empresa sabe em um único sistema operacional, que aprende, melhora e trabalha para cada equipe. Ela transforma conhecimento em clientes e reconhecimento.",

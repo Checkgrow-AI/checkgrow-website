@@ -5,7 +5,7 @@ export const home: Localized<typeof source> = {
   hero: {
     label: "KI-natives Growth-Marketing",
     /* the hero heading (replaces the rotating title) */
-    heading: "Ihr Growth-Team, das nie vergisst.",
+    heading: "Infrastruktur, die Abläufe in Umsatz verwandelt",
     title: { before: "Die Go-to-Market-Engine, die", after: " kennenlernt." },
     rotatingWords: ["Ihr Produkt", "Ihre Kunden", "Ihren Markt", "Ihre Kanäle"],
     body: "Wachstum sollte nicht davon abhängen, wer gerade im Raum sitzt. Checkgrow bündelt alles, was Ihr Unternehmen weiß, in einem einzigen Betriebssystem: Es lernt, wird besser und arbeitet für jedes Team. So werden aus Wissen Kunden und Bekanntheit.",
